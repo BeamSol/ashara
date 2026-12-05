@@ -22,7 +22,7 @@ function Preview() {
   const ussd = (TEXTS as any).ussd_menu.am as string;
 
   // Photos behind the scenes: /img/scene-1.jpg … scene-4.jpg (README, "Landing photos": Wikimedia
-  // Commons, CC BY-SA 4.0, no recognisable faces). A missing file falls back to the drawn scene alone.
+  // Commons, credited, cropped so no face shows). A missing file falls back to the drawn scene alone.
   const [pics, setPics] = useState<boolean[]>([false, false, false, false]);
   const any = pics.some(Boolean);
   useEffect(() => {
@@ -99,7 +99,7 @@ function Preview() {
         {Array.from({ length: SLIDES }, (_, n) => <span key={n} className={`h-1.5 rounded-full transition-all ${i === n ? "w-5 bg-brand" : "w-1.5 bg-line"}`} />)}
       </div>
       {any && <p className="relative mt-2 text-center text-[11px] text-ink-3">
-        Photos: J. Rebiffé, D. Delso, Barrowbob · <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline" rel="noreferrer">CC BY-SA 4.0</a> · Wikimedia Commons</p>}
+        Photos: S. Evans (CC BY 2.0), J. Rebiffé, Khajitdadddy, N. Van Iperen (<a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline" rel="noreferrer">CC BY-SA 4.0</a>) · Wikimedia Commons</p>}
     </div>
   );
 }

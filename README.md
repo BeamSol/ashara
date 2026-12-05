@@ -171,17 +171,18 @@ Last verified in this session through the real pages in headless Chrome and with
 
 The landing preview shows a real photo behind each of its four scenes, served from `/img`
 by the same service (no CDN). They are from Wikimedia Commons, cropped to 1200 x 800 and
-re-saved without metadata. None shows a recognisable face: a stranger's face must never
+re-saved without metadata. They show Habesha women (habesha kemis, netela, a Timkat
+choir) cropped so that no face shows: a stranger's face must never
 appear beside "a private photo", because those people never agreed to that.
 
 | File | Scene | Photo | Author | Licence |
 |---|---|---|---|---|
-| `scene-1.jpg` | Shield | [Roasting coffee beans](https://commons.wikimedia.org/wiki/File:Bunna4_-_Roasting_coffee_beans.jpg) | Jean Rebiffé | CC BY-SA 4.0 |
-| `scene-2.jpg` | Receipt | [Kit for coffee ceremony](https://commons.wikimedia.org/wiki/File:Bunna1_-_Kit_for_coffee_ceremony.jpg) | Jean Rebiffé | CC BY-SA 4.0 |
-| `scene-3.jpg` | USSD | [Addis Mercato](https://commons.wikimedia.org/wiki/File:Addis_Mercato,_Ad%C3%ADs_Abeba,_Etiop%C3%ADa,_2024-01-19,_DD_27.jpg) | Diego Delso | CC BY-SA 4.0 |
-| `scene-4.jpg` | Bank | [Cliffs of the Simien Mountains](https://commons.wikimedia.org/wiki/File:Cliffs_of_the_Simien_Mountains.jpg) | Barrowbob | CC BY-SA 4.0 |
+| `scene-1.jpg` | Shield | [Ethiopian Coffee Ceremony 005](https://commons.wikimedia.org/wiki/File:Ethiopian_Coffee_Ceremony_005.jpg) | Steve Evans | CC BY 2.0 |
+| `scene-2.jpg` | Receipt | [Bunna6 - Coffee ceremony](https://commons.wikimedia.org/wiki/File:Bunna6_-_Coffee_ceremony.jpg) | Jean Rebiffé | CC BY-SA 4.0 |
+| `scene-3.jpg` | USSD | [Youth Singing Hymns for Timket](https://commons.wikimedia.org/wiki/File:Youth_Singing_Hymns_for_Timket.jpg) | Khajitdadddy | CC BY-SA 4.0 |
+| `scene-4.jpg` | Bank | [Coffee ceremony, Lalibela](https://commons.wikimedia.org/wiki/File:Coffee_ceremony,_Lalibela.jpg) | Niels Van Iperen | CC BY-SA 4.0 |
 
-The cropped copies are shared under the same licence; the page shows a credit line under
+The cropped copies are shared under the same licences; the page shows a credit line under
 the preview. To use team photos instead, replace a file with the same name: only people who
 agreed in writing, everyday scenes, never posed as a victim, no children, and update this
 table and the credit line in `web/components/LandingView.tsx`. Strip metadata first, from
