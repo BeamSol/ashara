@@ -21,21 +21,21 @@ function Preview() {
   }, [hold]);
   const ussd = (TEXTS as any).ussd_menu.am as string;
 
-  // Optional photos of real people: /img/people-1.jpg … people-4.jpg, team members who agreed in
-  // writing (README, "Landing photos"). A missing file falls back to the drawn scene alone.
+  // Photos behind the scenes: /img/scene-1.jpg … scene-4.jpg (README, "Landing photos": Wikimedia
+  // Commons, CC BY-SA 4.0, no recognisable faces). A missing file falls back to the drawn scene alone.
   const [pics, setPics] = useState<boolean[]>([false, false, false, false]);
   const any = pics.some(Boolean);
   useEffect(() => {
     pics.forEach((_, n) => {
       const im = new Image();
       im.onload = () => setPics((p) => p.map((v, k) => (k === n ? true : v)));
-      im.src = `/img/people-${n + 1}.jpg`;
+      im.src = `/img/scene-${n + 1}.jpg`;
     });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const slide = (n: number, body: React.ReactNode) => (
     <div className={`absolute inset-0 flex flex-col items-center transition-all duration-700 ease-out ${pics[n] ? "justify-end" : "justify-center"} ${i === n ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {pics[n] && <img src={`/img/people-${n + 1}.jpg`} alt="" draggable={false}
+      {pics[n] && <img src={`/img/scene-${n + 1}.jpg`} alt="" draggable={false}
         className="absolute inset-x-0 top-0 h-[250px] w-full rounded-[28px] object-cover shadow-card ring-1 ring-line" />}
       <div className={pics[n] ? "relative flex w-full origin-bottom scale-[0.82] justify-center" : "contents"}>{body}</div>
     </div>
@@ -98,6 +98,8 @@ function Preview() {
       <div className="relative mt-3 flex justify-center gap-1.5">
         {Array.from({ length: SLIDES }, (_, n) => <span key={n} className={`h-1.5 rounded-full transition-all ${i === n ? "w-5 bg-brand" : "w-1.5 bg-line"}`} />)}
       </div>
+      {any && <p className="relative mt-2 text-center text-[11px] text-ink-3">
+        Photos: J. Rebiffé, D. Delso, Barrowbob · <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline" rel="noreferrer">CC BY-SA 4.0</a> · Wikimedia Commons</p>}
     </div>
   );
 }

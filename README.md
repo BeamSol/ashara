@@ -167,22 +167,26 @@ Last verified in this session through the real pages in headless Chrome and with
   laptop, not counting Telegram.
 - Approval to provider alert: immediate (same service).
 
-## Landing photos (optional)
+## Landing photos
 
-The landing preview can show real people behind its four scenes. Drop up to four files into
-`web/public/img/` named `people-1.jpg` (Shield), `people-2.jpg` (receipt), `people-3.jpg`
-(USSD phone) and `people-4.jpg` (bank warning), then `cd web && npm run build`. A missing
-file just shows the drawn scene, so any number from 0 to 4 works.
+The landing preview shows a real photo behind each of its four scenes, served from `/img`
+by the same service (no CDN). They are from Wikimedia Commons, cropped to 1200 x 800 and
+re-saved without metadata. None shows a recognisable face: a stranger's face must never
+appear beside "a private photo", because those people never agreed to that.
 
-- Only team members or friends who agreed in writing that their photo may appear on Ashara.
-  Keep the signed note with the team, not in the repo.
-- Ordinary, fully clothed, everyday scenes: someone using a phone, at a coffee ceremony,
-  in a market or an office. Never posed as a victim, never sad or hiding a face, no children.
-- No stock or web photos: their subjects never agreed to appear next to this subject.
-- Landscape, about 1200 x 800, under 250 KB each (export at JPEG quality 75). Remove location
-  data first: `.venv/bin/python -c "from PIL import Image, ImageOps; ImageOps.exif_transpose(Image.open('in.jpg')).convert('RGB').save('people-1.jpg', quality=75)"`
-  in `server/` re-saves without EXIF.
-- Files are served from `/img` by the same service (no CDN).
+| File | Scene | Photo | Author | Licence |
+|---|---|---|---|---|
+| `scene-1.jpg` | Shield | [Roasting coffee beans](https://commons.wikimedia.org/wiki/File:Bunna4_-_Roasting_coffee_beans.jpg) | Jean Rebiffé | CC BY-SA 4.0 |
+| `scene-2.jpg` | Receipt | [Kit for coffee ceremony](https://commons.wikimedia.org/wiki/File:Bunna1_-_Kit_for_coffee_ceremony.jpg) | Jean Rebiffé | CC BY-SA 4.0 |
+| `scene-3.jpg` | USSD | [Addis Mercato](https://commons.wikimedia.org/wiki/File:Addis_Mercato,_Ad%C3%ADs_Abeba,_Etiop%C3%ADa,_2024-01-19,_DD_27.jpg) | Diego Delso | CC BY-SA 4.0 |
+| `scene-4.jpg` | Bank | [Cliffs of the Simien Mountains](https://commons.wikimedia.org/wiki/File:Cliffs_of_the_Simien_Mountains.jpg) | Barrowbob | CC BY-SA 4.0 |
+
+The cropped copies are shared under the same licence; the page shows a credit line under
+the preview. To use team photos instead, replace a file with the same name: only people who
+agreed in writing, everyday scenes, never posed as a victim, no children, and update this
+table and the credit line in `web/components/LandingView.tsx`. Strip metadata first, from
+`server/`: `.venv/bin/python -c "from PIL import Image, ImageOps; ImageOps.exif_transpose(Image.open('in.jpg')).convert('RGB').save('scene-1.jpg', quality=75)"`.
+A missing file shows the drawn scene alone.
 
 ## Safety notes
 
