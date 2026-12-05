@@ -35,16 +35,19 @@
   }
   .pad button small { display: block; font-size: 10px; font-weight: 400; color: var(--line); line-height: 1; }
   .pad button:active, .soft button:active { transform: translateY(1px); }
+  main { padding-top: 24px; }
   .sim { max-width: 264px; margin: 0 auto 8px; }
   .hint { text-align: center; max-width: 264px; margin: 12px auto 0; }
 </style>
 </head>
 <body>
-<div class="band" aria-hidden="true"></div>
 <header class="top">
-  <a class="word" href="/">Gasha</a>
+  <div class="row">
+    <a class="word" href="/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg>Gasha</a>
+    <button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
+  </div>
+  <div class="band" aria-hidden="true"></div>
 </header>
-<button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
 
 <main>
   <div class="sim field">

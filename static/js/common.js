@@ -17,8 +17,8 @@
     (root || document).querySelectorAll("[data-t-ph]").forEach(function (el) { el.placeholder = t(el.dataset.tPh); });
     (root || document).querySelectorAll("[data-t-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.tAria)); });
     document.documentElement.lang = lang;
-    var qe = document.querySelector(".quick-exit");
-    if (qe) document.documentElement.style.setProperty("--exit-w", (qe.offsetWidth + 4) + "px");
+    var ln = document.getElementById("lang-name");
+    if (ln) ln.textContent = (texts.lang_name && texts.lang_name[lang]) || lang;
   }
 
   function setLang(l) {

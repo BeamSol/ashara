@@ -727,5 +727,40 @@
   "ti": "እቲ ምርጫ ኣብ ዝርዝር የለን። እንደገና ደውል።",
   "en": "That choice is not on the menu. Dial again.",
   "_review": true
+ },
+ "tab_report": {
+  "am": "ሪፖርት",
+  "om": "Gabaasi",
+  "ti": "ሓብር",
+  "en": "Report",
+  "_review": true
+ },
+ "tab_check": {
+  "am": "ተከታተል",
+  "om": "Ilaali",
+  "ti": "ተኸታተል",
+  "en": "Check",
+  "_review": true
+ },
+ "tab_protect": {
+  "am": "ጠብቅ",
+  "om": "Eegi",
+  "ti": "ሓሉ",
+  "en": "Protect",
+  "_review": true
+ },
+ "status_intro": {
+  "am": "ሪፖርቱ የት እንደደረሰ ለማየት ከደረሰኝህ ያለውን ኮድ ጻፍ።",
+  "om": "Gabaasni eessa akka gahe ilaaluuf koodii ragaa kee irra jiru barreessi.",
+  "ti": "ሪፖርት ኣበይ ከም ዘሎ ንምርኣይ ካብ ቅብሊትካ ዘሎ ኮድ ጽሓፍ።",
+  "en": "Type the code from your receipt to see where the report is.",
+  "_review": true
+ },
+ "help_screenshot_photo": {
+  "am": "ፎቶው በዚህ ስልክ ላይ ይቀራል።",
+  "om": "Suuraan bilbila kana irratti hafa.",
+  "ti": "እቲ ስእሊ ኣብዚ ተሌፎን ይተርፍ።",
+  "en": "The photo stays on this phone.",
+  "_review": true
  }
 }

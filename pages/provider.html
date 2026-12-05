@@ -8,9 +8,8 @@
 <link rel="stylesheet" href="/static/css/tokens.css">
 <link rel="stylesheet" href="/static/css/base.css">
 <style>
-  main.wide { padding: 16px; }
   .desk { display: grid; grid-template-columns: 1fr; gap: 24px; }
-  @media (min-width: 1100px) { .desk { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+  @media (min-width: 1100px) { .desk:has(#case:not([hidden])) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
   .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-s); max-height: 60vh; }
   tr.sel { outline: 2px solid var(--ink); outline-offset: -2px; }
   .file { border: 1px solid var(--line); border-radius: var(--radius-s); padding: 16px; }
@@ -21,16 +20,17 @@
   .decide { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .bar { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; margin-bottom: 12px; }
   .bar h1 { margin: 0; font-size: 21px; }
-  .login { max-width: 22rem; }
+  .login { max-width: 26rem; margin: 32px auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 28px; }
 </style>
 </head>
 <body>
-<div class="band" aria-hidden="true"></div>
-<header class="top">
-  <a class="word" href="/provider">Gasha</a>
-  <span class="small">Provider console</span>
+<header class="top wide">
+  <div class="row">
+    <a class="word" href="/provider"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg>Gasha <span class="sub">Provider console</span></a>
+    <button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
+  </div>
+  <div class="band" aria-hidden="true"></div>
 </header>
-<button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
 
 <main class="wide">
   <form id="login" class="login group" hidden>

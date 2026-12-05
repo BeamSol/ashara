@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="/static/css/tokens.css">
 <link rel="stylesheet" href="/static/css/base.css">
 <style>
-  main.wide { padding: 16px; }
   .desk { display: grid; grid-template-columns: 1fr; gap: 24px; }
   @media (min-width: 1100px) { .desk { grid-template-columns: minmax(0, 1fr) 340px; } }
   th, td { padding: 0 6px; }
@@ -23,17 +22,18 @@
   .lvl { font-size: 14px; }
   .lvl.high, .lvl.confirmed { font-weight: 650; }
   .muted { color: var(--ink-2); }
-  .login { max-width: 22rem; }
+  .login { max-width: 26rem; margin: 32px auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 28px; }
   .ch { max-width: 14em; overflow: hidden; text-overflow: ellipsis; }
 </style>
 </head>
 <body>
-<div class="band" aria-hidden="true"></div>
-<header class="top">
-  <a class="word" href="/review">Gasha</a>
-  <span class="small">Review</span>
+<header class="top wide">
+  <div class="row">
+    <a class="word" href="/review"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg>Gasha <span class="sub">Review</span></a>
+    <button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
+  </div>
+  <div class="band" aria-hidden="true"></div>
 </header>
-<button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
 
 <main class="wide">
   <form id="login" class="login group" hidden>
@@ -156,11 +156,11 @@
       if (n.kind === "channel") {
         nodes.update({ id: n.id, label: n.label, shape: "box", margin: 6,
           color: { background: C("--paper"), border: C("--ink") }, borderWidth: 1.5,
-          font: { color: C("--ink"), size: 13, face: "system-ui" } });
+          font: { color: C("--ink"), size: 16, face: "system-ui" } });
       } else {
         nodes.update({ id: n.id, label: Gasha.fmtAccount(n.label), shape: "dot", size: 8 + Math.min(22, n.reports * 3),
           color: { background: statusColour(n.status), border: statusColour(n.status) },
-          font: { color: C("--ink"), size: 13, face: "system-ui" },
+          font: { color: C("--ink"), size: 15, face: "system-ui" },
           title: n.reports + " reports, " + n.status + ", level " + n.level });
       }
     });
@@ -173,10 +173,10 @@
     edges.getIds().forEach(function (id) { if (!es[id]) edges.remove(id); });
     if (!net) {
       net = new vis.Network($("map"), { nodes: nodes, edges: edges }, {
-        physics: { stabilization: { iterations: 300 }, barnesHut: { springLength: 120 } },
+        physics: { stabilization: { iterations: 300 }, barnesHut: { springLength: 90, avoidOverlap: 0.4 } },
         interaction: { hover: true }, edges: { smooth: false }
       });
-      net.once("stabilizationIterationsDone", function () { net.setOptions({ physics: false }); });
+      net.once("stabilizationIterationsDone", function () { net.setOptions({ physics: false }); net.fit({ animation: false, maxZoomLevel: 1.3 }); });
     } else if (added) {   // place new nodes once, then hold still
       net.setOptions({ physics: true }); net.stabilize(150);
       net.once("stabilized", function () { net.setOptions({ physics: false }); });

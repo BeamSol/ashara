@@ -47,7 +47,10 @@
   }
 
   function showCode(code) {
-    $("code").textContent = Gasha.group(code, 16, " ");
+    var box = $("code"); box.innerHTML = "";
+    for (var i = 0; i < code.length; i += 16) {
+      var sp = document.createElement("span"); sp.textContent = Gasha.group(code.slice(i, i + 16), 4); box.appendChild(sp);
+    }
     $("result").hidden = false;
     $("done").hidden = true;
     $("photo-bytes").textContent = Gasha.t("n_bytes", { n: 0 });

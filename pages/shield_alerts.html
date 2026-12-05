@@ -9,23 +9,36 @@
 <link rel="stylesheet" href="/static/css/base.css">
 </head>
 <body>
-<div class="band" aria-hidden="true"></div>
 <header class="top">
-  <a class="word" href="/">Gasha</a>
-  <select id="lang" data-t-aria="language" aria-label="Language"></select>
+  <div class="row">
+    <a class="word" href="/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg>Gasha</a>
+    <nav class="tabs" aria-label="Gasha">
+      <a href="/" data-t="nav_report">Report an account</a>
+      <a href="/status" data-t="nav_status">Check a report</a>
+      <a href="/shield" aria-current="page" data-t="nav_shield">Protect a photo</a>
+    </nav>
+    <label class="langpick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span id="lang-name"></span><select id="lang" data-t-aria="language" aria-label="Language"></select></label>
+    <button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
+  </div>
+  <div class="band" aria-hidden="true"></div>
 </header>
-<button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
 
 <main>
-  <h1 data-t="alerts_title">Blocked attempts</h1>
-  <p id="summary"></p>
-  <ul class="rows num" id="list"></ul>
-  <p class="msg error" id="err" role="alert" hidden></p>
-  <ul class="footer-links">
-    <li><a href="/shield" data-t="nav_shield">Protect a photo</a></li>
-    <li><a href="/" data-t="nav_report">Report an account</a></li>
-  </ul>
+<div class="layout single">
+  <section class="sheet">
+    <h1 data-t="alerts_title">Blocked attempts</h1>
+    <p class="lead" id="summary"></p>
+    <ul class="rows num" id="list"></ul>
+    <p class="msg error" id="err" role="alert" hidden></p>
+    <a href="/shield" data-t="nav_shield">Protect a photo</a>
+  </section>
+</div>
 </main>
+<nav class="tabbar" aria-label="Gasha">
+  <a href="/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span data-t="tab_report">Report</span></a>
+  <a href="/status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span data-t="tab_check">Check</span></a>
+  <a href="/shield" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg><span data-t="tab_protect">Protect</span></a>
+</nav>
 <script src="/static/js/common.js"></script>
 <script>
 (function () {
@@ -37,9 +50,9 @@
       : rows.length === 1 ? Gasha.t("owner_alert") : Gasha.t("owner_alert_n", { n: rows.length });
     var ul = document.getElementById("list"); ul.innerHTML = "";
     rows.forEach(function (r) {
-      var li = document.createElement("li"), a = document.createElement("span"), b = document.createElement("span");
+      var li = document.createElement("li"), a = document.createElement("span"), b = document.createElement("strong");
       a.textContent = new Date(r.at).toLocaleString(); b.textContent = r.group;
-      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+      li.appendChild(b); li.appendChild(a); ul.appendChild(li);
     });
   }
   async function load() {
