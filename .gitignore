@@ -5,3 +5,7 @@ __pycache__/
 .venv/
 *.pyc
 instance/
+
+# Vercel deploy folder (built by deploy/vercel/make.py)
+deploy/vercel/site/
+.vercel/
