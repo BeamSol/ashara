@@ -14,7 +14,7 @@ function Preview() {
   const [hold, setHold] = useState(false);
   useEffect(() => {
     if (hold || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setI((n) => (n + 1) % PICS.length), 3600);
+    const id = setInterval(() => setI((n) => (n + 1) % PICS.length), 1000);
     return () => clearInterval(id);
   }, [hold]);
 
@@ -24,7 +24,7 @@ function Preview() {
         {PICS.map((src, n) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img key={src} src={src} alt="" draggable={false}
-            className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ease-out ${i === n ? "opacity-100" : "opacity-0"}`} />
+            className={`absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out ${i === n ? "opacity-100" : "opacity-0"}`} />
         ))}
       </div>
       <div className="mt-3 flex justify-center gap-1.5">

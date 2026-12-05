@@ -73,7 +73,7 @@ on phones a floating four-tab bar (Home, Report, Check, Protect).
 
 **Landing (/)**: light gradient hero with a headline, one paragraph, two buttons
 (Report an account, Protect a photo) and the team's two pictures (`/img/scene-1.jpg`, `scene-2.jpg`;
-README, "Landing photos") changing every 3.6 s, pausing on hover and for reduced motion; "How Ashara works" in three cards; "What Ashara never does" on a
+README, "Landing photos") changing every second, pausing on hover and for reduced motion; "How Ashara works" in three cards; "What Ashara never does" on a
 raspberry-to-lilac panel; a card linking to the status check.
 
 **Reporter pages (/report, /status, /shield, /shield/alerts)**: a light gradient
