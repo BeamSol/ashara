@@ -169,19 +169,18 @@ Last verified in this session through the real pages in headless Chrome and with
 
 ## Landing photos
 
-The landing preview rotates between two scenes, each over an image the team supplied
+The landing hero shows two pictures the team supplied, one after the other
 (2026-12-05). The team holds their source and the right to use them; if either shows a real
 person, keep that person's written agreement. They are cropped to 1200 x 800, re-saved
 without metadata and served from `/img` by the same service (no CDN).
 
-| File | Scene | Image |
+| File | Order | Image |
 |---|---|---|
-| `scene-1.jpg` | Shield | A woman surrounded by phones held up to film her |
-| `scene-2.jpg` | Receipt | A woman in a habesha kemis reporting a blackmail message |
+| `scene-1.jpg` | First | A woman surrounded by phones held up to film her |
+| `scene-2.jpg` | Second | A woman in a habesha kemis reporting a blackmail message |
 
 To change one, replace the file with the same name and rebuild. Strip metadata first, from
 `server/`: `.venv/bin/python -c "from PIL import Image, ImageOps; ImageOps.exif_transpose(Image.open('in.jpg')).convert('RGB').save('scene-1.jpg', quality=75)"`.
-A missing file shows the drawn scene alone.
 
 ## Safety notes
 

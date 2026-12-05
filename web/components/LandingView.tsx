@@ -6,73 +6,29 @@ import { Footer, Header, TabBar } from "./Chrome";
 import { Icon, type IconName } from "./Icon";
 import { useT } from "@/lib/i18n";
 
-/** The product preview: two scenes that change every few seconds (Shield, receipt).
- *  Drawn with the real page styles, each over an optional photo; decorative, so hidden from screen readers. */
-const SLIDES = 2;
+/** The hero pictures: the team's two images (README, "Landing photos"), changing every few
+ *  seconds, pausing on hover and for reduced motion. Decorative, so hidden from screen readers. */
+const PICS = ["/img/scene-1.jpg", "/img/scene-2.jpg"];
 function Preview() {
-  const { t } = useT();
   const [i, setI] = useState(0);
   const [hold, setHold] = useState(false);
   useEffect(() => {
     if (hold || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setI((n) => (n + 1) % SLIDES), 3200);
+    const id = setInterval(() => setI((n) => (n + 1) % PICS.length), 3600);
     return () => clearInterval(id);
   }, [hold]);
 
-  // Photos behind the scenes: /img/scene-1.jpg and scene-2.jpg (README, "Landing photos": supplied
-  // by the team). A missing file falls back to the drawn scene alone.
-  const [pics, setPics] = useState<boolean[]>([false, false]);
-  const any = pics.some(Boolean);
-  useEffect(() => {
-    pics.forEach((_, n) => {
-      const im = new Image();
-      im.onload = () => setPics((p) => p.map((v, k) => (k === n ? true : v)));
-      im.src = `/img/scene-${n + 1}.jpg`;
-    });
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const slide = (n: number, body: React.ReactNode) => (
-    <div className={`absolute inset-0 flex flex-col items-center transition-all duration-700 ease-out ${pics[n] ? "justify-end" : "justify-center"} ${i === n ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {pics[n] && <img src={`/img/scene-${n + 1}.jpg`} alt="" draggable={false}
-        className="absolute inset-x-0 top-0 h-[250px] w-full rounded-[28px] object-cover shadow-card ring-1 ring-line" />}
-      <div className={pics[n] ? "relative flex w-full origin-bottom scale-[0.82] justify-center" : "contents"}>{body}</div>
-    </div>
-  );
-  const Card = ({ children, tilt }: { children: React.ReactNode; tilt: string }) => (
-    <div className={`card relative w-full max-w-[340px] overflow-hidden ${tilt}`}><div className="tibeb" />{children}</div>
-  );
-
   return (
-    <div aria-hidden="true" className="relative mx-auto w-full max-w-[380px] select-none" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
-      <div className="absolute -inset-6 rounded-[40px] bg-[radial-gradient(closest-side,var(--brand-soft),transparent)]" />
-      <div className={`relative ${any ? "h-[380px]" : "h-[300px]"}`}>
-        {slide(0, (
-          <Card tilt="rotate-[-2deg]">
-            <div className="p-4">
-              <div className="mb-3 flex items-center gap-2 text-[13px] font-semibold text-ink-2"><span className="badge size-7"><Icon name="fingerprint" className="size-4" /></span>{t("nav_shield")}<span className="ml-auto text-[12px] font-normal text-ink-3">ፎቶው ስልክሽ ላይ ይቀራል</span></div>
-              <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-xl bg-leaf-soft p-3"><div className="text-[11.5px] font-semibold text-leaf">{t("photo_sent")}</div><div className="text-xl font-semibold tabular-nums text-leaf">{t("n_bytes", { n: 0 })}</div></div>
-                <div className="rounded-xl bg-lilac-soft p-3"><div className="text-[11.5px] font-semibold text-lilac">{t("code_sent")}</div><div className="text-xl font-semibold tabular-nums">{t("n_bytes", { n: 32 })}</div></div>
-              </div>
-              <div className="mt-2 grid grid-cols-4 gap-1 text-[11px] font-semibold tabular-nums text-ink-3">
-                {["e97f", "a2bf", "53fe", "f3fb"].map((c) => <span key={c} className="rounded-md bg-wash py-1 text-center ring-1 ring-line">{c}</span>)}
-              </div>
-            </div>
-          </Card>
-        ))}
-        {slide(1, (
-          <Card tilt="rotate-[1.5deg]">
-            <div className="flex items-center gap-2 bg-leaf px-4 py-2 text-[13px] font-semibold text-on-status"><Icon name="check" className="size-4" stroke={2.6} />{t("track_received")}<span className="ml-auto font-normal opacity-90">ደርሷል</span></div>
-            <div className="px-4 py-3">
-              <div className="text-[11.5px] text-ink-3">{t("label_code")}</div>
-              <div className="text-[24px] font-semibold tracking-[0.08em] tabular-nums">7KQ2-M4XD</div>
-              <div className="mt-2 border-t-2 border-dashed border-line pt-2 text-[12.5px] text-ink-2">ሻጩን አታግኙ፤ አትክፈሉ። · Do not contact or pay the seller.</div>
-            </div>
-          </Card>
+    <div aria-hidden="true" className="relative mx-auto w-full max-w-[520px] select-none" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+      <div className="relative aspect-[3/2] overflow-hidden rounded-[28px] bg-wash shadow-card ring-1 ring-line">
+        {PICS.map((src, n) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={src} src={src} alt="" draggable={false}
+            className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ease-out ${i === n ? "opacity-100" : "opacity-0"}`} />
         ))}
       </div>
-      <div className="relative mt-3 flex justify-center gap-1.5">
-        {Array.from({ length: SLIDES }, (_, n) => <span key={n} className={`h-1.5 rounded-full transition-all ${i === n ? "w-5 bg-brand" : "w-1.5 bg-line"}`} />)}
+      <div className="mt-3 flex justify-center gap-1.5">
+        {PICS.map((_, n) => <span key={n} className={`h-1.5 rounded-full transition-all ${i === n ? "w-5 bg-brand" : "w-1.5 bg-line"}`} />)}
       </div>
     </div>
   );

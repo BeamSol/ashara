@@ -32,6 +32,9 @@ async def privacy_headers(request, call_next):
     if request.url.path.startswith("/models/"):
         # keep the checker on the phone, so the person check also works with the internet off
         resp.headers["Cache-Control"] = "public, max-age=2592000"
+    elif resp.headers.get("content-type", "").startswith("text/html"):
+        # pages: always ask the server, so phones and Telegram show the latest build
+        resp.headers["Cache-Control"] = "no-cache"
     return resp
 
 app.include_router(routes_trace.router)
