@@ -67,8 +67,9 @@ two groups pause the code everywhere; a code that spreads to 5 posters in 3 grou
 after 90 days unless the owner renews them on `/shield`.
 
 **Person check.** Before making a code, `/shield` looks for a person in the photo with a small
-detector that runs on the phone (about 4.5 MB from `/models`, downloaded once, only after a photo
-is picked). A cup or a letter is refused. "This photo shows me" still protects it, marked as
+pose model (MoveNet Lightning) that runs on the phone (about 4.6 MB from `/models`, downloaded once,
+only after a photo is picked). It needs a head, both shoulders or both hips. A cup, a letter, a cat
+or a hand holding an object is refused. "This photo shows me" still protects it, marked as
 unchecked: a reviewer sees "no person found" at its first removal, and one admin mark pauses it.
 The page shows each step and the 17x16 grey grid the code is made from; only the code is sent.
 For the demo, protect a consenting team member's own photo: the stand-in cup is now refused.
@@ -117,7 +118,7 @@ Last verified in this session through the real pages in headless Chrome and with
 | Part | State |
 |---|---|
 | Shield fingerprint in the browser, offline until send, "what was sent" panel | Real, tested in Chrome, including offline |
-| On-phone person check (COCO-SSD lite) before a photo code is made | Real, tested in Chrome: cup refused, override sends `checked: false`, a photo of a person passes |
+| On-phone person check (MoveNet body points) before a photo code is made | Real, tested in Chrome on 9 photos: hand holding a camera, cup, cat, coffee refused; full person, face close-up, shoulders without face, mirrored, sideways pass. Override sends `checked: false` |
 | Shield API: fingerprint (5 per owner per day), match, attempt, alerts, withdraw | Real |
 | Protect my phone number (SHA-256 of the number) and Guard deleting messages that contain it | Real, logic tested |
 | Guard bot decisions: fingerprint in memory, match, delete, notice, attempt, report | Real, tested against the service without Telegram |
