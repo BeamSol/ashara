@@ -27,7 +27,7 @@ app.include_router(routes_shield.router)
 if (WEB / "_next").is_dir():
     app.mount("/_next", StaticFiles(directory=WEB / "_next"), name="next")
 
-PAGE_PATHS = ["/", "/status", "/phone", "/review", "/provider", "/bank", "/shield", "/shield/alerts"]
+PAGE_PATHS = ["/", "/report", "/status", "/phone", "/review", "/provider", "/bank", "/shield", "/shield/alerts"]
 
 db.init_db()
 

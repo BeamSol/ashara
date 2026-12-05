@@ -111,13 +111,13 @@ export default function ShieldView() {
   return (
     <ReporterPage current="/shield" aside={aside} title={t("shield_title")} intro={t("shield_intro")} chips={[t("help_screenshot_photo").replace(/[.።]$/, "")]}>
 
-      <label className="drop min-h-[240px] flex-col justify-center px-5 py-8 text-center">
-        <span className="relative mb-2 grid size-24 place-items-center rounded-full bg-paper text-ink shadow-card">
-          <span aria-hidden="true" className="absolute -inset-3 rounded-full border-2 border-ink/10" />
-          <span aria-hidden="true" className="absolute -inset-6 rounded-full border-2 border-ink/5" />
-          <Icon name="fingerprint" className="size-12" stroke={1.4} />
+      <label className="drop min-h-[210px] flex-col justify-center px-5 py-8 text-center">
+        <span className="relative mb-2 grid size-20 place-items-center rounded-full bg-paper text-ink shadow-card">
+          <span aria-hidden="true" className="absolute -inset-3 rounded-full border-2 border-brand/15" />
+          <span aria-hidden="true" className="absolute -inset-6 rounded-full border-2 border-brand/8" />
+          <Icon name="fingerprint" className="size-10 text-brand" stroke={1.4} />
         </span>
-        <span className="text-xl">{t("btn_choose_photo")}</span>
+        <span className="text-lg">{t("btn_choose_photo")}</span>
         <span className="text-sm font-normal text-ink-2">{t("help_screenshot_photo")}</span>
         <input id="photo" type="file" accept="image/*" onChange={onPhoto} className="absolute size-px opacity-0" />
       </label>
@@ -130,11 +130,11 @@ export default function ShieldView() {
           <div className="mt-6 mb-4 grid animate-rise grid-cols-2 gap-3">
             <div className="rounded-stub bg-leaf-soft px-4 py-4 ring-1 ring-leaf/20">
               <div className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-leaf"><Icon name="image" className="size-4" />{t("photo_sent")}</div>
-              <div className="whitespace-nowrap text-[28px] font-semibold leading-tight tabular-nums text-leaf">{t("n_bytes", { n: 0 })}</div>
+              <div className="whitespace-nowrap text-[22px] font-semibold leading-tight tabular-nums text-leaf">{t("n_bytes", { n: 0 })}</div>
             </div>
-            <div className="rounded-stub bg-ink-soft px-4 py-4 ring-1 ring-ink/10">
-              <div className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-ink-2"><Icon name="fingerprint" className="size-4" />{t("code_sent")}</div>
-              <div id="code-bytes" className="whitespace-nowrap text-[28px] font-semibold leading-tight tabular-nums">{sent ? t("n_bytes", { n: code.length / 2 }) : "–"}</div>
+            <div className="rounded-stub bg-lilac-soft px-4 py-4 ring-1 ring-lilac/20">
+              <div className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-lilac"><Icon name="fingerprint" className="size-4" />{t("code_sent")}</div>
+              <div id="code-bytes" className="whitespace-nowrap text-[22px] font-semibold leading-tight tabular-nums">{sent ? t("n_bytes", { n: code.length / 2 }) : "–"}</div>
             </div>
           </div>
           <div id="code" className="mb-4 grid grid-cols-4 gap-1.5 text-[13px] font-semibold tracking-[0.04em] tabular-nums text-ink-2 sm:text-sm">
@@ -148,7 +148,7 @@ export default function ShieldView() {
       {lastBody && (
         <details className="mt-4 rounded-2xl bg-wash px-4 ring-1 ring-line open:pb-4">
           <summary className="flex min-h-tap cursor-pointer items-center gap-2 font-semibold"><Icon name="eye" className="size-5" />{t("what_sent")}</summary>
-          <pre className="m-0 whitespace-pre-wrap break-all rounded-tight bg-ink p-3.5 text-[13px] text-ink-soft">
+          <pre className="m-0 whitespace-pre-wrap break-all rounded-tight bg-[#1E1624] p-3.5 text-[12px] text-[#EBDDF0]">
             {"POST /api/shield/fingerprint\nContent-Type: application/json\n\n" + JSON.stringify(lastBody, null, 1)}
           </pre>
         </details>

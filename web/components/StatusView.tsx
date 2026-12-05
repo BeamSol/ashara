@@ -16,12 +16,12 @@ function Tracker({ at }: { at: number }) {
         const done = i < at || at === 3, now = i === at && at !== 3;
         return (
           <li key={k} className="relative flex flex-col items-center gap-2 text-center" aria-current={now ? "step" : undefined}>
-            {i > 0 && <span aria-hidden="true" className={`absolute top-[17px] right-1/2 h-[3px] w-full rounded-full ${i <= at ? (at === 3 ? "bg-madder" : "bg-leaf") : "bg-line"}`} />}
-            <span className={`relative grid size-9 place-items-center rounded-full text-sm font-semibold ${
-              done ? (at === 3 ? "bg-madder text-paper" : "bg-leaf text-paper") : now ? "bg-saffron text-ink ring-4 ring-saffron-soft" : "bg-paper text-ink-3 ring-2 ring-line"}`}>
+            {i > 0 && <span aria-hidden="true" className={`absolute top-[15px] right-1/2 h-[3px] w-full rounded-full ${i <= at ? (at === 3 ? "bg-madder" : "bg-leaf") : "bg-line"}`} />}
+            <span className={`relative grid size-8 place-items-center rounded-full text-sm font-semibold ${
+              done ? (at === 3 ? "bg-madder text-on-status" : "bg-leaf text-on-status") : now ? "bg-saffron text-ink ring-4 ring-saffron-soft" : "bg-paper text-ink-3 ring-2 ring-line"}`}>
               {done ? <Icon name="check" className="size-4" stroke={2.6} /> : i + 1}
             </span>
-            <span className={`text-[13px] leading-tight ${now || done ? "font-semibold text-ink" : "text-ink-3"}`}>{t(k)}</span>
+            <span className={`text-[12px] leading-tight ${now || done ? "font-semibold text-ink" : "text-ink-3"}`}>{t(k)}</span>
           </li>
         );
       })}
@@ -61,7 +61,7 @@ export default function StatusView() {
           <label htmlFor="code" className="label">{t("label_code")}</label>
           <input id="code" value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" autoCapitalize="characters"
             spellCheck={false} maxLength={12} placeholder="XXXX-XXXX"
-            className="field-input min-h-16 text-center text-[28px] font-semibold tracking-[0.12em] uppercase tabular-nums placeholder:text-line" />
+            className="field-input min-h-14 text-center text-[22px] font-semibold tracking-[0.12em] uppercase tabular-nums placeholder:text-line" />
         </div>
         {err && <p role="alert" className="msg-error">{t(err)}</p>}
         <button type="submit" className="btn-primary"><Icon name="search" />{t("btn_check_status")}</button>

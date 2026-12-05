@@ -1,7 +1,7 @@
 "use client";
 // Reviewer dashboard: queue table and map. Owner: E3.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Header } from "./Chrome";
+import { DeskShell } from "./Chrome";
 import { DeskLogin } from "./DeskLogin";
 import { Icon } from "./Icon";
 import { fmtAccount } from "@/lib/ashara";
@@ -37,7 +37,7 @@ export default function ReviewView() {
 
   const drawGraph = useCallback(async (g: Graph) => {
     const css = getComputedStyle(document.documentElement), C = (v: string) => css.getPropertyValue(v).trim();
-    const colour = (s: string) => ({ ready: C("--color-saffron"), approved: C("--color-saffron"), sent: C("--color-leaf"), confirmed: C("--color-madder") } as Record<string, string>)[s] || C("--color-ink-2");
+    const colour = (s: string) => ({ ready: C("--saffron"), approved: C("--saffron"), sent: C("--leaf"), confirmed: C("--madder") } as Record<string, string>)[s] || C("--ink-2");
     if (!vis.current) {
       const { Network, DataSet } = await import("vis-network/standalone");
       const nodes = new DataSet<any>(), edges = new DataSet<any>();
@@ -53,14 +53,14 @@ export default function ReviewView() {
     for (const n of g.nodes) {
       seen.add(n.id); if (!nodes.get(n.id)) added = true;
       if (n.kind === "channel") nodes.update({ id: n.id, label: n.label, shape: "box", margin: 6, borderWidth: 1.5,
-        color: { background: C("--color-paper"), border: C("--color-ink") }, font: { color: C("--color-ink"), size: 16, face: "system-ui" } });
+        color: { background: C("--paper"), border: C("--lilac") }, font: { color: C("--ink"), size: 13, face: "system-ui" } });
       else nodes.update({ id: n.id, label: fmtAccount(n.label), shape: "dot", size: 8 + Math.min(22, n.reports * 3),
-        color: { background: colour(n.status), border: colour(n.status) }, font: { color: C("--color-ink"), size: 15, face: "system-ui" },
+        color: { background: colour(n.status), border: colour(n.status) }, font: { color: C("--ink"), size: 12, face: "system-ui" },
         title: `${n.reports} reports, ${n.status}, level ${n.level}` });
     }
     nodes.getIds().forEach((id: string) => { if (!seen.has(id)) nodes.remove(id); });
     const es = new Set<string>();
-    for (const e of g.edges) { const id = e.from + ">" + e.to; es.add(id); edges.update({ id, from: e.from, to: e.to, width: Math.min(5, e.reports), color: { color: C("--color-line") } }); }
+    for (const e of g.edges) { const id = e.from + ">" + e.to; es.add(id); edges.update({ id, from: e.from, to: e.to, width: Math.min(5, e.reports), color: { color: C("--ink-3"), opacity: 0.45 } }); }
     edges.getIds().forEach((id: string) => { if (!es.has(id)) edges.remove(id); });
     if (added && vis.current) { net.setOptions({ physics: true }); net.stabilize(150); net.once("stabilized", () => net.setOptions({ physics: false })); }
   }, []);
@@ -82,15 +82,14 @@ export default function ReviewView() {
   }
 
   return (
-    <>
-      <Header nav={false} wide sub="Review" home="/review" />
+    <DeskShell active="/review">
       {!rk ? (
         <DeskLogin title="Reviewer sign-in" label="Reviewer key" button="Open the queue" error={loginErr}
           onKey={(k) => { sessionStorage.setItem("ashara_reviewer_key", k); setLoginErr(null); setRk(k); }} />
       ) : (
-        <main className="px-4 pt-5 pb-8 md:px-6">
+        <main className="px-4 pt-6 pb-10 md:px-8">
           <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <h1 className="mr-2 text-xl">Queue</h1>
+            <h1 className="mr-2 text-[22px]">Queue</h1>
             {q && <span className={`status-label ${q.chain.ok ? "status-done" : "status-danger"}`} title={q.chain.end}>
               <Icon name={q.chain.ok ? "check" : "lock"} className="size-3.5" stroke={2.4} />
               {q.chain.ok ? `Chain intact: ${q.chain.length} reports, end ${q.chain.end!.slice(0, 8)}…${q.chain.end!.slice(-4)}` : `Chain broken at report ${q.chain.broken_at}`}</span>}
@@ -101,14 +100,14 @@ export default function ReviewView() {
               {([["Ready for review", "ready", "bg-saffron"], ["Waiting for reporters", "open", "bg-ink-3"], ["Sent to provider", "sent", "bg-leaf"], ["Confirmed", "confirmed", "bg-madder"]] as const).map(([label, st, dot]) => (
                 <div key={st} className="card flex items-center gap-3 px-4 py-3.5">
                   <span className={`h-9 w-1.5 rounded-full ${dot}`} />
-                  <span><span className="block text-2xl font-semibold leading-none tabular-nums">{q.cases.filter((c) => c.status === st).length}</span>
+                  <span><span className="block text-[22px] font-semibold leading-none tabular-nums">{q.cases.filter((c) => c.status === st).length}</span>
                     <span className="text-[13px] text-ink-2">{label}</span></span>
                 </div>
               ))}
             </div>
           )}
           {err && <p role="alert" className="msg-error">{err}</p>}
-          <div className="grid grid-cols-1 gap-5 min-[1100px]:grid-cols-[minmax(0,1fr)_360px]">
+          <div className="grid grid-cols-1 gap-5 min-[1400px]:grid-cols-[minmax(0,1fr)_360px]">
             <div className="card max-h-[calc(100vh-290px)] min-h-[320px] overflow-auto">
               <table className="w-full border-collapse text-sm tabular-nums">
                 <thead><tr>{["Account", "Level", "Status", "Reports", "Reporters", "Channels", "From", ""].map((h) =>
@@ -137,9 +136,9 @@ export default function ReviewView() {
               </table>
             </div>
             <div>
-              <div ref={mapEl} aria-label="Map of channels and accounts" className="card h-[520px] min-[1100px]:h-[calc(100vh-290px)] min-[1100px]:min-h-[320px]" />
+              <div ref={mapEl} aria-label="Map of channels and accounts" className="card h-[520px] min-[1400px]:h-[calc(100vh-290px)] min-[1400px]:min-h-[320px]" />
               <div className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1.5 text-[13px] text-ink-2">
-                <span><span className="mr-1 inline-block size-2.5 rounded-[2px] border-[1.5px] border-ink bg-paper" />Channel</span>
+                <span><span className="mr-1 inline-block size-2.5 rounded-[2px] border-[1.5px] border-lilac bg-paper" />Channel</span>
                 <span><span className="mr-1 inline-block size-2.5 rounded-full bg-ink-2" />Account, open</span>
                 <span><span className="mr-1 inline-block size-2.5 rounded-full bg-saffron" />Ready or waiting</span>
                 <span><span className="mr-1 inline-block size-2.5 rounded-full bg-leaf" />Sent</span>
@@ -149,6 +148,6 @@ export default function ReviewView() {
           </div>
         </main>
       )}
-    </>
+    </DeskShell>
   );
 }

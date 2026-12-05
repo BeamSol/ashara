@@ -153,7 +153,8 @@ Shield:
 
 | Page | Path | Owner |
 |---|---|---|
-| Report (with optional crop and vault) | `/` | E1 |
+| Landing page | `/` | E1 |
+| Report (with optional crop and vault) | `/report` | E1 |
 | Status by receipt code | `/status` | E1 |
 | Fake phone for USSD | `/phone` | E2 |
 | Reviewer dashboard (map + queue) | `/review` | E3 |

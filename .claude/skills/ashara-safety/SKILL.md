@@ -46,8 +46,8 @@ Fix fails before committing. If a fail cannot be fixed now, say so plainly.
 
 - [ ] Quick exit is present and works on every reporter page.
 - [ ] Browser tab titles are neutral (no "abuse", "blackmail", "leak").
-- [ ] Nothing is written to localStorage beyond the random reporter/owner key and
-      language choice; the vault uses IndexedDB and only encrypted blobs.
+- [ ] Nothing is written to localStorage beyond the random reporter/owner key, the
+      language choice and the light/dark choice (`ashara_theme`); the vault uses IndexedDB and only encrypted blobs.
 
 ## Honest limits to state, not hide
 

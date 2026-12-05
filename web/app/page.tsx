@@ -1,4 +1,4 @@
-import View from "@/components/ReportView";
+import View from "@/components/LandingView";
 
 export default function Page() {
   return <View />;

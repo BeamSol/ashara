@@ -19,8 +19,8 @@ type Rect = { x: number; y: number; w: number; h: number };
 function Step({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <div className="relative mb-8 pl-12">
-      <span aria-hidden="true" className="absolute top-[-4px] left-0 grid size-9 place-items-center rounded-full bg-saffron text-[15px] font-semibold text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.12)]">{n}</span>
-      {n < 3 && <span aria-hidden="true" className="absolute top-9 bottom-[-28px] left-[17px] w-0.5 rounded-full bg-line" />}
+      <span aria-hidden="true" className="absolute top-[-4px] left-0 grid size-8 place-items-center rounded-full bg-brand text-[13.5px] font-semibold text-white shadow-lift">{n}</span>
+      {n < 3 && <span aria-hidden="true" className="absolute top-8 bottom-[-28px] left-[15px] w-0.5 rounded-full bg-line" />}
       {children}
     </div>
   );
@@ -142,9 +142,9 @@ export default function ReportView() {
     if (!r) return;
     const css = getComputedStyle(document.documentElement);
     ctx.save();
-    ctx.globalAlpha = 0.55; ctx.fillStyle = css.getPropertyValue("--color-paper");
+    ctx.globalAlpha = 0.55; ctx.fillStyle = css.getPropertyValue("--paper");
     ctx.beginPath(); ctx.rect(0, 0, c.width, c.height); ctx.rect(r.x, r.y, r.w, r.h); ctx.fill("evenodd");
-    ctx.globalAlpha = 1; ctx.strokeStyle = css.getPropertyValue("--color-ink"); ctx.lineWidth = 3;
+    ctx.globalAlpha = 1; ctx.strokeStyle = css.getPropertyValue("--ink"); ctx.lineWidth = 3;
     ctx.strokeRect(r.x, r.y, r.w, r.h);
     ctx.restore();
   }, []);
@@ -182,15 +182,15 @@ export default function ReportView() {
   // ---------- receipt ----------
   if (receipt) {
     return (
-      <ReporterPage current="/" aside={null} title={t("receipt_title")} chips={[t("trust_anonymous"), t("trust_private")]}>
+      <ReporterPage current="/report" aside={null} title={t("receipt_title")} chips={[t("trust_anonymous"), t("trust_private")]}>
         <div role="status" className="relative mb-6 animate-rise overflow-hidden rounded-stub bg-paper shadow-card ring-1 ring-line">
-          <div className="flex items-center gap-3 bg-leaf px-5 py-4 text-paper">
+          <div className="flex items-center gap-3 bg-leaf px-5 py-3.5 text-on-status">
             <span className="grid size-9 place-items-center rounded-full bg-paper text-leaf"><Icon name="check" className="size-5" stroke={2.4} /></span>
             <span className="font-semibold">{t("track_received")}</span>
           </div>
           <div className="px-5 pt-5 pb-6 text-center">
             <span className="text-sm text-ink-2">{t("label_code")}</span>
-            <p className="mt-1 text-[38px] font-semibold leading-tight tracking-[0.08em] tabular-nums">{receipt.code}</p>
+            <p className="mt-1 text-[30px] font-semibold leading-tight tracking-[0.08em] tabular-nums">{receipt.code}</p>
           </div>
           <div aria-hidden="true" className="relative">
             <span className="absolute top-1/2 -left-3 size-6 -translate-y-1/2 rounded-full bg-wash ring-1 ring-line" />
@@ -242,7 +242,7 @@ export default function ReportView() {
   );
 
   return (
-    <ReporterPage current="/" aside={aside} title={t("report_title")} intro={t("report_intro")} chips={[t("trust_anonymous"), t("trust_private")]}>
+    <ReporterPage current="/report" aside={aside} title={t("report_title")} intro={t("report_intro")} chips={[t("trust_anonymous"), t("trust_private")]}>
 
       <Step n={1}>
         <label htmlFor="text" className="label">{t("label_text")}</label>
@@ -255,13 +255,13 @@ export default function ReportView() {
           <legend className="label">{t("label_kind")}</legend>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {([["sale", "image", "kind_sale"], ["blackmail", "phone", "kind_blackmail"]] as const).map(([v, icon, k]) => (
-              <label key={v} className="group relative flex min-h-[76px] cursor-pointer items-center gap-3.5 rounded-2xl border-2 border-line bg-paper px-4 py-3.5 font-semibold transition-colors hover:border-ink-3 has-checked:border-ink has-checked:bg-ink-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink">
+              <label key={v} className="group relative flex min-h-[64px] cursor-pointer items-center gap-3 rounded-2xl border-[1.5px] border-line bg-paper px-3.5 py-3 text-sm font-semibold transition-colors hover:border-ink-3 has-checked:border-brand has-checked:bg-brand-soft/60 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand">
                 <input type="radio" name="kind" value={v} checked={kind === v} onChange={() => setKind(v)} className="peer absolute size-px opacity-0" />
-                <span className={`grid size-11 flex-none place-items-center rounded-2xl ${v === "sale" ? "bg-madder-soft text-madder" : "bg-saffron-soft text-ink"}`}>
+                <span className={`grid size-10 flex-none place-items-center rounded-xl ${v === "sale" ? "bg-brand-soft text-brand" : "bg-lilac-soft text-lilac"}`}>
                   <Icon name={icon} className="size-6" />
                 </span>
                 <span className="flex-1 leading-snug">{t(k)}</span>
-                <span className="grid size-6 flex-none place-items-center rounded-full border-2 border-line text-paper group-has-checked:border-ink group-has-checked:bg-ink">
+                <span className="grid size-6 flex-none place-items-center rounded-full border-2 border-line text-transparent group-has-checked:border-brand group-has-checked:bg-brand group-has-checked:text-white">
                   <Icon name="check" className="size-3.5" stroke={3} />
                 </span>
               </label>
@@ -300,7 +300,7 @@ export default function ReportView() {
               </div>
             )}
             <label className="flex min-h-tap items-center gap-3">
-              <input id="crop-on" type="checkbox" checked={cropOn} onChange={(e) => setCropOn(e.target.checked)} className="size-[22px] flex-none accent-ink" />
+              <input id="crop-on" type="checkbox" checked={cropOn} onChange={(e) => setCropOn(e.target.checked)} className="size-[22px] flex-none accent-[var(--brand)]" />
               {t("crop_switch")}
             </label>
             {cropOn && (

@@ -1,27 +1,95 @@
 @import "tailwindcss";
 
-/* Ashara tokens (ashara-design). The default palette is removed: only these colours exist. */
-@theme {
+/* Ashara theme (ashara-design). Colours are CSS variables so dark mode swaps the whole palette.
+   Tailwind's default palette is removed: only these colours exist. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #FFFFFF;      /* cards, inputs */
+  --wash: #FBF7FA;       /* page background */
+  --ink: #2B1B33;        /* text: deep aubergine */
+  --ink-2: #5F4F68;      /* secondary text */
+  --ink-3: #8F7F97;      /* muted text, placeholders */
+  --line: #EEE2EC;       /* borders */
+  --ink-soft: #F8EDF4;   /* tinted surfaces */
+  --brand: #A8326E;      /* raspberry: primary buttons, links, active nav */
+  --brand-2: #8C2659;    /* hover */
+  --brand-soft: #FBE7F1;
+  --on-brand: #FFFFFF;
+  --lilac: #6E54C8;      /* secondary accent */
+  --lilac-soft: #EFEAFD;
+  --saffron: #D9930A;    /* reported, waiting */
+  --saffron-soft: #FDF1DA;
+  --madder: #C2352B;     /* confirmed danger, destructive, quick exit */
+  --madder-soft: #FCE9E7;
+  --leaf: #1E7A50;       /* done, protected, sent */
+  --leaf-soft: #E1F3E9;
+  --on-status: #FFFFFF;  /* text on filled leaf or madder */
+  --hero: radial-gradient(70% 120% at 0% 0%, #FDE4F0 0%, transparent 60%),
+          radial-gradient(60% 120% at 100% 0%, #ECE4FF 0%, transparent 65%),
+          linear-gradient(180deg, #FFF7FB 0%, var(--wash) 100%);
+  --shadow-tint: 43 27 51;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #1D1622;
+  --wash: #130E17;
+  --ink: #F5EDF5;
+  --ink-2: #CBBBCF;
+  --ink-3: #93839A;
+  --line: #342A3B;
+  --ink-soft: #2A2031;
+  --brand: #C93A80;
+  --brand-2: #DD5596;
+  --brand-soft: #3B1E31;
+  --on-brand: #FFFFFF;
+  --lilac: #AC94F7;
+  --lilac-soft: #2A2342;
+  --saffron: #F0B23A;
+  --saffron-soft: #3A2D14;
+  --madder: #F26C61;
+  --madder-soft: #3C1D1B;
+  --leaf: #4CC38A;
+  --leaf-soft: #13302A;
+  --on-status: #10140F;
+  --hero: radial-gradient(70% 120% at 0% 0%, #3A1530 0%, transparent 60%),
+          radial-gradient(60% 120% at 100% 0%, #241A48 0%, transparent 65%),
+          linear-gradient(180deg, #19111D 0%, var(--wash) 100%);
+  --shadow-tint: 0 0 0;
+  color-scheme: dark;
+}
+
+@theme inline {
   --color-*: initial;
-  --color-paper: #FFFFFF;    /* page */
-  --color-wash: #F4F6FB;     /* page background, table stripes */
-  --color-ink: #1B2450;      /* indigo: text, primary buttons, the band */
-  --color-ink-2: #4A5578;    /* secondary text */
-  --color-ink-deep: #10163A; /* header glow, bottom */
-  --color-ink-glow: #2D3A7C; /* header glow, top right */
-  --color-ink-3: #7B84A6;    /* muted text on white, placeholder */
-  --color-line: #DCE1EC;     /* borders */
-  --color-ink-soft: #E9ECF8; /* selected tiles, icon badges, upload zones */
-  --color-saffron: #E3A008;  /* reported, caution, under review */
-  --color-madder: #B3261E;   /* confirmed danger, destructive, quick exit */
-  --color-leaf: #1F7A4D;     /* done, protected, sent */
-  --color-saffron-soft: #FDF3DC;
-  --color-madder-soft: #FBEAE8;
-  --color-leaf-soft: #E2F3EA;
+  --color-paper: var(--paper);
+  --color-wash: var(--wash);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-ink-soft: var(--ink-soft);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-lilac: var(--lilac);
+  --color-lilac-soft: var(--lilac-soft);
+  --color-saffron: var(--saffron);
+  --color-saffron-soft: var(--saffron-soft);
+  --color-madder: var(--madder);
+  --color-madder-soft: var(--madder-soft);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-on-status: var(--on-status);
   --color-transparent: transparent;
   --color-current: currentColor;
+  --color-white: #FFFFFF;
+}
+
+@theme {
   /* the /phone prop only */
-  --color-phone-body: #2A2F3A;
+  --color-phone-body: #2A2430;
   --color-phone-screen: #0F1A12;
   --color-phone-text: #7CF29A;
 
@@ -37,90 +105,64 @@
   --color-bank-ok: #1E8E5A;
 
   --radius-tight: 12px;      /* inputs, buttons, small tiles */
-  --radius-stub: 22px;       /* cards, the receipt, sheets */
-  --shadow-card: 0 1px 2px rgb(16 22 58 / 0.05), 0 10px 30px -8px rgb(16 22 58 / 0.14);
-  --shadow-lift: 0 8px 20px -6px rgb(27 36 80 / 0.45);
-  --shadow-bar: 0 -2px 24px -6px rgb(16 22 58 / 0.18);
-  --spacing-tap: 48px;       /* minimum touch target */
+  --radius-stub: 20px;       /* cards, the receipt, sheets */
+  --spacing-tap: 44px;       /* minimum touch target */
+  --shadow-card: 0 1px 2px rgb(var(--shadow-tint) / 0.05), 0 12px 32px -12px rgb(var(--shadow-tint) / 0.16);
+  --shadow-lift: 0 8px 22px -8px color-mix(in srgb, var(--brand) 60%, transparent);
+  --shadow-bar: 0 -2px 24px -8px rgb(var(--shadow-tint) / 0.22);
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Ethiopic", sans-serif;
-  --text-sm: 15px;
-  --text-base: 17px;
-  --text-lg: 21px;
-  --text-xl: 28px;
-  --text-2xl: 34px;
-  --font-weight-semibold: 650;
-  --animate-rise: rise 200ms ease-out;
+  --text-xs: 12px;
+  --text-sm: 13.5px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
+  --font-weight-semibold: 600;
+  --animate-rise: rise 220ms ease-out;
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 }
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
-  body { @apply bg-wash text-ink font-sans text-base leading-normal; }
+  body { @apply bg-wash text-ink font-sans text-base leading-normal antialiased transition-colors; }
   :lang(am) body, :lang(ti) body, body:lang(am), body:lang(ti) { line-height: 1.7; }
-  h1, h2, h3 { @apply font-semibold leading-tight; }
-  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  h1, h2, h3 { @apply font-semibold leading-tight tracking-[-0.01em]; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   a { text-underline-offset: 3px; }
+  ::selection { background: var(--brand-soft); }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 }
 
 @layer components {
-  /* The tibeb band: the only ornament. Saffron diamonds on indigo, madder and leaf bars. */
-  .tibeb {
-    height: 8px;
-    background:
-      repeating-linear-gradient(90deg, transparent 0 34px, var(--color-madder) 34px 36px, transparent 36px 40px,
-                                var(--color-leaf) 40px 42px, transparent 42px 48px),
-      linear-gradient(135deg, var(--color-ink) 25%, transparent 25%) -4px 0 / 8px 8px,
-      linear-gradient(225deg, var(--color-ink) 25%, transparent 25%) -4px 0 / 8px 8px,
-      linear-gradient(315deg, var(--color-ink) 25%, transparent 25%) 0 0 / 8px 8px,
-      linear-gradient(45deg, var(--color-ink) 25%, transparent 25%) 0 0 / 8px 8px,
-      var(--color-saffron);
-  }
-  @media (min-width: 720px) {
-    .tibeb {
-      height: 12px;
-      background:
-        repeating-linear-gradient(90deg, transparent 0 51px, var(--color-madder) 51px 54px, transparent 54px 60px,
-                                  var(--color-leaf) 60px 63px, transparent 63px 72px),
-        linear-gradient(135deg, var(--color-ink) 25%, transparent 25%) -6px 0 / 12px 12px,
-        linear-gradient(225deg, var(--color-ink) 25%, transparent 25%) -6px 0 / 12px 12px,
-        linear-gradient(315deg, var(--color-ink) 25%, transparent 25%) 0 0 / 12px 12px,
-        linear-gradient(45deg, var(--color-ink) 25%, transparent 25%) 0 0 / 12px 12px,
-        var(--color-saffron);
-    }
-  }
-
   .field-input {
-    @apply w-full min-h-tap rounded-tight border-[1.5px] border-line bg-paper px-4 py-3 text-ink placeholder:text-ink-3 hover:border-ink-3 focus-visible:border-ink focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-ink-soft;
+    @apply w-full min-h-tap rounded-tight border border-line bg-paper px-3.5 py-2.5 text-ink placeholder:text-ink-3 hover:border-ink-3 focus-visible:border-brand focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-brand-soft;
   }
   .btn, .btn-primary, .btn-fill, .btn-danger {
-    @apply inline-flex min-h-tap cursor-pointer items-center justify-center gap-2 rounded-tight border-[1.5px] border-line bg-paper px-5 font-semibold text-ink no-underline transition-colors hover:border-ink-3 hover:bg-wash disabled:cursor-progress disabled:opacity-60;
+    @apply inline-flex min-h-tap cursor-pointer items-center justify-center gap-2 rounded-tight border border-line bg-paper px-4 text-sm font-semibold text-ink no-underline transition-colors hover:border-ink-3 hover:bg-ink-soft disabled:cursor-progress disabled:opacity-60;
   }
-  .btn-primary { @apply w-full min-h-[56px] rounded-2xl border-0 bg-ink text-paper text-lg shadow-lift hover:bg-ink-2; }
-  .btn-fill { @apply border-ink bg-ink text-paper hover:border-ink-2 hover:bg-ink-2; }
+  .btn-primary { @apply w-full min-h-12 rounded-xl border-0 bg-brand text-base text-on-brand shadow-lift hover:bg-brand-2; }
+  .btn-fill { @apply border-brand bg-brand text-on-brand hover:border-brand-2 hover:bg-brand-2; }
   .btn-danger { @apply border-madder/40 text-madder hover:border-madder hover:bg-madder-soft; }
-  .btn-small { @apply min-h-9 rounded-[10px] px-3.5 text-sm; }
-  .linkbtn { @apply inline-flex min-h-tap cursor-pointer items-center gap-1.5 border-0 bg-transparent py-2 font-semibold text-ink underline decoration-ink-3 decoration-2 underline-offset-4 hover:decoration-ink; }
-  .label { @apply mb-2 block font-semibold; }
-  .help { @apply mt-2 text-sm text-ink-2; }
-  .msg, .msg-error, .msg-ok, .msg-wait { @apply my-4 max-w-[60ch] animate-rise rounded-tight border-l-4 border-ink bg-ink-soft px-4 py-3; }
+  .btn-small { @apply min-h-8 rounded-[9px] px-3 text-[13px]; }
+  .linkbtn { @apply inline-flex min-h-tap cursor-pointer items-center gap-1.5 border-0 bg-transparent py-2 text-sm font-semibold text-brand underline decoration-brand/40 decoration-2 underline-offset-4 hover:decoration-brand; }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+  .help { @apply mt-1.5 text-[13px] text-ink-2; }
+  .msg, .msg-error, .msg-ok, .msg-wait { @apply my-4 max-w-[60ch] animate-rise rounded-tight border-l-4 border-brand bg-brand-soft px-3.5 py-2.5 text-sm; }
   .msg-error { @apply border-madder bg-madder-soft; }
   .msg-ok { @apply border-leaf bg-leaf-soft; }
   .msg-wait { @apply border-saffron bg-saffron-soft; }
-  .card { @apply rounded-stub bg-paper shadow-card; }
-  .sheet { @apply relative rounded-t-[28px] bg-paper px-5 pt-7 pb-9 shadow-card md:rounded-stub md:px-10 md:pt-10 md:pb-11; }
-  .badge { @apply grid size-10 flex-none place-items-center rounded-full bg-ink-soft text-ink; }
-  .status-label { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-wash px-2.5 py-0.5 text-[13px] font-semibold text-ink-2 ring-1 ring-line; }
+  .card { @apply rounded-stub border border-line bg-paper shadow-card; }
+  .sheet { @apply relative rounded-t-[24px] border-line bg-paper px-5 pt-6 pb-8 shadow-card md:rounded-stub md:border md:px-9 md:pt-8 md:pb-9; }
+  .badge { @apply grid size-9 flex-none place-items-center rounded-full bg-brand-soft text-brand; }
+  .eyebrow { @apply text-xs font-semibold tracking-[0.04em] text-brand; }
+  .status-label { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-wash px-2.5 py-0.5 text-xs font-semibold text-ink-2 ring-1 ring-line; }
   .status-wait { @apply bg-saffron-soft text-ink ring-saffron/50; }
   .status-done { @apply bg-leaf-soft text-leaf ring-leaf/30; }
   .status-danger { @apply bg-madder-soft text-madder ring-madder/30; }
-  /* Upload zone: a soft indigo field with a dashed edge. */
-  .drop { @apply relative flex cursor-pointer items-center gap-4 rounded-stub border-2 border-dashed border-ink-3/50 bg-ink-soft/60 p-4 font-semibold transition-colors hover:border-ink hover:bg-ink-soft focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink; }
-  /* The hero: indigo deepening downward, with a soft light on the right. Its top edge matches the bar. */
-  .hero {
-    background:
-      radial-gradient(60% 90% at 88% 35%, var(--color-ink-glow) 0%, transparent 70%),
-      linear-gradient(180deg, var(--color-ink) 0%, var(--color-ink-deep) 100%);
-  }
+  /* Upload zone: a soft tinted field with a dashed edge. */
+  .drop { @apply relative flex cursor-pointer items-center gap-3.5 rounded-stub border-2 border-dashed border-brand/25 bg-brand-soft/50 p-3.5 text-sm font-semibold transition-colors hover:border-brand/60 hover:bg-brand-soft focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand; }
+  .hero { background: var(--hero); }
+  .glass { @apply bg-paper/85 backdrop-blur-md; }
 }

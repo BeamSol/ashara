@@ -1,6 +1,6 @@
 // Small helpers shared by every Ashara page.
 
-// Only these keys ever go in localStorage: reporter key, owner key, language.
+// Only these keys ever go in localStorage: reporter key, owner key, language, light/dark choice.
 export type StoredKey = "ashara_reporter_key" | "ashara_owner_key";
 
 export function randomKey(): string {

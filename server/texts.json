@@ -804,5 +804,145 @@
   "ti": "ዋላ ሓንቲ ኣይሕተምን",
   "en": "Nothing is published",
   "_review": true
+ },
+ "nav_home": {
+  "en": "Home",
+  "am": "መነሻ",
+  "om": "Fuula jalqabaa",
+  "ti": "መበገሲ",
+  "_review": true
+ },
+ "theme_dark": {
+  "en": "Dark mode",
+  "am": "ጨለማ ገጽታ",
+  "om": "Haala dukkanaa",
+  "ti": "ጸልማት ገጽ",
+  "_review": true
+ },
+ "theme_light": {
+  "en": "Light mode",
+  "am": "ብሩህ ገጽታ",
+  "om": "Haala ifaa",
+  "ti": "ብሩህ ገጽ",
+  "_review": true
+ },
+ "land_title": {
+  "en": "Stop a private photo from spreading. Follow the money behind it.",
+  "am": "የግል ፎቶ እንዳይሰራጭ አስቁም። ከጀርባው ያለውን ገንዘብ ተከታተል።",
+  "om": "Suuraan dhuunfaa akka hin faffaane dhorki. Maallaqa duuba isaa jiru hordofi.",
+  "ti": "ውልቃዊ ስእሊ ከይዝርጋሕ ደው ኣብል። ኣብ ድሕሪኡ ዘሎ ገንዘብ ተኸታተል።",
+  "_review": true
+ },
+ "land_intro": {
+  "en": "Ashara helps women in Ethiopia protect private photos and report the payment accounts that sell them or demand money. It is free and anonymous, and nothing is published.",
+  "am": "አሻራ በኢትዮጵያ ያሉ ሴቶች የግል ፎቶዎቻቸውን እንዲጠብቁ እና ፎቶዎችን የሚሸጡ ወይም ገንዘብ የሚጠይቁ የክፍያ አካውንቶችን ሪፖርት እንዲያደርጉ ይረዳል። ነጻ እና ስም-አልባ ነው፤ ምንም አይታተምም።",
+  "om": "Asharaan dubartoonni Itoophiyaa suuraa dhuunfaa isaanii akka eegatan, herrega kaffaltii suuraa gurguruu ykn maallaqa gaafatu akka gabaasan gargaara. Bilisa, maqaa malee, homtuu hin maxxanfamu.",
+  "ti": "አሻራ ኣብ ኢትዮጵያ ዘለዋ ደቂ ኣንስትዮ ውልቃዊ ስእለን ክሕልዋን ስእሊ ዝሸጡ ወይ ገንዘብ ዝሓቱ ሕሳባት ክሕብራን ይሕግዝ። ብናጻን ብዘይ ስምን እዩ፤ ዋላ ሓንቲ ኣይሕተምን።",
+  "_review": true
+ },
+ "land_how_title": {
+  "en": "How Ashara works",
+  "am": "አሻራ እንዴት ይሰራል",
+  "om": "Asharaan akkamitti hojjeta",
+  "ti": "አሻራ ብኸመይ ይሰርሕ",
+  "_review": true
+ },
+ "land_shield_text": {
+  "en": "Make a code from your photo on your own phone. Groups that use Ashara remove copies that match. The photo never leaves your phone.",
+  "am": "በራስህ ስልክ ላይ ከፎቶህ ኮድ ስራ። አሻራን የሚጠቀሙ ግሩፖች የሚመሳሰሉ ቅጂዎችን ያስወግዳሉ። ፎቶው ከስልክህ አይወጣም።",
+  "om": "Bilbila kee irratti suuraa kee irraa koodii uumi. Gareewwan Ashara fayyadaman garagalchoota walfakkaatan ni haqu. Suuraan bilbila kee irraa hin bahu.",
+  "ti": "ኣብ ናትካ ስልኪ ካብ ስእልኻ ኮድ ስራሕ። አሻራ ዝጥቀማ ጉጅለታት ዝመሳሰሉ ቅዳሓት የወግዳ። እቲ ስእሊ ካብ ስልክኻ ኣይወጽእን።",
+  "_review": true
+ },
+ "land_trace_title": {
+  "en": "Report an account",
+  "am": "አካውንት ሪፖርት አድርግ",
+  "om": "Herrega gabaasi",
+  "ti": "ሕሳብ ሓብር",
+  "_review": true
+ },
+ "land_trace_text": {
+  "en": "Report the payment account in a sale post or a blackmail message. When three different people report it, a person reviews it and the payment provider checks it.",
+  "am": "በሽያጭ ፖስት ወይም በማስፈራሪያ መልእክት ውስጥ ያለውን የክፍያ አካውንት ሪፖርት አድርግ። ሦስት የተለያዩ ሰዎች ሲያሳውቁ ሰው ይገመግመዋል፤ የክፍያ አገልግሎት ሰጪው ያረጋግጠዋል።",
+  "om": "Herrega kaffaltii maxxansa gurgurtaa ykn ergaa doorsisaa keessa jiru gabaasi. Yeroo namoonni sadii adda addaa gabaasan, namni ni qorata, dhiyeessaan kaffaltii ni mirkaneessa.",
+  "ti": "ኣብ ናይ መሸጣ ፖስት ወይ ናይ ምፍርራሕ መልእኽቲ ዘሎ ሕሳብ ክፍሊት ሓብር። ሰለስተ ዝተፈላለዩ ሰባት ምስ ዝሕብሩ ሰብ ይግምግሞ፡ ኣገልግሎት ሃቢ ክፍሊት ድማ የረጋግጾ።",
+  "_review": true
+ },
+ "land_warn_title": {
+  "en": "Warnings before paying",
+  "am": "ከመክፈል በፊት ማስጠንቀቂያ",
+  "om": "Akeekkachiisa kaffaltii dura",
+  "ti": "ቅድሚ ምኽፋል መጠንቀቕታ",
+  "_review": true
+ },
+ "land_warn_text": {
+  "en": "After the provider confirms an account, partner banks can warn people before they send money to it.",
+  "am": "አገልግሎት ሰጪው አካውንቱን ካረጋገጠ በኋላ አጋር ባንኮች ሰዎች ገንዘብ ከመላካቸው በፊት ማስጠንቀቅ ይችላሉ።",
+  "om": "Erga dhiyeessaan herrega mirkaneessee booda, baankonni michuu namoota osoo maallaqa hin ergin dura akeekkachiisuu danda'u.",
+  "ti": "ኣገልግሎት ሃቢ ነቲ ሕሳብ ምስ ኣረጋገጸ፡ መሻርኽቲ ባንክታት ሰባት ገንዘብ ቅድሚ ምልኣኾም ከጠንቅቑ ይኽእሉ።",
+  "_review": true
+ },
+ "land_promise_title": {
+  "en": "What Ashara never does",
+  "am": "አሻራ ፈጽሞ የማያደርገው",
+  "om": "Wanta Asharaan gonkumaa hin goone",
+  "ti": "አሻራ ፈጺሙ ዘይገብሮ",
+  "_review": true
+ },
+ "promise_name": {
+  "en": "Ask your name or store your phone number",
+  "am": "ስምህን አይጠይቅም፣ ስልክ ቁጥርህን አያስቀምጥም",
+  "om": "Maqaa kee hin gaafatu, lakkoofsa bilbilaa kee hin kuusu",
+  "ti": "ስምካ ኣይሓትትን፡ ቁጽሪ ስልክኻ ኣይዕቅብን",
+  "_review": true
+ },
+ "promise_photo": {
+  "en": "Upload or keep your photo",
+  "am": "ፎቶህን አይጭንም ወይም አያስቀምጥም",
+  "om": "Suuraa kee hin olkaa'u, hin kuusu",
+  "ti": "ስእልኻ ኣይጽዕንን ኣይዕቅብን",
+  "_review": true
+ },
+ "promise_publish": {
+  "en": "Publish accounts, channels or people",
+  "am": "አካውንቶችን፣ ቻናሎችን ወይም ሰዎችን አያትምም",
+  "om": "Herrega, chaanaala ykn namoota hin maxxansu",
+  "ti": "ሕሳባት፡ ቻነላት ወይ ሰባት ኣይሓትምን",
+  "_review": true
+ },
+ "promise_pay": {
+  "en": "Tell you to contact or pay anyone",
+  "am": "ማንንም እንድታገኝ ወይም እንድትከፍል አይነግርህም",
+  "om": "Nama kamiyyuu akka quunnamtu ykn kaffaltu sitti hin himu",
+  "ti": "ንዝኾነ ሰብ ክትራኸብ ወይ ክትከፍል ኣይነግረካን",
+  "_review": true
+ },
+ "land_check_title": {
+  "en": "Already sent a report?",
+  "am": "ሪፖርት ልከሃል?",
+  "om": "Gabaasa ergiteettaa?",
+  "ti": "ሪፖርት ሰዲድካ ዲኻ?",
+  "_review": true
+ },
+ "land_check_text": {
+  "en": "Check where it is with the code on your receipt.",
+  "am": "በደረሰኝህ ላይ ባለው ኮድ የት እንደደረሰ ተመልከት።",
+  "om": "Koodii ragaa kee irra jiruun eessa akka gahe ilaali.",
+  "ti": "ብኮድ ቅብሊትካ ኣበይ ከም ዘሎ ርአ።",
+  "_review": true
+ },
+ "footer_exit": {
+  "en": "Press Esc twice to leave this page quickly.",
+  "am": "ገጹን በፍጥነት ለመዝጋት Esc ሁለት ጊዜ ተጫን።",
+  "om": "Fuula kana dafee cufuuf Esc si'a lama tuqi.",
+  "ti": "ነዚ ገጽ ቀልጢፍካ ክትዓጽዎ Esc ክልተ ግዜ ጠውቕ።",
+  "_review": true
+ },
+ "footer_demo": {
+  "en": "Prototype. All accounts and numbers shown are made up for the demo.",
+  "am": "ናሙና ነው። የሚታዩት አካውንቶችና ቁጥሮች በሙሉ ለማሳያ የተፈጠሩ ናቸው።",
+  "om": "Fakkeenya. Herregni fi lakkoofsi mul'atan hundi agarsiisaaf kan uumaman.",
+  "ti": "ፈተነ እዩ። ዝርኣዩ ሕሳባትን ቁጽርታትን ኩሎም ንመርኣዪ ዝተፈጥሩ እዮም።",
+  "_review": true
  }
 }

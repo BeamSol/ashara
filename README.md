@@ -60,12 +60,13 @@ Tests: in `server/`, `.venv/bin/pip install pytest && .venv/bin/pytest` (12 test
 
 | Path | Who uses it |
 |---|---|
-| `/` | Report an account. Also holds the screenshot vault and the optional crop |
+| `/` | Landing page: what Ashara does, the two ways in, what it never does |
+| `/report` | Report an account. Also holds the screenshot vault and the optional crop |
 | `/status` | Check a report by its receipt code |
 | `/shield` | Protect a photo or a phone number |
 | `/shield/alerts` | See blocked attempts (only this phone's owner key) |
 | `/phone` | Feature-phone prop for the USSD menu (dial `*888#`) |
-| `/review` | Reviewer: queue and map (needs the reviewer key) |
+| `/review` | Reviewer: queue and map (needs the reviewer key). Staff pages share a sidebar |
 | `/provider` | Payment provider console (needs the provider API key) |
 | `/bank` | Mock third-party bank app |
 
@@ -78,7 +79,7 @@ Tests: in `server/`, `.venv/bin/pip install pytest && .venv/bin/pytest` (12 test
    `Pay to see more: 300 birr telebirr 0900 000 001`. Guard deletes it and posts one line.
 3. On the same phone, open `/shield/alerts`: "1 attempt to post your photo was blocked."
 4. Open `/review`: 0900 000 001 appears on the map, linked to the group, from `shield`.
-5. Send two more reports for 0900 000 001: one on `/` and one on `/phone`
+5. Send two more reports for 0900 000 001: one on `/report` and one on `/phone`
    (`*888#`, then 1, 1, the number, a channel name). The row turns **ready**.
 6. Press **Approve**. The case shows **sent**, and `/provider` shows the alert with
    "signature verified".
@@ -133,7 +134,7 @@ Last verified in this session through the real pages in headless Chrome and with
   USSD numbers get a salted HMAC on arrival.
 - Access logging is disabled in code (`server/app/main.py`), so no IP address is logged.
 - Reviewer and partner keys sit in `sessionStorage` for one tab. `localStorage` holds
-  only the reporter key, the owner key and the language.
+  only the reporter key, the owner key, the language and the light or dark choice.
 - Guard and Shield attempts are scoped: only Guard can call match or attempt or send
   `shield` reports, and alerts come back only for the same owner key.
 - Every number in the repo is in the fake range (`server/seed/FAKE_RANGE.md`).

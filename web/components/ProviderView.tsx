@@ -1,7 +1,7 @@
 "use client";
 // Provider console. Owner: E3. Plays the payment provider's staff screen.
 import { Fragment, useCallback, useEffect, useState } from "react";
-import { Header } from "./Chrome";
+import { DeskShell } from "./Chrome";
 import { DeskLogin } from "./DeskLogin";
 import { fmtAccount } from "@/lib/ashara";
 
@@ -67,15 +67,14 @@ export default function ProviderView() {
   ] : [];
 
   return (
-    <>
-      <Header nav={false} wide sub="Provider console" home="/provider" />
+    <DeskShell active="/provider">
       {!pk ? (
         <DeskLogin title="Partner sign-in" label="Partner API key" button="Open alerts" error={loginErr}
           onKey={(k) => { sessionStorage.setItem("ashara_partner_key", k); setLoginErr(null); setPk(k); }} />
       ) : (
-        <main className="px-4 pt-5 pb-8 md:px-6">
+        <main className="px-4 pt-6 pb-10 md:px-8">
           <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <h1 className="mr-2 text-xl">{partner ? `Alerts for ${partner}` : "Alerts"}</h1>
+            <h1 className="mr-2 text-[22px]">{partner ? `Alerts for ${partner}` : "Alerts"}</h1>
             {hook && <span className={`status-label ${hook.includes("verified") ? "status-done" : hook.includes("FAILED") ? "status-danger" : ""}`}>{hook}</span>}
           </div>
           {err && <p role="alert" className="msg-error">{err}</p>}
@@ -87,7 +86,7 @@ export default function ProviderView() {
                 <tbody>
                   {alerts.length === 0 && <tr><td colSpan={10} className="h-10 px-2.5">No alerts yet.</td></tr>}
                   {alerts.map((a) => (
-                    <tr key={a.case_id} className={`hover:bg-wash [&>td:first-child]:pl-4 ${open?.id === a.case_id ? "bg-ink-soft" : ""}`}>
+                    <tr key={a.case_id} className={`hover:bg-wash [&>td:first-child]:pl-4 ${open?.id === a.case_id ? "bg-brand-soft/60" : ""}`}>
                       {[`#${a.case_id}`, fmtAccount(a.account), a.kind, a.level, a.counts.reports, a.counts.reporters, a.counts.channels,
                         new Date(a.sent_at).toLocaleTimeString()].map((v, i) => <td key={i} className="h-12 whitespace-nowrap border-b border-line px-2.5">{v}</td>)}
                       <td className="border-b border-line px-2.5"><span className={`status-label ${ST[a.status][1]}`}>{ST[a.status][0]}</span></td>
@@ -128,6 +127,6 @@ export default function ProviderView() {
           </div>
         </main>
       )}
-    </>
+    </DeskShell>
   );
 }
