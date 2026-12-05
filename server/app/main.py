@@ -5,6 +5,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi import Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -55,12 +56,13 @@ def health() -> dict:
 
 
 @app.get("/api/demo/keys", include_in_schema=False)
-def demo_keys() -> dict:
+def demo_keys(response: Response) -> dict:
     """Desk keys for testers, shown on /demo and the sign-in screens. Only while ASHARA_DEMO_KEYS=1:
     with it on, anyone who has the address can open /review and /provider. Off by default."""
     if os.environ.get("ASHARA_DEMO_KEYS") != "1":
         raise HTTPException(404, "Demo keys are off.")
     import json
+    response.headers["Cache-Control"] = "no-store"
     s = json.loads(config.SECRETS_PATH.read_text())
     return {"reviewer": s["reviewer_key"],
             "partners": [{"name": "Demo mobile money", "key": s["partners"]["mobile"]["api_key"], "accounts": "0900 ... numbers"},

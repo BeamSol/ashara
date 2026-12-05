@@ -3,10 +3,9 @@ import { useEffect, useState } from "react";
 
 export type DemoKeys = { reviewer: string; partners: { name: string; key: string; accounts: string }[] };
 
-let cached: Promise<DemoKeys | null> | null = null;
+/** Always fresh: a reset makes new keys, and an old key would be refused. */
 export function loadDemoKeys(): Promise<DemoKeys | null> {
-  if (!cached) cached = fetch("/api/demo/keys").then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  return cached;
+  return fetch("/api/demo/keys", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 }
 
 export function useDemoKeys(): DemoKeys | null {
