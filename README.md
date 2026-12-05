@@ -167,6 +167,23 @@ Last verified in this session through the real pages in headless Chrome and with
   laptop, not counting Telegram.
 - Approval to provider alert: immediate (same service).
 
+## Landing photos (optional)
+
+The landing preview can show real people behind its four scenes. Drop up to four files into
+`web/public/img/` named `people-1.jpg` (Shield), `people-2.jpg` (receipt), `people-3.jpg`
+(USSD phone) and `people-4.jpg` (bank warning), then `cd web && npm run build`. A missing
+file just shows the drawn scene, so any number from 0 to 4 works.
+
+- Only team members or friends who agreed in writing that their photo may appear on Ashara.
+  Keep the signed note with the team, not in the repo.
+- Ordinary, fully clothed, everyday scenes: someone using a phone, at a coffee ceremony,
+  in a market or an office. Never posed as a victim, never sad or hiding a face, no children.
+- No stock or web photos: their subjects never agreed to appear next to this subject.
+- Landscape, about 1200 x 800, under 250 KB each (export at JPEG quality 75). Remove location
+  data first: `.venv/bin/python -c "from PIL import Image, ImageOps; ImageOps.exif_transpose(Image.open('in.jpg')).convert('RGB').save('people-1.jpg', quality=75)"`
+  in `server/` re-saves without EXIF.
+- Files are served from `/img` by the same service (no CDN).
+
 ## Safety notes
 
 - No route accepts an image except the optional crop, and that is capped at 60 KB.

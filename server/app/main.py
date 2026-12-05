@@ -44,6 +44,9 @@ if (WEB / "_next").is_dir():
 if (WEB / "models").is_dir():
     # The on-phone person check (Shield). Weights only: the photo is checked in the browser.
     app.mount("/models", StaticFiles(directory=WEB / "models"), name="models")
+if (WEB / "img").is_dir():
+    # Landing-page photos: team members who agreed in writing (see README). Optional.
+    app.mount("/img", StaticFiles(directory=WEB / "img"), name="img")
 
 PAGE_PATHS = ["/", "/report", "/status", "/phone", "/review", "/provider", "/bank", "/shield", "/shield/alerts", "/demo"]
 

@@ -8,7 +8,7 @@ import { Icon, type IconName } from "./Icon";
 import { useT } from "@/lib/i18n";
 
 /** The product preview: four small scenes that change every few seconds (Shield, receipt, USSD, bank).
- *  Drawn with the real page styles; decorative, so hidden from screen readers. */
+ *  Drawn with the real page styles, each over an optional photo; decorative, so hidden from screen readers. */
 const SLIDES = 4;
 function Preview() {
   const { t } = useT();
@@ -21,8 +21,24 @@ function Preview() {
   }, [hold]);
   const ussd = (TEXTS as any).ussd_menu.am as string;
 
+  // Optional photos of real people: /img/people-1.jpg … people-4.jpg, team members who agreed in
+  // writing (README, "Landing photos"). A missing file falls back to the drawn scene alone.
+  const [pics, setPics] = useState<boolean[]>([false, false, false, false]);
+  const any = pics.some(Boolean);
+  useEffect(() => {
+    pics.forEach((_, n) => {
+      const im = new Image();
+      im.onload = () => setPics((p) => p.map((v, k) => (k === n ? true : v)));
+      im.src = `/img/people-${n + 1}.jpg`;
+    });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const slide = (n: number, body: React.ReactNode) => (
-    <div className={`absolute inset-0 flex items-center justify-center transition-all duration-700 ease-out ${i === n ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}>{body}</div>
+    <div className={`absolute inset-0 flex flex-col items-center transition-all duration-700 ease-out ${pics[n] ? "justify-end" : "justify-center"} ${i === n ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {pics[n] && <img src={`/img/people-${n + 1}.jpg`} alt="" draggable={false}
+        className="absolute inset-x-0 top-0 h-[250px] w-full rounded-[28px] object-cover shadow-card ring-1 ring-line" />}
+      <div className={pics[n] ? "relative flex w-full origin-bottom scale-[0.82] justify-center" : "contents"}>{body}</div>
+    </div>
   );
   const Card = ({ children, tilt }: { children: React.ReactNode; tilt: string }) => (
     <div className={`card relative w-full max-w-[340px] overflow-hidden ${tilt}`}><div className="tibeb" />{children}</div>
@@ -31,7 +47,7 @@ function Preview() {
   return (
     <div aria-hidden="true" className="relative mx-auto w-full max-w-[380px] select-none" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
       <div className="absolute -inset-6 rounded-[40px] bg-[radial-gradient(closest-side,var(--brand-soft),transparent)]" />
-      <div className="relative h-[300px]">
+      <div className={`relative ${any ? "h-[380px]" : "h-[300px]"}`}>
         {slide(0, (
           <Card tilt="rotate-[-2deg]">
             <div className="p-4">
