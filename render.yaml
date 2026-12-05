@@ -1,0 +1,22 @@
+# Render blueprint: the Ashara API (FastAPI) as one web service. The pages are served from
+# Vercel (deploy/vercel/make.py), which forwards /api, /partner, /ussd ... to this service.
+# Free plan: the disk is wiped on each restart, so the service starts from seed data
+# (synthetic numbers only, server/seed/FAKE_RANGE.md) with fresh demo keys.
+services:
+  - type: web
+    name: ashara-api
+    runtime: python
+    plan: free
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: "[ -f instance/secrets.json ] || python -m seed.reset; uvicorn app.main:app --host 0.0.0.0 --port $PORT --no-access-log"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.1"
+      - key: ASHARA_USSD_SALT
+        generateValue: true
+      # 1 = /demo shows the reviewer and partner keys to anyone with the address. Leave 0
+      # unless testers need it (all data is synthetic, but the desks are then open).
+      - key: ASHARA_DEMO_KEYS
+        value: "0"
