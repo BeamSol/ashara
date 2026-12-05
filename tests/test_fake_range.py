@@ -29,6 +29,7 @@ def test_only_fake_numbers():
     bad = []
     for p in _files():
         text = p.read_text(encoding="utf-8", errors="ignore")
+        text = re.sub(r"<svg.*?</svg>", "", text, flags=re.S)   # icon path data, not numbers
         squashed = re.sub(r"(?<=\d)[ .\- ](?=\d)", "", text)
         for m in LONG_DIGITS.finditer(squashed):
             d = m.group(0)
