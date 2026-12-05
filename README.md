@@ -1,7 +1,17 @@
 # Gasha
 
-Shield stops a private photo from spreading; Trace follows the money behind
-leaked-image channels and blackmail. One FastAPI service serves the API and all pages.
+Gasha protects women in Ethiopia from private images being spread and from
+blackmail. It has two parts that share one service:
+
+- **Shield**: a woman turns her photo into a short code on her own phone. Guard, a
+  Telegram bot in protected groups, removes any posted photo that matches. The photo
+  itself never leaves her phone.
+- **Trace**: anyone can anonymously report the payment account behind a leaked-image
+  channel or a blackmail demand. When 3 different people report it, a reviewer
+  approves it and the payment provider confirms it. A bank app can then warn people
+  before they pay that account.
+
+When Guard removes a post with a "pay here" line, that line becomes a Trace report.
 
 ## Run (three commands)
 
@@ -11,30 +21,127 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log
 ```
 
-`--no-access-log` keeps client IPs out of the logs (safety rule 4). Copy
-`.env.example` to `.env` for the bot token and salts.
+`seed.reset` prints four keys and writes them to `instance/secrets.json`, which git
+ignores. You need the **reviewer key** for `/review` and the **provider API key** for
+`/provider`. Run the reset again at any time to wipe the data and make new keys.
 
-Tests: `.venv/bin/pip install pytest && .venv/bin/pytest`
+Guard (the Telegram bot) runs in a second terminal:
 
-## Demo steps
+```
+cp .env.example .env    # put the bot token from BotFather in it
+set -a; . ./.env; set +a; .venv/bin/python -m bot.guard
+```
 
-See `.claude/skills/gasha-demo-check/SKILL.md` (the chain, steps 1 to 9).
+In BotFather, turn privacy mode off (`/setprivacy` -> Disable). Add the bot to the test
+group as an admin with "Delete messages", then send `/gasha_check` in the group to
+confirm it can delete.
+
+For phones, put a tunnel in front of port 8000. All URLs in the pages are relative.
+
+Tests: `.venv/bin/pip install pytest && .venv/bin/pytest` (12 tests) and
+`node tests/extract_js_test.js`.
+
+## Pages
+
+| Path | Who uses it |
+|---|---|
+| `/` | Report an account. Also holds the screenshot vault and the optional crop |
+| `/status` | Check a report by its receipt code |
+| `/shield` | Protect a photo or a phone number |
+| `/shield/alerts` | See blocked attempts (only this phone's owner key) |
+| `/phone` | Feature-phone prop for the USSD menu (dial `*888#`) |
+| `/review` | Reviewer: queue and map (needs the reviewer key) |
+| `/provider` | Payment provider console (needs the provider API key) |
+| `/bank` | Mock third-party bank app |
+
+## Demo steps (the chain)
+
+1. On a phone, open `/shield`, tap **Choose a photo** and pick the stand-in
+   (`tests/fixtures/standin_cup.jpg`, a coffee cup). The page shows "Photo sent: 0 bytes"
+   and "Code sent: 32 bytes". **What was sent** shows the exact request body.
+2. In the test group, post the same photo (Telegram recompresses it) with the caption
+   `Pay to see more: 300 birr telebirr 0900 000 001`. Guard deletes it and posts one line.
+3. On the same phone, open `/shield/alerts`: "1 attempt to post your photo was blocked."
+4. Open `/review`: 0900 000 001 appears on the map, linked to the group, from `shield`.
+5. Send two more reports for 0900 000 001: one on `/` and one on `/phone`
+   (`*888#`, then 1, 1, the number, a channel name). The row turns **ready**.
+6. Press **Approve**. The case shows **sent**, and `/provider` shows the alert with
+   "signature verified".
+7. In `/provider`, press **Open case** (the sealed file is decrypted with the partner
+   key), then **Confirmed**.
+8. On `/bank`, send to 0900 000 001: the warning appears. Send to 0900 000 050 (a clean
+   seed account): no warning.
+9. On `/status`, enter the receipt code from step 5: "The provider confirmed this account."
 
 ## What is real, mocked, not built
 
+Last verified in this session through the real pages in headless Chrome and with curl
+(details below).
+
 | Part | State |
 |---|---|
-| Service skeleton, schema, health route | Real |
-| Report, status, vault, crop (E1) | Not built |
-| Trace API, partner loop, USSD (E2) | Not built |
-| Extraction, seed data, review/provider/bank pages (E3) | Not built |
-| Guard bot, Python fingerprint (E4) | Not built |
-| Shield page and API (E5) | Not built |
-| Translations am / om / ti | Not written (English only, marked for review) |
+| Shield fingerprint in the browser, offline until send, "what was sent" panel | Real, tested in Chrome, including offline |
+| Shield API: fingerprint (5 per owner per day), match, attempt, alerts, withdraw | Real |
+| Protect my phone number (SHA-256 of the number) and Guard deleting messages that contain it | Real, logic tested |
+| Guard bot decisions: fingerprint in memory, match, delete, notice, attempt, report | Real, tested against the service without Telegram |
+| Guard talking to Telegram | Written, **not run here**: needs a bot token and a test group |
+| Report page: extraction, correction, receipt stub, first aid for blackmail | Real |
+| Vault (PBKDF2 200k + AES-GCM in IndexedDB) | Real, tested: lock, reload, wrong PIN refused, right PIN opens |
+| Optional crop (off by default, under 60 KB, service rejects larger) | Real |
+| Trace: hash chain, levels, 3-reporter threshold, queue, map, approve or reject | Real |
+| Case file sealed to the partner (PyNaCl SealedBox), HMAC-signed webhook | Real crypto |
+| Payment provider and bank backends | **Mocked** inside this service (`/demo-partner/*`, `/demo-bank/*`) |
+| USSD | Real Africa's Talking request format; the phone is a web prop, not a real short code |
+| Languages | English final. Amharic, Afaan Oromoo and Tigrinya drafted by Claude: **every key needs a native speaker's check** (`"_review": true` in `static/texts.json`) |
+| PDQ fingerprint | Not built; both sides use the 256-bit difference hash |
+| Private-chat "no copy" path in Guard | Not built |
+| Mock marketplace upload page | Not built |
+
+## Numbers for the deck (measured)
+
+- Extraction: 18 of 18 posts in `seed/posts.csv` correct, in Python and in JS.
+- Fingerprint distance to the original, threshold 45 (from `tests/test_fingerprint.py`):
+  resized 50% 21, Telegram-like 1280px q80 17, q60 31, 2.5% crop per side 37, brighter 11.
+  Unrelated photos: 155 to 205. Misses: q50 and below (49+), crops of 5% or more per side (52+).
+- Browser against Python on the same file: 16 bits apart. The browser's original against
+  the bot's Telegram-like copy: 19 bits.
+- Bytes sent when fingerprinting: 32 bytes of code (about 140 bytes of JSON). Image bytes: 0.
+- Guard's decision time for a photo (fingerprint, match, attempt, report): 0.2 s on a
+  laptop, not counting Telegram.
+- Approval to provider alert: immediate (same service).
+
+## Safety notes
+
+- No route accepts an image except the optional crop, and that is capped at 60 KB.
+- Reporter keys, owner keys and USSD phone numbers are stored only as hashes.
+  USSD numbers get a salted HMAC on arrival.
+- Access logging is disabled in code (`app/main.py`), so no IP address is logged.
+- Reviewer and partner keys sit in `sessionStorage` for one tab. `localStorage` holds
+  only the reporter key, the owner key and the language.
+- Guard and Shield attempts are scoped: only Guard can call match or attempt or send
+  `shield` reports, and alerts come back only for the same owner key.
+- Every number in the repo is in the fake range (`seed/FAKE_RANGE.md`).
+  `tests/test_fake_range.py` fails on any other.
+- The mock bank has no quick-exit button on purpose: it plays a third party's app.
+  Every Gasha page has one, and pressing Escape twice does the same.
 
 ## Honest limits
 
-The "no copy" path means the bot briefly handles an image; a browser-held
-reporter key can be reset; the hash chain is only tamper-evident if its end
-value is shared with a partner; no provider has agreed to integrate; the
-fallback fingerprint is weak against cropping.
+- The "no copy" path (not built) would mean the bot briefly handles an image. In
+  groups, Guard does handle each posted image in memory to fingerprint it.
+- A browser-held reporter key can be reset, so one person can count as several
+  reporters. The human review step is the check on that.
+- The hash chain is only tamper-evident if its end value is shared with a partner.
+  The case file carries it.
+- No provider or bank has agreed to integrate. Both are mocked here.
+- The difference hash is weak against cropping and heavy compression (see the numbers).
+- The watchlist and the phone-number code are unsalted SHA-256. Ethiopian mobile numbers
+  are a small space, so anyone holding a hash can recover the number by trying them all.
+- Amharic and Tigrinya drafts mostly use masculine "you" forms. A native speaker should
+  choose forms that fit a woman reader, or a polite neutral form.
+
+## Team ownership
+
+E1 report, status, vault, crop · E2 `main.py`, `db.py`, trace, partner and USSD routes, `/phone` ·
+E3 extraction, seed, `/review`, `/provider`, `/bank` · E4 `bot/guard.py`, `app/fingerprint.py` ·
+E5 `routes_shield.py`, `/shield`, `/shield/alerts`. See `CLAUDE.md`.

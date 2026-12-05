@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Gasha</title>
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/base.css">
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="top">
+  <a class="word" href="/">Gasha</a>
+  <select id="lang" data-t-aria="language" aria-label="Language"></select>
+</header>
+<button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
+
+<main>
+  <h1 data-t="status_title">Check a report</h1>
+  <form id="f" class="group" novalidate>
+    <div class="field">
+      <label for="code" data-t="label_code">Receipt code</label>
+      <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" class="num" maxlength="12">
+    </div>
+    <p class="msg error" id="err" role="alert" hidden></p>
+    <button class="btn primary" type="submit" data-t="btn_check_status">Check report</button>
+  </form>
+  <section id="result" hidden role="status">
+    <p class="msg" id="sentence"></p>
+  </section>
+  <ul class="footer-links">
+    <li><a href="/" data-t="nav_report">Report an account</a></li>
+    <li><a href="/shield" data-t="nav_shield">Protect a photo</a></li>
+  </ul>
+</main>
+<script src="/static/js/common.js"></script>
+<script>
+(function () {
+  var MAP = {
+    "received": ["status_received", "wait"], "under review": ["status_under_review", "wait"],
+    "sent to provider": ["status_sent", "done"], "confirmed": ["status_confirmed", "error"],
+    "closed": ["status_closed", ""]
+  };
+  var last = null;
+  function render() {
+    if (!last) return;
+    var m = MAP[last];
+    var el = document.getElementById("sentence");
+    el.className = "msg " + m[1];
+    el.textContent = Gasha.t(m[0]);
+  }
+  document.addEventListener("gasha:lang", render);
+  document.getElementById("f").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var err = document.getElementById("err"), code = document.getElementById("code").value.replace(/\s/g, "").toUpperCase();
+    err.hidden = true; document.getElementById("result").hidden = true;
+    if (!code) { err.textContent = Gasha.t("err_no_code"); err.hidden = false; return; }
+    try {
+      var r = await fetch("/api/status/" + encodeURIComponent(code));
+      if (r.status === 404) { err.textContent = Gasha.t("err_code_unknown"); err.hidden = false; return; }
+      if (!r.ok) throw new Error();
+      last = (await r.json()).status;
+      render();
+      document.getElementById("result").hidden = false;
+    } catch (x) { err.textContent = Gasha.t("err_network"); err.hidden = false; }
+  });
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,8 @@
 Method "dhash" (config.FINGERPRINT_METHOD): EXIF-rotate, greyscale (ITU-R 601),
 area-average down to 17x16, compare each pixel with its right neighbour -> 256 bits
 -> 64 hex chars. Area averaging (BOX) is used on both sides instead of bilinear
-because a browser canvas and Pillow agree on it closely; bilinear differed more.
+because the browser twin computes the same exact area average in plain JS, so both
+sides agree without depending on canvas smoothing.
 Bytes are only ever held in memory.
 """
 import io
@@ -17,9 +18,6 @@ METHOD = config.FINGERPRINT_METHOD
 
 def _grey_17x16(img: Image.Image) -> list:
     img = ImageOps.exif_transpose(img).convert("RGB")
-    # match the browser: cap the long side at 1024 before averaging
-    if max(img.size) > 1024:
-        img.thumbnail((1024, 1024), Image.BOX)
     small = img.resize((17, 16), Image.BOX, reducing_gap=None).tobytes()
     data = [small[i:i + 3] for i in range(0, len(small), 3)]
     return [0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2] for p in data]

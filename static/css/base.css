@@ -1,0 +1,156 @@
+/* Gasha base. Colours come only from tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Ethiopic", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+:lang(am) body, :lang(ti) body, body:lang(am), body:lang(ti) { line-height: 1.7; }
+h1, h2, h3 { font-weight: 650; line-height: 1.25; margin: 0 0 16px; }
+h1 { font-size: 28px; }
+h2 { font-size: 21px; }
+h3 { font-size: 17px; }
+p { margin: 0 0 16px; max-width: 60ch; }
+a { color: var(--ink); text-underline-offset: 3px; }
+small, .small { font-size: 15px; color: var(--ink-2); }
+.num { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+
+/* The tibeb band: the only ornament. Saffron diamonds on indigo, with madder and leaf bars. */
+.band {
+  height: 8px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 34px, var(--madder) 34px 36px, transparent 36px 40px,
+                              var(--leaf) 40px 42px, transparent 42px 48px),
+    linear-gradient(135deg, var(--ink) 25%, transparent 25%) -4px 0 / 8px 8px,
+    linear-gradient(225deg, var(--ink) 25%, transparent 25%) -4px 0 / 8px 8px,
+    linear-gradient(315deg, var(--ink) 25%, transparent 25%) 0 0 / 8px 8px,
+    linear-gradient(45deg, var(--ink) 25%, transparent 25%) 0 0 / 8px 8px,
+    var(--saffron);
+}
+@media (min-width: 720px) {
+  .band {
+    height: 12px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 51px, var(--madder) 51px 54px, transparent 54px 60px,
+                                var(--leaf) 60px 63px, transparent 63px 72px),
+      linear-gradient(135deg, var(--ink) 25%, transparent 25%) -6px 0 / 12px 12px,
+      linear-gradient(225deg, var(--ink) 25%, transparent 25%) -6px 0 / 12px 12px,
+      linear-gradient(315deg, var(--ink) 25%, transparent 25%) 0 0 / 12px 12px,
+      linear-gradient(45deg, var(--ink) 25%, transparent 25%) 0 0 / 12px 12px,
+      var(--saffron);
+  }
+}
+
+/* Header: the word Gasha, language, quick exit */
+.top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  padding: 10px calc(var(--exit-w, 9.5em) + 16px) 10px 16px; border-bottom: 1px solid var(--line);
+  min-height: 61px;
+}
+.top .word { font-weight: 650; font-size: 21px; text-decoration: none; }
+.top select { margin-left: auto; width: auto; height: 40px; padding: 0 8px; font-size: 15px; }
+.quick-exit {
+  position: fixed; top: 14px; right: 12px; z-index: 50;
+  min-height: 40px; padding: 0 12px;
+  background: var(--paper); color: var(--madder);
+  border: 1.5px solid var(--madder); border-radius: var(--radius-s);
+  font: inherit; font-size: 15px; font-weight: 650; cursor: pointer;
+}
+
+main { padding: 24px 16px 48px; max-width: 36rem; margin: 0 auto; }
+.wide main, main.wide { max-width: none; }
+.group { margin-bottom: 32px; }
+.hair { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+.footer-links { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+
+/* Forms */
+label, .label { display: block; font-weight: 650; margin-bottom: 6px; }
+.field { margin-bottom: 16px; }
+.help { font-size: 15px; color: var(--ink-2); margin: 6px 0 0; }
+input[type=text], input[type=tel], input[type=password], input[type=number], textarea, select {
+  width: 100%; min-height: var(--tap); padding: 10px 12px;
+  font: inherit; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line); border-radius: var(--radius-s);
+}
+textarea { min-height: 120px; resize: vertical; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offset: 0; }
+fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+legend { font-weight: 650; margin-bottom: 6px; padding: 0; }
+.choice { display: flex; align-items: center; gap: 12px; min-height: var(--tap); font-weight: 400; margin: 0; }
+.choice input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); flex: none; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--tap); padding: 0 18px;
+  font: inherit; font-weight: 650; cursor: pointer; text-decoration: none;
+  border-radius: var(--radius-s); border: 1.5px solid var(--ink);
+  background: var(--paper); color: var(--ink);
+}
+.btn.primary { background: var(--ink); color: var(--paper); width: 100%; }
+.btn.fill { background: var(--ink); color: var(--paper); }
+.btn.danger { color: var(--madder); border-color: var(--madder); }
+.btn.small { min-height: 36px; padding: 0 12px; font-size: 15px; }
+.linkbtn {
+  background: none; border: 0; padding: 8px 0; min-height: var(--tap);
+  font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.file-btn input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-btn:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Messages */
+.msg { padding: 12px 14px; border-left: 4px solid var(--ink); background: var(--wash); margin: 16px 0; max-width: 60ch; }
+.msg.error { border-left-color: var(--madder); }
+.msg.ok, .msg.done { border-left-color: var(--leaf); }
+.msg.wait { border-left-color: var(--saffron); }
+
+/* Status label: a small filled rectangle with a word */
+.status {
+  display: inline-block; padding: 1px 8px; border-radius: var(--radius-s);
+  font-size: 14px; font-weight: 650; white-space: nowrap; line-height: 1.6;
+  background: var(--paper); color: var(--ink-2); border: 1px solid var(--line);
+}
+.status.wait, .status.done, .status.danger { border-color: transparent; }
+.status.wait { background: var(--saffron); color: var(--ink); }
+.status.done { background: var(--leaf); color: var(--paper); }
+.status.danger { background: var(--madder); color: var(--paper); }
+
+/* The receipt: a ticket stub */
+.stub {
+  border: 1px solid var(--line); border-radius: var(--radius-l);
+  padding: 20px; margin: 8px 0 24px; background: var(--paper);
+  animation: rise 180ms ease-out;
+}
+.stub .tear { border: 0; border-top: 2px dashed var(--line); margin: 16px -20px; }
+.stub .code { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; margin: 4px 0 0; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Shield's two facts */
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: var(--radius-s); margin: 8px 0 16px; }
+.facts > div { padding: 12px 14px; }
+.facts > div + div { border-left: 1px solid var(--line); }
+.facts .k { font-size: 15px; color: var(--ink-2); }
+.facts .v { font-size: 24px; white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; }
+.codeblock { font-variant-numeric: tabular-nums; font-size: 17px; word-spacing: 0.3em; overflow-wrap: anywhere; margin: 0 0 16px; }
+pre.sent { background: var(--wash); padding: 12px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: var(--radius-s); }
+details > summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; font-weight: 650; }
+
+/* Lists of plain rows */
+.rows { list-style: none; padding: 0; margin: 0 0 16px; }
+.rows li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.rows li:first-child { border-top: 1px solid var(--line); }
+
+/* Desk tools: tables */
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0 10px; height: 40px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--paper); font-weight: 650; color: var(--ink-2); z-index: 1; }
+tbody tr:nth-child(even) { background: var(--wash); }
+td.actions { display: flex; gap: 6px; align-items: center; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

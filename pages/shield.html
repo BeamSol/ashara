@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Gasha</title>
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/base.css">
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="top">
+  <a class="word" href="/">Gasha</a>
+  <select id="lang" data-t-aria="language" aria-label="Language"></select>
+</header>
+<button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
+
+<main>
+  <section class="group">
+    <h1 data-t="shield_title">Protect a photo</h1>
+    <p data-t="shield_intro">Gasha makes a short code from the photo on this phone. Groups that use Gasha remove copies that match the code.</p>
+    <label class="btn primary file-btn">
+      <span data-t="btn_choose_photo">Choose a photo</span>
+      <input id="photo" type="file" accept="image/*">
+    </label>
+    <p class="msg" id="working" hidden data-t="shield_working">Making the code.</p>
+    <p class="msg error" id="err" role="alert" hidden></p>
+
+    <div id="result" hidden role="status">
+      <div class="facts" style="margin-top:24px">
+        <div><div class="k" data-t="photo_sent">Photo sent</div><div class="v" id="photo-bytes"></div></div>
+        <div><div class="k" data-t="code_sent">Code sent</div><div class="v" id="code-bytes"></div></div>
+      </div>
+      <p class="codeblock" id="code"></p>
+      <p id="done" data-t="shield_done">Your photo stayed on this phone. Only a short code was sent.</p>
+    </div>
+    <button class="btn" type="button" id="retry" hidden data-t="btn_send_code">Send the code</button>
+
+    <details id="sent-panel" hidden>
+      <summary data-t="what_sent">What was sent</summary>
+      <pre class="sent" id="sent"></pre>
+    </details>
+  </section>
+
+  <hr class="hair">
+
+  <section class="group">
+    <h2 data-t="shield_number_title">Protect my phone number</h2>
+    <p class="help" data-t="shield_number_help" style="margin:0 0 16px">Groups that use Gasha remove messages that contain this number. Only a code made from the number is sent.</p>
+    <div class="field">
+      <label for="phone" data-t="label_phone">Phone number</label>
+      <input id="phone" type="tel" inputmode="tel" autocomplete="off" class="num">
+    </div>
+    <p class="msg" id="num-msg" role="status" hidden></p>
+    <button class="btn" type="button" id="add-number" data-t="btn_add_number">Protect this number</button>
+  </section>
+
+  <hr class="hair">
+
+  <section>
+    <h2 data-t="protected_items">Protected from this phone</h2>
+    <ul class="rows" id="mine"></ul>
+    <p class="small" id="mine-empty" data-t="nothing_protected" hidden>Nothing protected from this phone yet.</p>
+  </section>
+
+  <ul class="footer-links">
+    <li><a href="/shield/alerts" data-t="alerts_title">Blocked attempts</a></li>
+    <li><a href="/" data-t="nav_report">Report an account</a></li>
+  </ul>
+</main>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/extract.js"></script>
+<script src="/static/js/fingerprint.js"></script>
+<script src="/static/js/shield.js"></script>
+</body>
+</html>

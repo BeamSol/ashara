@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Phone</title>
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/base.css">
+<style>
+  .phone {
+    width: 264px; margin: 8px auto 0; padding: 22px 18px 24px;
+    background: var(--phone-body); border-radius: 36px 36px 44px 44px;
+  }
+  .speaker { width: 56px; height: 6px; border-radius: 3px; background: var(--ink-2); margin: 0 auto 14px; }
+  .screen {
+    background: var(--phone-screen); color: var(--phone-text);
+    border-radius: var(--radius-l); padding: 10px 12px; height: 212px; overflow-y: auto;
+    font-family: "Noto Sans Ethiopic", "Noto Sans", monospace; font-size: 14px; line-height: 1.45;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .entry {
+    margin-top: 6px; min-height: 22px; border-top: 1px dashed var(--phone-text); padding-top: 4px;
+  }
+  .entry::after { content: "_"; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .soft { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 12px; }
+  .soft button { height: 40px; border-radius: 20px; border: 0; font: inherit; font-weight: 650; cursor: pointer; }
+  .soft .call { background: var(--leaf); color: var(--paper); }
+  .soft .end { background: var(--madder); color: var(--paper); }
+  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pad button {
+    height: 44px; border-radius: 14px; border: 0; cursor: pointer;
+    background: var(--ink-2); color: var(--paper); font: inherit; font-size: 20px; font-weight: 650;
+  }
+  .pad button small { display: block; font-size: 10px; font-weight: 400; color: var(--line); line-height: 1; }
+  .pad button:active, .soft button:active { transform: translateY(1px); }
+  .sim { max-width: 264px; margin: 0 auto 8px; }
+  .hint { text-align: center; max-width: 264px; margin: 12px auto 0; }
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="top">
+  <a class="word" href="/">Gasha</a>
+</header>
+<button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
+
+<main>
+  <div class="sim field">
+    <label for="sim">Demo SIM</label>
+    <select id="sim">
+      <option value="+251900000090">0900 000 090</option>
+      <option value="+251900000091">0900 000 091</option>
+      <option value="+251900000092">0900 000 092</option>
+    </select>
+  </div>
+
+  <div class="phone" aria-label="Feature phone">
+    <div class="speaker"></div>
+    <div class="screen" id="screen" aria-live="polite"></div>
+    <div class="soft">
+      <button class="call" type="button" id="call" aria-label="Send">Send</button>
+      <button class="end" type="button" id="end" aria-label="End or delete">End</button>
+    </div>
+    <div class="pad" id="pad"></div>
+  </div>
+  <p class="hint small">Dial *888# and press Send. Type on the pad or the keyboard.</p>
+</main>
+
+<script src="/static/js/common.js"></script>
+<script>
+(function () {
+  var screen = document.getElementById("screen");
+  var keys = [["1", ""], ["2", "abc"], ["3", "def"], ["4", "ghi"], ["5", "jkl"], ["6", "mno"],
+              ["7", "pqrs"], ["8", "tuv"], ["9", "wxyz"], ["*", ""], ["0", "space"], ["#", ""]];
+  var s = { mode: "idle", path: [], typed: "", session: null, shown: "" };
+
+  function render() {
+    var top = s.mode === "idle" ? "" : s.shown;
+    screen.innerHTML = "";
+    var t = document.createElement("div"); t.textContent = top; screen.appendChild(t);
+    if (s.mode !== "ended") {
+      var e = document.createElement("div"); e.className = "entry"; e.textContent = s.typed; screen.appendChild(e);
+    }
+    screen.scrollTop = screen.scrollHeight;
+  }
+
+  async function ussd() {
+    var form = new URLSearchParams();
+    form.set("sessionId", s.session);
+    form.set("phoneNumber", document.getElementById("sim").value);
+    form.set("serviceCode", "*888#");
+    form.set("text", s.path.join("*"));
+    s.shown = "…"; render();
+    try {
+      var r = await fetch("/ussd", { method: "POST", body: form });
+      var txt = await r.text();
+      s.mode = txt.indexOf("END") === 0 ? "ended" : "session";
+      s.shown = txt.replace(/^(CON|END) /, "");
+    } catch (e) { s.mode = "ended"; s.shown = "Network error."; }
+    render();
+  }
+
+  function press(k) {
+    if (s.mode === "ended") { reset(); }
+    s.typed += k; render();
+  }
+
+  function send() {
+    if (s.mode === "ended") { reset(); return; }
+    if (s.mode === "idle") {
+      if (s.typed !== "*888#") { s.mode = "ended"; s.shown = "Unknown code. Dial *888#"; s.typed = ""; render(); return; }
+      s.session = "demo-" + Math.random().toString(36).slice(2);
+      s.path = []; s.typed = ""; s.mode = "session"; ussd(); return;
+    }
+    s.path.push(s.typed.trim()); s.typed = ""; ussd();
+  }
+
+  function back() {
+    if (s.typed) { s.typed = s.typed.slice(0, -1); render(); } else reset();
+  }
+
+  function reset() { s = { mode: "idle", path: [], typed: "", session: null, shown: "" }; render(); }
+
+  var pad = document.getElementById("pad");
+  keys.forEach(function (k) {
+    var b = document.createElement("button");
+    b.type = "button"; b.innerHTML = k[0] + "<small>" + (k[1] || "&nbsp;") + "</small>";
+    b.setAttribute("aria-label", k[0]);
+    b.addEventListener("click", function () { press(k[0]); });
+    pad.appendChild(b);
+  });
+  document.getElementById("call").addEventListener("click", send);
+  document.getElementById("end").addEventListener("click", back);
+  document.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "SELECT") return;
+    if (e.key === "Enter") { e.preventDefault(); send(); }
+    else if (e.key === "Backspace") { e.preventDefault(); back(); }
+    else if (e.key.length === 1) { press(e.key); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

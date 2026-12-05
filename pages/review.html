@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Gasha review</title>
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/base.css">
+<style>
+  main.wide { padding: 16px; }
+  .desk { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 1100px) { .desk { grid-template-columns: minmax(0, 1fr) 340px; } }
+  th, td { padding: 0 6px; }
+  .table-wrap { overflow: auto; max-height: calc(100vh - 210px); border: 1px solid var(--line); border-radius: var(--radius-s); }
+  #map { height: 520px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--paper); }
+  @media (min-width: 1100px) { #map { height: calc(100vh - 210px); } }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; margin-bottom: 12px; }
+  .bar h1 { margin: 0; font-size: 21px; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+  .sw.box { border-radius: 2px; border: 1.5px solid var(--ink); background: var(--paper); }
+  .lvl { font-size: 14px; }
+  .lvl.high, .lvl.confirmed { font-weight: 650; }
+  .muted { color: var(--ink-2); }
+  .login { max-width: 22rem; }
+  .ch { max-width: 14em; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="top">
+  <a class="word" href="/review">Gasha</a>
+  <span class="small">Review</span>
+</header>
+<button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
+
+<main class="wide">
+  <form id="login" class="login group" hidden>
+    <h1>Reviewer sign-in</h1>
+    <div class="field">
+      <label for="rk">Reviewer key</label>
+      <input id="rk" type="password" autocomplete="off">
+      <p class="help">Printed by seed/reset. Kept only for this tab.</p>
+    </div>
+    <p class="msg error" id="login-err" hidden></p>
+    <button class="btn primary" type="submit">Open the queue</button>
+  </form>
+
+  <div id="app" hidden>
+    <div class="bar">
+      <h1>Queue</h1>
+      <span class="small" id="chain"></span>
+      <span class="small" id="updated"></span>
+    </div>
+    <p class="msg error" id="err" hidden></p>
+    <div class="desk">
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Account</th><th>Level</th><th>Status</th><th>Reports</th><th>Reporters</th>
+            <th>Channels</th><th>From</th><th></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div>
+        <div id="map" aria-label="Map of channels and accounts"></div>
+        <div class="key">
+          <span><span class="sw box"></span>Channel</span>
+          <span><span class="sw" style="background:var(--ink-2)"></span>Account, open</span>
+          <span><span class="sw" style="background:var(--saffron)"></span>Ready or waiting</span>
+          <span><span class="sw" style="background:var(--leaf)"></span>Sent</span>
+          <span><span class="sw" style="background:var(--madder)"></span>Confirmed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/vendor/vis-network.min.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var css = getComputedStyle(document.documentElement);
+  var C = function (v) { return css.getPropertyValue(v).trim(); };
+  var key = sessionStorage.getItem("gasha_reviewer_key");   // tab only, never localStorage
+  var nodes = new vis.DataSet(), edges = new vis.DataSet(), net = null;
+
+  var STATUS = {
+    open: ["open", ""], ready: ["ready", "wait"], approved: ["approved", "wait"], sent: ["sent", "done"],
+    confirmed: ["confirmed", "danger"], not_confirmed: ["not confirmed", ""], rejected: ["rejected", ""]
+  };
+  function statusColour(s) {
+    return { ready: C("--saffron"), approved: C("--saffron"), sent: C("--leaf"), confirmed: C("--madder") }[s] || C("--ink-2");
+  }
+
+  async function api(path, opts) {
+    var r = await fetch(path, Object.assign({ headers: { "X-Reviewer-Key": key } }, opts || {}));
+    if (r.status === 401) { sessionStorage.removeItem("gasha_reviewer_key"); key = null; showLogin("That key was not accepted."); throw new Error("401"); }
+    var d = await r.json();
+    if (!r.ok) throw new Error(d.detail || r.status);
+    return d;
+  }
+
+  function showLogin(msg) { $("app").hidden = true; $("login").hidden = false; if (msg) { $("login-err").textContent = msg; $("login-err").hidden = false; } }
+  $("login").addEventListener("submit", function (e) {
+    e.preventDefault(); key = $("rk").value.trim(); $("rk").value = "";
+    sessionStorage.setItem("gasha_reviewer_key", key); start();
+  });
+
+  function cell(tr, text, cls) { var td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td); return td; }
+
+  async function act(id, what) {
+    $("err").hidden = true;
+    try { await api("/api/case/" + id + "/" + what, { method: "POST" }); }
+    catch (e) { $("err").textContent = String(e.message); $("err").hidden = false; }
+    refresh();
+  }
+
+  function renderQueue(q) {
+    var tb = $("rows"); tb.innerHTML = "";
+    q.cases.forEach(function (c) {
+      var tr = document.createElement("tr");
+      cell(tr, Gasha.fmtAccount(c.account)).title = (c.provider || "unknown provider") + ", " + c.type;
+      var lv = cell(tr, c.level, "lvl " + c.level);
+      if (c.level === "low") lv.title = "Needs 3 different reporters before it can be approved.";
+      var st = STATUS[c.status], td = document.createElement("td"), sp = document.createElement("span");
+      sp.className = "status " + st[1]; sp.textContent = st[0]; td.appendChild(sp); tr.appendChild(td);
+      cell(tr, c.reports); cell(tr, c.reporters);
+      cell(tr, c.channels).title = c.channel_names.join(", ") || "no channel named";
+      cell(tr, c.sources.join(", "), "muted");
+      var a = document.createElement("td"); a.className = "actions";
+      if (c.status === "ready") {
+        var ok = document.createElement("button"); ok.className = "btn small fill"; ok.textContent = "Approve";
+        ok.onclick = function () { act(c.case_id, "approve"); }; a.appendChild(ok);
+      }
+      if (c.status === "ready" || c.status === "open") {
+        var no = document.createElement("button"); no.className = "btn small danger"; no.textContent = "Reject";
+        no.onclick = function () { if (confirm("Reject this case? It will not be sent.")) act(c.case_id, "reject"); }; a.appendChild(no);
+      }
+      tr.appendChild(a); tb.appendChild(tr);
+    });
+    var ch = q.chain;
+    $("chain").textContent = ch.ok ? "Chain intact: " + ch.length + " reports, end " + ch.end.slice(0, 8) + "…" + ch.end.slice(-4)
+                                   : "Chain broken at report " + ch.broken_at;
+    $("updated").textContent = "Updated " + new Date().toLocaleTimeString();
+  }
+
+  function renderGraph(g) {
+    var seen = {}, added = false;
+    g.nodes.forEach(function (n) {
+      seen[n.id] = 1;
+      if (!nodes.get(n.id)) added = true;
+      if (n.kind === "channel") {
+        nodes.update({ id: n.id, label: n.label, shape: "box", margin: 6,
+          color: { background: C("--paper"), border: C("--ink") }, borderWidth: 1.5,
+          font: { color: C("--ink"), size: 13, face: "system-ui" } });
+      } else {
+        nodes.update({ id: n.id, label: Gasha.fmtAccount(n.label), shape: "dot", size: 8 + Math.min(22, n.reports * 3),
+          color: { background: statusColour(n.status), border: statusColour(n.status) },
+          font: { color: C("--ink"), size: 13, face: "system-ui" },
+          title: n.reports + " reports, " + n.status + ", level " + n.level });
+      }
+    });
+    nodes.getIds().forEach(function (id) { if (!seen[id]) nodes.remove(id); });
+    var es = {};
+    g.edges.forEach(function (e) {
+      var id = e.from + ">" + e.to; es[id] = 1;
+      edges.update({ id: id, from: e.from, to: e.to, width: Math.min(5, e.reports), color: { color: C("--line") } });
+    });
+    edges.getIds().forEach(function (id) { if (!es[id]) edges.remove(id); });
+    if (!net) {
+      net = new vis.Network($("map"), { nodes: nodes, edges: edges }, {
+        physics: { stabilization: { iterations: 300 }, barnesHut: { springLength: 120 } },
+        interaction: { hover: true }, edges: { smooth: false }
+      });
+      net.once("stabilizationIterationsDone", function () { net.setOptions({ physics: false }); });
+    } else if (added) {   // place new nodes once, then hold still
+      net.setOptions({ physics: true }); net.stabilize(150);
+      net.once("stabilized", function () { net.setOptions({ physics: false }); });
+    }
+  }
+
+  async function refresh() {
+    try {
+      var q = await api("/api/queue"), g = await api("/api/graph");
+      renderQueue(q); renderGraph(g);
+    } catch (e) { if (e.message !== "401") { $("err").textContent = "Could not reach the service."; $("err").hidden = false; } }
+  }
+
+  function start() { $("login").hidden = true; $("login-err").hidden = true; $("app").hidden = false; refresh(); }
+
+  if (key) start(); else showLogin();
+  setInterval(function () { if (key) refresh(); }, 5000);
+})();
+</script>
+</body>
+</html>

@@ -12,3 +12,10 @@
   --radius-l: 10px;     /* the receipt stub and phone frames only */
   --tap: 48px;          /* minimum touch target */
 }
+
+/* The /phone prop only. */
+:root {
+  --phone-body:   #2A2F3A;
+  --phone-screen: #0F1A12;
+  --phone-text:   #7CF29A;
+}

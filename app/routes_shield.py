@@ -40,6 +40,10 @@ def add_fingerprint(body: FingerprintIn):
         raise HTTPException(400, "The code must be 64 hex characters.")
     owner = _owner(body.owner_key)
     with db.get_db() as conn:
+        same = conn.execute("SELECT id FROM fingerprints WHERE owner_key = ? AND kind = ? AND code = ? "
+                            "AND active = 1", (owner, body.kind, code)).fetchone()
+        if same:
+            return {"id": same["id"]}
         # created_at is ISO with T and +00:00; compare in SQLite's own format
         n =conn.execute("SELECT COUNT(*) n FROM fingerprints WHERE owner_key = ? AND "
                          "replace(substr(created_at,1,19),'T',' ') > datetime('now','-1 day')",

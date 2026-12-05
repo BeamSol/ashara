@@ -1,4 +1,5 @@
 """App creation and router includes. Owner: E2."""
+import logging
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -6,6 +7,9 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import db, routes_partner, routes_shield, routes_trace, routes_ussd
+
+# Safety rule 4: no IP addresses in logs, even if uvicorn is started without --no-access-log.
+logging.getLogger("uvicorn.access").disabled = True
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "pages"
@@ -32,9 +36,7 @@ PAGE_FILES = {
 }
 
 
-@app.on_event("startup")
-def _startup() -> None:
-    db.init_db()
+db.init_db()
 
 
 @app.get("/api/health")

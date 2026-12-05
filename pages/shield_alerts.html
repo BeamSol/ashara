@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Gasha</title>
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/base.css">
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="top">
+  <a class="word" href="/">Gasha</a>
+  <select id="lang" data-t-aria="language" aria-label="Language"></select>
+</header>
+<button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
+
+<main>
+  <h1 data-t="alerts_title">Blocked attempts</h1>
+  <p id="summary"></p>
+  <ul class="rows num" id="list"></ul>
+  <p class="msg error" id="err" role="alert" hidden></p>
+  <ul class="footer-links">
+    <li><a href="/shield" data-t="nav_shield">Protect a photo</a></li>
+    <li><a href="/" data-t="nav_report">Report an account</a></li>
+  </ul>
+</main>
+<script src="/static/js/common.js"></script>
+<script>
+(function () {
+  var rows = null;
+  function render() {
+    if (!rows) return;
+    var s = document.getElementById("summary");
+    s.textContent = rows.length === 0 ? Gasha.t("alerts_empty")
+      : rows.length === 1 ? Gasha.t("owner_alert") : Gasha.t("owner_alert_n", { n: rows.length });
+    var ul = document.getElementById("list"); ul.innerHTML = "";
+    rows.forEach(function (r) {
+      var li = document.createElement("li"), a = document.createElement("span"), b = document.createElement("span");
+      a.textContent = new Date(r.at).toLocaleString(); b.textContent = r.group;
+      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  async function load() {
+    // Only the owner key kept on this phone can read these alerts.
+    var k = localStorage.getItem("gasha_owner_key");
+    if (!k) { rows = []; render(); return; }
+    try {
+      var r = await fetch("/api/shield/alerts?owner_key=" + encodeURIComponent(k));
+      rows = await r.json(); render();
+    } catch (e) { var err = document.getElementById("err"); err.textContent = Gasha.t("err_network"); err.hidden = false; }
+  }
+  document.addEventListener("gasha:ready", load);
+  document.addEventListener("gasha:lang", render);
+  setInterval(load, 10000);
+})();
+</script>
+</body>
+</html>

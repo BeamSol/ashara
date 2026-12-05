@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Gasha</title>
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/base.css">
+<style>
+  .acct-row { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .acct-row:first-of-type { border-top: 1px solid var(--line); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .shot-meta { font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .crop-wrap { position: relative; margin: 12px 0; touch-action: none; }
+  .crop-wrap canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-s); }
+  .crop-preview { max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius-s); display: block; margin: 8px 0; }
+  .switch { display: flex; gap: 12px; align-items: center; min-height: var(--tap); }
+  .switch input { width: 22px; height: 22px; accent-color: var(--ink); }
+  .viewer { position: fixed; inset: 0; background: var(--paper); z-index: 60; overflow: auto; padding: 16px; }
+  .viewer img { max-width: 100%; display: block; margin: 12px 0; }
+  .vault-pin { display: flex; gap: 8px; margin-top: 8px; }
+  .vault-pin input { flex: 1; }
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="top">
+  <a class="word" href="/">Gasha</a>
+  <select id="lang" data-t-aria="language" aria-label="Language"></select>
+</header>
+<button class="quick-exit" type="button" data-t="quick_exit">Leave this page</button>
+
+<main>
+  <!-- 1. The report form -->
+  <section id="form-view">
+    <h1 data-t="report_title">Report a payment account</h1>
+    <p data-t="report_intro">Paste the message or post that asks for money. Gasha reads the account number and price from it.</p>
+
+    <div class="field">
+      <label for="text" data-t="label_text">Message or post</label>
+      <textarea id="text" autocomplete="off" spellcheck="false"></textarea>
+    </div>
+
+    <fieldset>
+      <legend data-t="label_kind">What is it</legend>
+      <label class="choice"><input type="radio" name="kind" value="sale"> <span data-t="kind_sale">Selling private images</span></label>
+      <label class="choice"><input type="radio" name="kind" value="blackmail"> <span data-t="kind_blackmail">Someone is asking me for money</span></label>
+    </fieldset>
+
+    <div class="field">
+      <label for="channel" data-t="label_channel">Channel or group name</label>
+      <input id="channel" type="text" autocomplete="off">
+      <p class="help" data-t="help_channel">Optional. The name as it appears on Telegram.</p>
+    </div>
+
+    <div class="group">
+      <span class="label" data-t="label_screenshot">Screenshot (optional)</span>
+      <label class="btn file-btn">
+        <span data-t="btn_choose_screenshot">Choose a screenshot</span>
+        <input id="shot" type="file" accept="image/*">
+      </label>
+      <p class="help" data-t="help_screenshot">The screenshot stays on this phone. Only its fingerprint is sent.</p>
+
+      <div id="shot-tools" hidden>
+        <p class="shot-meta" id="shot-meta"></p>
+
+        <button class="linkbtn" type="button" id="keep-btn" data-t="btn_keep_safe">Keep this screenshot safe</button>
+        <div id="keep-panel" hidden>
+          <label for="pin" data-t="vault_pin_label">PIN</label>
+          <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+          <p class="help"><span data-t="vault_pin_help">4 to 12 digits.</span> <span data-t="vault_pin_warning">If you forget this PIN, the screenshot cannot be recovered.</span></p>
+          <button class="btn" type="button" id="lock-btn" data-t="btn_lock">Lock and save</button>
+          <p class="msg" id="keep-msg" hidden></p>
+        </div>
+
+        <label class="switch"><input type="checkbox" id="crop-on"> <span data-t="crop_switch">Attach a small part of the screenshot</span></label>
+        <div id="crop-panel" hidden>
+          <p class="help" data-t="crop_help">Drag over the payment line only. Only that part is sent.</p>
+          <div class="crop-wrap"><canvas id="crop-canvas"></canvas></div>
+          <img id="crop-preview" class="crop-preview" alt="" hidden>
+          <p class="shot-meta" id="crop-meta"></p>
+          <button class="linkbtn" type="button" id="crop-clear" data-t="btn_clear_crop">Clear the selection</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="msg error" id="form-error" role="alert" hidden></p>
+    <button class="btn primary" type="button" id="check-btn" data-t="btn_check">Check details</button>
+
+    <!-- 2. What was found, editable -->
+    <section id="found" class="group" hidden style="margin-top:32px">
+      <h2 data-t="found_title">What Gasha found</h2>
+      <p class="help" data-t="found_help">Correct anything that is wrong before you send.</p>
+      <div id="acct-list"></div>
+      <button class="linkbtn" type="button" id="add-acct" data-t="btn_add_account">Add another number</button>
+      <div class="field" style="margin-top:16px">
+        <label for="price" data-t="label_price">Price in birr</label>
+        <input id="price" type="text" inputmode="numeric" autocomplete="off">
+      </div>
+      <p class="msg error" id="send-error" role="alert" hidden></p>
+      <button class="btn primary" type="button" id="send-btn" data-t="btn_send">Send report</button>
+    </section>
+  </section>
+
+  <!-- 3. The receipt -->
+  <section id="receipt" hidden>
+    <div class="stub" role="status">
+      <span class="small" data-t="receipt_title">Your receipt</span>
+      <p class="code" id="receipt-code"></p>
+      <hr class="tear">
+      <p id="receipt-text"></p>
+      <p class="small" data-t="receipt_keep" style="margin:0">Write this code down. Use it to check the report later.</p>
+    </div>
+    <p class="msg error" id="first-aid" hidden data-t="blackmail_first_aid"></p>
+    <button class="linkbtn" type="button" id="again" data-t="btn_new_report">Send another report</button>
+  </section>
+
+  <hr class="hair">
+
+  <!-- 4. Vault -->
+  <section id="vault">
+    <h2 data-t="vault_title">Saved screenshots</h2>
+    <p class="help" data-t="vault_help">These are kept only on this phone. Gasha cannot see them.</p>
+    <ul class="rows" id="vault-list" style="margin-top:16px"></ul>
+    <p class="small" id="vault-empty" data-t="vault_empty" hidden>Nothing saved on this phone.</p>
+    <button class="btn danger small" type="button" id="vault-clear" data-t="btn_delete_all" hidden>Delete everything</button>
+    <p class="msg ok" id="vault-msg" hidden></p>
+  </section>
+
+  <ul class="footer-links">
+    <li><a href="/status" data-t="nav_status">Check a report</a></li>
+    <li><a href="/shield" data-t="nav_shield">Protect a photo</a></li>
+  </ul>
+</main>
+
+<div class="viewer" id="viewer" hidden>
+  <button class="btn small" type="button" id="viewer-close" data-t="btn_close">Close</button>
+  <img id="viewer-img" alt="">
+</div>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/extract.js"></script>
+<script src="/static/js/vault.js"></script>
+<script src="/static/js/report.js"></script>
+</body>
+</html>

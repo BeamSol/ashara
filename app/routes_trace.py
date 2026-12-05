@@ -181,14 +181,18 @@ def post_report(body: ReportIn, x_guard_key: str = Header(default="")):
         raise HTTPException(403, "Only Guard can send shield reports.")
     if body.source not in ("web", "shield"):
         raise HTTPException(400, "Unknown source.")
-    if not 8 <= len(body.reporter_key) <= 128:
+    min_len = 1 if body.source == "shield" else 8   # Guard sends the group id
+    if not min_len <= len(body.reporter_key) <= 128:
         raise HTTPException(400, "Missing reporter key.")
     if body.image_sha256 and not re.fullmatch(r"[0-9a-f]{64}", body.image_sha256):
         raise HTTPException(400, "image_sha256 must be 64 hex characters.")
     crop = decode_crop(body.crop)
     with db.get_db() as conn:
         out = create_report(conn, source=body.source, kind=body.kind,
-                            reporter_key_hash=db.sha256_hex("reporter:" + body.reporter_key),
+                            # Guard reports carry the group id; one group counts as one reporter,
+                            # hashed the same way as in /api/shield/attempt.
+                            reporter_key_hash=db.sha256_hex(
+                                ("guard-chat:" if body.source == "shield" else "reporter:") + body.reporter_key),
                             channel=body.channel, text=body.text, accounts=body.accounts,
                             image_sha256=body.image_sha256, crop=crop)
     return {"receipt_code": out["receipt_code"]}
