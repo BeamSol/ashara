@@ -1,7 +1,8 @@
 "use client";
 // Provider console. Owner: E3. Plays the payment provider's staff screen.
 import { Fragment, useCallback, useEffect, useState } from "react";
-import { DeskShell } from "./Chrome";
+import { DeskHero, DeskShell, HeroStat } from "./Chrome";
+import { Icon } from "./Icon";
 import { DeskLogin } from "./DeskLogin";
 import { fmtAccount } from "@/lib/ashara";
 
@@ -76,21 +77,41 @@ export default function ProviderView() {
           onKey={(k) => { sessionStorage.setItem("ashara_partner_key", k); setLoginErr(null); setPk(k); }} />
       ) : (
         <main className="px-4 pt-6 pb-10 md:px-8">
-          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <h1 className="mr-2 text-[22px]">{partner ? `Alerts for ${partner}` : "Alerts"}</h1>
-            <button type="button" id="switch-partner" className="btn btn-small ml-auto" onClick={() => { sessionStorage.removeItem("ashara_partner_key"); setPk(null); setOpen(null); }}>Switch provider</button>
-            {hook && <span className={`status-label ${hook.includes("verified") ? "status-done" : hook.includes("FAILED") ? "status-danger" : ""}`}>{hook}</span>}
-          </div>
+          <DeskHero eyebrow="Payment provider" title={partner || "Provider console"}
+            sub={<>
+              <span>Cases approved by Ashara reviewers for your accounts.</span>
+              {hook && <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 font-semibold ring-1 ring-white/20">
+                <Icon name={hook.includes("verified") ? "check" : "clock"} className="size-3.5" stroke={2.4} />{hook}</span>}
+            </>}
+            actions={<button type="button" id="switch-partner" className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-white px-3.5 text-[13px] font-semibold text-brand hover:bg-white/90"
+              onClick={() => { sessionStorage.removeItem("ashara_partner_key"); setPk(null); setOpen(null); }}><Icon name="key" className="size-4" />Switch provider</button>}>
+            <HeroStat n={alerts.length} label="Alerts" dot="bg-white/70" />
+            <HeroStat n={alerts.filter((a) => a.status === "sent").length} label="Waiting for you" dot="bg-saffron" />
+            <HeroStat n={alerts.filter((a) => a.status === "confirmed").length} label="Confirmed" dot="bg-madder" />
+            <HeroStat n={alerts.filter((a) => a.status === "not_confirmed").length} label="Not confirmed" dot="bg-white/70" />
+          </DeskHero>
           {err && <p role="alert" className="msg-error">{err}</p>}
           <div className={`grid grid-cols-1 gap-6 ${open ? "min-[1440px]:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]" : ""}`}>
             <div className="card max-h-[70vh] self-start overflow-auto">
+              <div className="flex items-center gap-2.5 border-b border-line px-4 py-3">
+                <h2 className="flex items-center gap-2.5 text-base"><span className="badge"><Icon name="inbox" className="size-[18px]" /></span>Alerts</h2>
+                <span className="text-[12.5px] text-ink-2">Open a case to read its sealed file and answer.</span>
+              </div>
               <table className="w-full border-collapse text-sm tabular-nums">
                 <thead><tr>{["Case", "Account", "Kind", "Level", "Reports", "Reporters", "Channels", "Sent", "Status", ""].map((h) =>
                   <th key={h} className="sticky top-0 h-11 whitespace-nowrap border-b border-line bg-paper px-2.5 text-left text-[13px] font-semibold text-ink-3 first:pl-4">{h}</th>)}</tr></thead>
                 <tbody>
-                  {alerts.length === 0 && <tr><td colSpan={10} className="h-24 px-4 text-center text-ink-2">
-                    No alerts for {partner || "this provider"} yet. A case arrives here after a reviewer approves it on /review.<br />
-                    {partner === "Sample Bank" ? "Phone and wallet numbers (0900 …) go to Demo mobile money." : "Bank accounts (1000 …) go to Sample Bank."} Use “Switch provider” to see them.</td></tr>}
+                  {alerts.length === 0 && <tr><td colSpan={10} className="px-4 py-8">
+                    <div className="mx-auto flex max-w-[34rem] flex-col items-center gap-2 text-center text-[13.5px] text-ink-2">
+                      <span className="grid size-12 place-items-center rounded-full bg-wash text-ink-3 ring-1 ring-line"><Icon name="inbox" className="size-6" /></span>
+                      <b className="text-[15px] text-ink">No alerts for {partner || "this provider"} yet</b>
+                      A case arrives here after a reviewer approves it on the review queue.
+                      {partner === "Sample Bank" ? " Phone and wallet numbers (0900 …) go to Demo mobile money." : " Bank accounts (1000 …) go to Sample Bank."}
+                      <span className="mt-1 flex flex-wrap justify-center gap-2">
+                        <a href="/review" className="btn btn-small no-underline">Open the review queue</a>
+                        <button type="button" className="btn btn-small" onClick={() => { sessionStorage.removeItem("ashara_partner_key"); setPk(null); setOpen(null); }}>Switch provider</button>
+                      </span>
+                    </div></td></tr>}
                   {alerts.map((a) => (
                     <tr key={a.case_id} className={`hover:bg-wash [&>td:first-child]:pl-4 ${open?.id === a.case_id ? "bg-brand-soft/60" : ""}`}>
                       {[`#${a.case_id}`, fmtAccount(a.account), a.kind, a.level, a.counts.reports, a.counts.reporters, a.counts.channels,

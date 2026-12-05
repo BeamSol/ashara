@@ -1,7 +1,7 @@
 "use client";
 // Reviewer dashboard: queue table and map. Owner: E3.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DeskShell } from "./Chrome";
+import { DeskHero, DeskShell, HeroStat } from "./Chrome";
 import { DeskLogin } from "./DeskLogin";
 import { Icon } from "./Icon";
 import { fmtAccount } from "@/lib/ashara";
@@ -99,25 +99,18 @@ export default function ReviewView() {
           onKey={(k) => { sessionStorage.setItem("ashara_reviewer_key", k); setLoginErr(null); setRk(k); }} />
       ) : (
         <main className="px-4 pt-6 pb-10 md:px-8">
-          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <h1 className="mr-2 text-[22px]">Queue</h1>
-            {q && <span className={`status-label ${q.chain.ok ? "status-done" : "status-danger"}`} title={q.chain.end}>
-              <Icon name={q.chain.ok ? "check" : "lock"} className="size-3.5" stroke={2.4} />
-              {q.chain.ok ? `Chain intact: ${q.chain.length} reports, end ${q.chain.end!.slice(0, 8)}…${q.chain.end!.slice(-4)}` : `Chain broken at report ${q.chain.broken_at}`}</span>}
-            <span className="inline-flex items-center gap-1.5 text-sm text-ink-2"><Icon name="clock" className="size-4" />{updated && `Updated ${updated}`}</span>
-          </div>
-          {q && (
-            <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {([["Ready for review", "ready", "bg-saffron"], ["Waiting for reporters", "open", "bg-ink-3"], ["Sent to provider", "sent", "bg-leaf"], ["Confirmed", "confirmed", "bg-madder"]] as const).map(([label, st, dot]) => (
-                <button key={st} type="button" aria-pressed={filter === st} onClick={() => setFilter(filter === st ? null : st)}
-                  className="card flex cursor-pointer items-center gap-3 px-4 py-3.5 text-left transition-colors hover:border-ink-3 aria-pressed:border-brand aria-pressed:ring-2 aria-pressed:ring-brand-soft">
-                  <span className={`h-9 w-1.5 rounded-full ${dot}`} />
-                  <span><span className="block text-[22px] font-semibold leading-none tabular-nums">{q.cases.filter((c) => c.status === st).length}</span>
-                    <span className="text-[13px] text-ink-2">{label}</span></span>
-                </button>
-              ))}
-            </div>
-          )}
+          <DeskHero eyebrow="Ashara reviewers" title="Review queue"
+            sub={<>
+              {q && <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 font-semibold ring-1 ring-white/20" title={q.chain.end}>
+                <Icon name={q.chain.ok ? "check" : "lock"} className="size-3.5" stroke={2.4} />
+                {q.chain.ok ? `Chain intact: ${q.chain.length} reports, end ${q.chain.end!.slice(0, 8)}…${q.chain.end!.slice(-4)}` : `Chain BROKEN at report ${q.chain.broken_at}`}</span>}
+              <span className="inline-flex items-center gap-1.5"><Icon name="clock" className="size-4" />{updated ? `Updated ${updated}, every 5 s` : "Loading…"}</span>
+            </>}>
+            {q && ([["Ready for review", "ready", "bg-saffron"], ["Waiting for reporters", "open", "bg-white/70"], ["Sent to provider", "sent", "bg-leaf"], ["Confirmed", "confirmed", "bg-madder"]] as const).map(([label, st, dot]) => (
+              <HeroStat key={st} n={q.cases.filter((c) => c.status === st).length} label={label} dot={dot}
+                pressed={filter === st} onClick={() => setFilter(filter === st ? null : st)} />
+            ))}
+          </DeskHero>
           {err && <p role="alert" className="msg-error">{err}</p>}
           {filter && <p className="mb-3 flex items-center gap-2 text-sm text-ink-2">Showing only <span className={`status-label ${STATUS[filter][1]}`}>{STATUS[filter][0]}</span>
             <button type="button" className="linkbtn !min-h-0 !py-0" onClick={() => setFilter(null)}>Show all</button></p>}
@@ -151,7 +144,12 @@ export default function ReviewView() {
             </section>
           )}
           <div className="grid grid-cols-1 gap-5 min-[1400px]:grid-cols-[minmax(0,1fr)_360px]">
-            <div className="card max-h-[calc(100vh-290px)] min-h-[320px] overflow-auto">
+            <div className="card self-start overflow-hidden">
+              <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
+                <h2 className="mr-auto flex items-center gap-2.5 text-base"><span className="badge"><Icon name="grid" className="size-[18px]" /></span>Cases</h2>
+                <span className="text-[12.5px] text-ink-2">A case needs 3 different reporters before it can be approved.</span>
+              </div>
+              <div className="max-h-[62vh] overflow-auto">
               <table className="w-full border-collapse text-sm tabular-nums">
                 <thead><tr>{["Account", "Goes to", "Level", "Status", "Reports", "Reporters", "Channels", "From", ""].map((h) =>
                   <th key={h} className="sticky top-0 z-[1] h-11 whitespace-nowrap border-b border-line bg-paper px-2 text-left text-[13px] font-semibold text-ink-3 first:pl-4">{h}</th>)}</tr></thead>
@@ -186,10 +184,15 @@ export default function ReviewView() {
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
-            <div>
-              <div ref={mapEl} aria-label="Map of channels and accounts" className="card h-[520px] min-[1400px]:h-[calc(100vh-290px)] min-[1400px]:min-h-[320px]" />
-              <div className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1.5 text-[13px] text-ink-2">
+            <div className="card self-start overflow-hidden">
+              <div className="flex items-center gap-2.5 border-b border-line px-4 py-3">
+                <h2 className="flex items-center gap-2.5 text-base"><span className="badge bg-lilac-soft text-lilac"><Icon name="globe" className="size-[18px]" /></span>Map</h2>
+                <span className="text-[12.5px] text-ink-2">Channels and the accounts they post</span>
+              </div>
+              <div ref={mapEl} aria-label="Map of channels and accounts" className="h-[420px] min-[1400px]:h-[460px]" />
+              <div className="flex border-t border-line px-4 py-2.5 flex-wrap gap-x-3.5 gap-y-1.5 text-[13px] text-ink-2">
                 <span><span className="mr-1 inline-block size-2.5 rounded-[2px] border-[1.5px] border-lilac bg-paper" />Channel</span>
                 <span><span className="mr-1 inline-block size-2.5 rounded-full bg-ink-2" />Account, open</span>
                 <span><span className="mr-1 inline-block size-2.5 rounded-full bg-saffron" />Ready or waiting</span>

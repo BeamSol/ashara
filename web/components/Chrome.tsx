@@ -231,3 +231,36 @@ export function DeskShell({ active, children }: { active: string; children: Reac
     </div>
   );
 }
+
+/** Top of a desk page: a brand gradient band with the title, a line of context, actions and stats. */
+export function DeskHero({ eyebrow, title, sub, actions, children }:
+  { eyebrow: string; title: string; sub?: React.ReactNode; actions?: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <section className="relative mb-6 overflow-hidden rounded-[24px] bg-[linear-gradient(135deg,var(--brand),var(--lilac))] px-5 pt-5 pb-5 text-white shadow-card md:px-7 md:pt-6">
+      <span aria-hidden="true" className="absolute -top-20 -right-16 size-64 rounded-full bg-white/10" />
+      <span aria-hidden="true" className="absolute -bottom-24 left-1/3 size-56 rounded-full bg-white/5" />
+      <div className="relative flex flex-wrap items-start gap-x-4 gap-y-3">
+        <div className="mr-auto min-w-0">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] opacity-80">{eyebrow}</p>
+          <h1 className="text-[24px] leading-tight md:text-[28px]">{title}</h1>
+          {sub && <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] opacity-90">{sub}</div>}
+        </div>
+        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      </div>
+      {children && <div className="relative mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">{children}</div>}
+    </section>
+  );
+}
+
+/** A number on the DeskHero band. Pass onClick to make it a filter. */
+export function HeroStat({ n, label, dot, pressed, onClick }:
+  { n: number; label: string; dot: string; pressed?: boolean; onClick?: () => void }) {
+  const inner = (<>
+    <span className="flex items-center gap-2 text-[12.5px] opacity-90"><span className={`size-2 rounded-full ${dot}`} />{label}</span>
+    <span className="mt-1 block text-[26px] font-semibold leading-none tabular-nums">{n}</span>
+  </>);
+  const cls = "rounded-2xl bg-white/12 px-4 py-3 text-left ring-1 ring-white/20 backdrop-blur";
+  return onClick
+    ? <button type="button" aria-pressed={pressed} onClick={onClick} className={`${cls} cursor-pointer transition-colors hover:bg-white/20 aria-pressed:bg-white aria-pressed:text-ink aria-pressed:ring-white`}>{inner}</button>
+    : <div className={cls}>{inner}</div>;
+}
