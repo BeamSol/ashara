@@ -1147,5 +1147,19 @@
   "om": "Asharaan barreeffama screenshot keessa jiru hin dubbisu. Telegraam irratti ergaa qabadhu, Copy tuqi, saanduqa 1 keessa maxxansi. Ykn lakkoofsa armaan gadii barreessi.",
   "ti": "አሻራ ኣብ ውሽጢ ስክሪንሾት ዘሎ ጽሑፍ ኣይንብብን። ኣብ ቴሌግራም ነቲ መልእኽቲ ጸቒጥካ ሓዞ፡ Copy ጠውቕ፡ ኣብ ሳጹን 1 ለጥፎ። ወይ ነቲ ቁጽሪ ኣብ ታሕቲ ጽሓፎ።",
   "_review": true
+ },
+ "btn_copy_code": {
+  "en": "Copy code",
+  "am": "ኮዱን ቅዳ",
+  "om": "Koodii garagalchi",
+  "ti": "ኮድ ቅዳሕ",
+  "_review": true
+ },
+ "code_copied": {
+  "en": "Copied",
+  "am": "ተቀድቷል",
+  "om": "Garagalfameera",
+  "ti": "ተቐዲሑ",
+  "_review": true
  }
 }

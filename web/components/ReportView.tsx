@@ -78,6 +78,7 @@ export default function ReportView() {
   const [sendErr, setSendErr] = useState<Msg>(null);
   const [sending, setSending] = useState(false);
   const [receipt, setReceipt] = useState<{ code: string; kind: string } | null>(null);
+  const [copied, setCopied] = useState(false);
 
   // screenshot
   const [file, setFile] = useState<File | null>(null);
@@ -224,6 +225,18 @@ export default function ReportView() {
     setCrop(url);
   }
 
+  async function copyCode() {
+    const code = receipt?.code ?? "";
+    try { await navigator.clipboard.writeText(code); }
+    catch {
+      // older phones, or a page not on https: select the code and use the old copy command
+      const el = document.getElementById("receipt-code");
+      if (el) { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel?.removeAllRanges(); sel?.addRange(r); }
+      try { document.execCommand("copy"); } catch {}
+    }
+    setCopied(true); setTimeout(() => setCopied(false), 2500);
+  }
+
   // ---------- receipt ----------
   if (receipt) {
     return (
@@ -235,7 +248,11 @@ export default function ReportView() {
           </div>
           <div className="px-5 pt-5 pb-6 text-center">
             <span className="text-sm text-ink-2">{t("label_code")}</span>
-            <p className="mt-1 text-[30px] font-semibold leading-tight tracking-[0.08em] tabular-nums">{receipt.code}</p>
+            <p id="receipt-code" className="mt-1 select-all text-[30px] font-semibold leading-tight tracking-[0.08em] tabular-nums">{receipt.code}</p>
+            <button type="button" id="copy-code" onClick={copyCode}
+              className={`btn btn-small mt-3 ${copied ? "!border-leaf/40 !bg-leaf-soft !text-leaf" : ""}`}>
+              <Icon name={copied ? "check" : "copy"} className="size-4" stroke={copied ? 2.6 : 1.6} />{t(copied ? "code_copied" : "btn_copy_code")}
+            </button>
           </div>
           <div aria-hidden="true" className="relative">
             <span className="absolute top-1/2 -left-3 size-6 -translate-y-1/2 rounded-full bg-wash ring-1 ring-line" />
