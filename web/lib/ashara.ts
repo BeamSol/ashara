@@ -47,9 +47,25 @@ export function fmtAccount(v: string): string {
   return group(v, 4);
 }
 
+/** Inside a Telegram Mini App? Set by the head script (lib/theme.ts) when Telegram opened the page. */
+export function inTelegram(): boolean {
+  try { return sessionStorage.getItem("ashara_tg") === "1"; } catch { return false; }
+}
+
+/** Send an event to Telegram (the Mini App protocol, without loading Telegram's script from a CDN). */
+export function tgPost(eventType: string, eventData: object = {}): void {
+  const w = window as any;
+  try {
+    if (w.TelegramWebviewProxy) w.TelegramWebviewProxy.postEvent(eventType, JSON.stringify(eventData));
+    else if (w.parent !== w) w.parent.postMessage(JSON.stringify({ eventType, eventData }), "*");
+  } catch {}
+}
+
 export function quickExit(): void {
+  const tg = inTelegram();
   try { sessionStorage.clear(); } catch {}
   document.querySelectorAll("input, textarea").forEach((el) => { (el as HTMLInputElement).value = ""; });
   document.body.innerHTML = "";
-  location.replace("https://www.google.com/search?q=weather");
+  if (tg) tgPost("web_app_close");       // in Telegram: close the Mini App, back to the chat list
+  setTimeout(() => location.replace("https://www.google.com/search?q=weather"), tg ? 200 : 0);
 }

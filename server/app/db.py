@@ -65,7 +65,11 @@ CREATE TABLE IF NOT EXISTS fingerprints (
   kind TEXT NOT NULL CHECK (kind IN ('photo','phone')),
   code TEXT NOT NULL,
   created_at TEXT NOT NULL,
-  active INTEGER NOT NULL DEFAULT 1
+  active INTEGER NOT NULL DEFAULT 1,     -- 0 once the owner withdraws it
+  status TEXT NOT NULL DEFAULT 'on',     -- on | paused (misuse limit, see routes_shield)
+  renewed_at TEXT,                       -- codes lapse after config.CODE_DAYS unless renewed
+  flagged_at TEXT,                       -- set when a reviewer should look at the counts
+  reviewed_at TEXT                       -- a reviewer resumed it: spread alone no longer flags it
 );
 CREATE TABLE IF NOT EXISTS attempts (
   id INTEGER PRIMARY KEY,
@@ -75,6 +79,14 @@ CREATE TABLE IF NOT EXISTS attempts (
   poster_id TEXT,
   at TEXT NOT NULL,
   report_id INTEGER REFERENCES reports(id)
+);
+-- A group admin marked a removal as a mistake: the code is off in that group from then on.
+CREATE TABLE IF NOT EXISTS disputes (
+  id INTEGER PRIMARY KEY,
+  fingerprint_id INTEGER NOT NULL REFERENCES fingerprints(id),
+  attempt_id INTEGER NOT NULL UNIQUE REFERENCES attempts(id),
+  chat_id TEXT NOT NULL,
+  at TEXT NOT NULL
 );
 """
 
@@ -99,6 +111,11 @@ def get_db():
 def init_db() -> None:
     with get_db() as conn:
         conn.executescript(SCHEMA)
+        # Older demo databases: add the misuse-limit columns if they are missing.
+        have = {r["name"] for r in conn.execute("PRAGMA table_info(fingerprints)")}
+        for col, ddl in [("status", "TEXT NOT NULL DEFAULT 'on'"), ("renewed_at", "TEXT"), ("flagged_at", "TEXT"), ("reviewed_at", "TEXT")]:
+            if col not in have:
+                conn.execute(f"ALTER TABLE fingerprints ADD COLUMN {col} {ddl}")
 
 
 def now() -> str:

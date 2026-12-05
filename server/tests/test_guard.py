@@ -75,3 +75,58 @@ def test_web_cannot_pretend_to_be_guard(client):
     assert r.status_code == 403
     r = client.post("/api/shield/match", json={"kind": "photo", "code": "0" * 64})
     assert r.status_code == 401
+
+
+# ---------- misuse limits ----------
+
+def _protect(client, owner="owner-test-1"):
+    code = fingerprint(open(SRC, "rb").read())
+    return client.post("/api/shield/fingerprint", json={"owner_key": owner, "kind": "photo", "code": code}).json()["id"]
+
+
+def _copy():
+    return _jpeg(Image.open(SRC).resize((1280, 960)))
+
+
+REV = {"X-Reviewer-Key": "test-reviewer"}
+
+
+def test_admin_dispute_turns_code_off_in_that_group_then_pauses(client):
+    fid = _protect(client)
+    a = guard.decide_photo(_copy(), "", {"id": "-1", "title": "A"}, 7)
+    out = guard.decide_dispute(a["attempt"]["id"], {"id": "-1"})
+    assert out == {"off_in_group": True, "disputed_groups": 1, "paused": False}
+    assert guard.decide_photo(_copy(), "", {"id": "-1", "title": "A"}, 7)["delete"] is False   # off in A
+    b = guard.decide_photo(_copy(), "", {"id": "-2", "title": "B"}, 8)
+    assert b["delete"] is True                                                                   # still on in B
+    with pytest.raises(Exception):                                   # a removal from another group is refused
+        guard.decide_dispute(b["attempt"]["id"], {"id": "-1"})
+    assert guard.decide_dispute(b["attempt"]["id"], {"id": "-2"})["paused"] is True
+    assert guard.decide_photo(_copy(), "", {"id": "-3", "title": "C"}, 9)["delete"] is False     # paused everywhere
+    rows = client.get("/api/shield/review", headers=REV).json()
+    assert rows[0]["id"] == fid and rows[0]["status"] == "paused" and rows[0]["disputed_groups"] == 2
+    assert set(rows[0]) == {"id", "kind", "status", "flagged_at", "removals", "posters", "groups", "disputed_groups"}
+    assert client.get("/api/shield/review").status_code == 401
+    client.post(f"/api/shield/code/{fid}/resume", headers=REV).raise_for_status()
+    assert guard.decide_photo(_copy(), "", {"id": "-3", "title": "C"}, 9)["delete"] is True
+    assert guard.decide_photo(_copy(), "", {"id": "-1", "title": "A"}, 7)["delete"] is False     # A's choice stays
+
+
+def test_wide_spread_flags_but_keeps_protecting(client):
+    fid = _protect(client)
+    for i in range(5):
+        guard.decide_photo(_copy(), "", {"id": f"-{i % 3}", "title": "G"}, 100 + i)
+    rows = client.get("/api/shield/review", headers=REV).json()
+    assert rows and rows[0]["id"] == fid and rows[0]["status"] == "on" and rows[0]["posters"] == 5
+    assert guard.decide_photo(_copy(), "", {"id": "-9", "title": "G"}, 200)["delete"] is True
+
+
+def test_code_lapses_after_90_days_unless_renewed(client):
+    fid = _protect(client)
+    with db.get_db() as conn:
+        conn.execute("UPDATE fingerprints SET created_at = '2020-01-01T00:00:00+00:00' WHERE id = ?", (fid,))
+    assert guard.decide_photo(_copy(), "", {"id": "-1", "title": "A"}, 7)["delete"] is False
+    assert client.get("/api/shield/mine", params={"owner_key": "owner-test-1"}).json()[0]["status"] == "expired"
+    assert client.post(f"/api/shield/fingerprint/{fid}/renew", json={"owner_key": "someone-else"}).status_code == 404
+    client.post(f"/api/shield/fingerprint/{fid}/renew", json={"owner_key": "owner-test-1"}).raise_for_status()
+    assert guard.decide_photo(_copy(), "", {"id": "-1", "title": "A"}, 7)["delete"] is True

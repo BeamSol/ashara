@@ -96,7 +96,9 @@ docs/                  # implementation plan PDF, README assets
   level (low|medium|high|confirmed), approved_at, approved_by, sent_at, file_sha256
 - `partners`: id, name, provider, api_key_hash, webhook_url, webhook_key, public_key
 - `decisions`: id, case_id, partner_id, decision, action_taken, note, decided_at
-- `fingerprints`: id, owner_key, kind (photo|phone), code, created_at, active
+- `fingerprints`: id, owner_key, kind (photo|phone), code, created_at, active, status (on|paused),
+  renewed_at, flagged_at, reviewed_at
+- `disputes`: id, fingerprint_id, attempt_id, chat_id, at (a group admin marked a removal as a mistake)
 - `attempts`: id, fingerprint_id, chat_id, chat_title, poster_id, at, report_id
 
 ## API contract (do not rename without telling the team)
@@ -121,6 +123,16 @@ Shield:
 - `POST /api/shield/match` {kind, code} -> {match, id}
 - `POST /api/shield/attempt` {fingerprint_id, chat, poster, pay_line?} -> {id}; creates a Trace report when a pay line is present
 - `GET /api/shield/alerts?owner_key=` -> time and group only
+- `POST /api/shield/fingerprint/{id}/renew` {owner_key} -> {expires_at}; `GET /api/shield/mine` adds expires_at, status
+- `POST /api/shield/match` also takes optional `chat`: codes an admin there disputed do not match
+- `POST /api/shield/dispute` {attempt_id, chat} (guard key) -> {off_in_group, disputed_groups, paused}
+- `GET /api/shield/review`, `POST /api/shield/code/{id}/pause|resume` (reviewer key): counts only
+
+Shield misuse limits (2026-12-05; the server never sees the photo, so it cannot check that a photo
+is private): codes lapse after 90 days unless renewed; Guard never removes posts by group admins;
+an admin can mark a removal as a mistake (the code is then off in that group, and marks from 2
+groups pause it); 5 posters in 3 groups flags a code for a reviewer, who sees counts only. Spread
+alone never pauses a code, because a real leak spreads too.
 
 ## Core logic
 

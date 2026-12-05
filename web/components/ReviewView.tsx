@@ -10,6 +10,8 @@ type Case = { case_id: number; account: string; type: string; provider: string |
   reports: number; reporters: number; channels: number; channel_names: string[]; sources: string[] };
 type Queue = { cases: Case[]; chain: { ok: boolean; length: number; end?: string; broken_at?: number } };
 type Graph = { nodes: any[]; edges: any[] };
+// Shield codes a reviewer should look at. Counts only: no image, no code, no owner, no group names.
+type Code = { id: number; kind: string; status: "on" | "paused"; removals: number; posters: number; groups: number; disputed_groups: number };
 
 const STATUS: Record<string, [string, string]> = {
   open: ["open", ""], ready: ["ready", "status-wait"], approved: ["approved", "status-wait"], sent: ["sent", "status-done"],
@@ -20,6 +22,7 @@ export default function ReviewView() {
   const [rk, setRk] = useState<string | null>(null);
   const [loginErr, setLoginErr] = useState<string | null>(null);
   const [q, setQ] = useState<Queue | null>(null);
+  const [codes, setCodes] = useState<Code[]>([]);
   const [err, setErr] = useState<string | null>(null);
   const [updated, setUpdated] = useState("");
   const mapEl = useRef<HTMLDivElement>(null);
@@ -68,12 +71,19 @@ export default function ReviewView() {
   const refresh = useCallback(async () => {
     if (!rk) return;
     try {
-      const [queue, graph] = await Promise.all([api("/api/queue"), api("/api/graph")]);
+      const [queue, graph, flagged] = await Promise.all([api("/api/queue"), api("/api/graph"), api("/api/shield/review")]);
+      setCodes(flagged);
       setQ(queue); setErr(null); setUpdated(new Date().toLocaleTimeString()); drawGraph(graph);
     } catch (e: any) { if (e.message !== "401") setErr("Could not reach the service."); }
   }, [rk, api, drawGraph]);
 
   useEffect(() => { if (!rk) return; refresh(); const id = setInterval(refresh, 5000); return () => clearInterval(id); }, [rk, refresh]);
+
+  async function setCode(id: number, what: "pause" | "resume") {
+    setErr(null);
+    try { await api(`/api/shield/code/${id}/${what}`, { method: "POST" }); } catch (e: any) { if (e.message !== "401") setErr(e.message); }
+    refresh();
+  }
 
   async function act(id: number, what: "approve" | "reject") {
     setErr(null);
@@ -107,6 +117,34 @@ export default function ReviewView() {
             </div>
           )}
           {err && <p role="alert" className="msg-error">{err}</p>}
+          {codes.length > 0 && (
+            <section className="card mb-5 p-4 md:p-5">
+              <h2 className="mb-1 flex items-center gap-2.5 text-base"><span className="badge bg-saffron-soft text-ink"><Icon name="fingerprint" className="size-[18px]" /></span>Photo codes to check</h2>
+              <p className="mb-3 text-[13px] text-ink-2">Shield codes that spread widely or that group admins marked as a mistake. You see counts only: never the photo, the code, the owner or the groups. Pause a code if it looks like misuse.</p>
+              <div className="overflow-auto">
+                <table className="w-full border-collapse text-sm tabular-nums">
+                  <thead><tr>{["Code", "Status", "Removals", "Posters", "Groups", "Admin said mistake", ""].map((h) =>
+                    <th key={h} className="h-9 whitespace-nowrap border-b border-line px-2 text-left text-[13px] font-semibold text-ink-3">{h}</th>)}</tr></thead>
+                  <tbody>
+                    {codes.map((c) => (
+                      <tr key={c.id} className="[&>td]:h-11 [&>td]:border-b [&>td]:border-line [&>td]:px-2">
+                        <td className="font-semibold">#{c.id} {c.kind}</td>
+                        <td><span className={`status-label ${c.status === "paused" ? "status-danger" : "status-wait"}`}>{c.status === "paused" ? "paused" : "on, flagged"}</span></td>
+                        <td>{c.removals}</td><td>{c.posters}</td><td>{c.groups}</td>
+                        <td className={c.disputed_groups ? "font-semibold text-madder" : ""}>{c.disputed_groups} {c.disputed_groups === 1 ? "group" : "groups"}</td>
+                        <td>{c.status === "paused"
+                          ? <button type="button" className="btn-fill btn-small" onClick={() => setCode(c.id, "resume")}>Resume</button>
+                          : <span className="flex gap-1.5">
+                              <button type="button" className="btn-danger btn-small" onClick={() => setCode(c.id, "pause")}>Pause</button>
+                              <button type="button" className="btn btn-small" onClick={() => setCode(c.id, "resume")}>Looks fine</button>
+                            </span>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
           <div className="grid grid-cols-1 gap-5 min-[1400px]:grid-cols-[minmax(0,1fr)_360px]">
             <div className="card max-h-[calc(100vh-290px)] min-h-[320px] overflow-auto">
               <table className="w-full border-collapse text-sm tabular-nums">

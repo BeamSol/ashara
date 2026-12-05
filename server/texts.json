@@ -944,5 +944,61 @@
   "om": "Fakkeenya. Herregni fi lakkoofsi mul'atan hundi agarsiisaaf kan uumaman.",
   "ti": "ፈተነ እዩ። ዝርኣዩ ሕሳባትን ቁጽርታትን ኩሎም ንመርኣዪ ዝተፈጥሩ እዮም።",
   "_review": true
+ },
+ "bot_dispute_button": {
+  "en": "Not a private image (admins only)",
+  "am": "የግል ምስል አይደለም (ለአስተዳዳሪዎች)",
+  "om": "Suuraa dhuunfaa miti (bulchitoota qofa)",
+  "ti": "ውልቃዊ ስእሊ ኣይኮነን (ንኣመሓደርቲ ጥራይ)",
+  "_review": true
+ },
+ "bot_dispute_done": {
+  "en": "A group admin marked this removal as a mistake. This photo code is now off in this group.",
+  "am": "የግሩፑ አስተዳዳሪ ይህን ማስወገድ ስህተት ብሎ ምልክት አድርጓል። ይህ የፎቶ ኮድ በዚህ ግሩፕ ውስጥ ጠፍቷል።",
+  "om": "Bulchaan garee kanaa haquun kun dogoggora jedheera. Koodiin suuraa kun garee kana keessatti dhaabbateera.",
+  "ti": "ኣመሓዳሪ ጉጅለ ነዚ ምእላይ ጌጋ ኢሉ ምልክት ገይሩ። እዚ ኮድ ስእሊ ኣብዚ ጉጅለ ጠፊኡ ኣሎ።",
+  "_review": true
+ },
+ "bot_admins_only": {
+  "en": "Only group admins can do this.",
+  "am": "ይህን ማድረግ የሚችሉት የግሩፑ አስተዳዳሪዎች ብቻ ናቸው።",
+  "om": "Kana kan gochuu danda'an bulchitoota garee qofa.",
+  "ti": "ነዚ ክገብሩ ዝኽእሉ ኣመሓደርቲ ጉጅለ ጥራይ እዮም።",
+  "_review": true
+ },
+ "bot_start": {
+  "en": "Ashara keeps private photos from spreading and follows the money behind them. Your photo stays on your phone. Only a short code is sent.",
+  "am": "አሻራ የግል ፎቶዎች እንዳይሰራጩ ያግዛል፤ ከጀርባቸው ያለውን ገንዘብ ይከታተላል። ፎቶህ ከስልክህ አይወጣም። የሚላከው አጭር ኮድ ብቻ ነው።",
+  "om": "Asharaan suuraaleen dhuunfaa akka hin faffaane ni gargaara, maallaqa duuba isaanii jiru ni hordofa. Suuraan kee bilbila kee irraa hin bahu. Koodii gabaabaa qofatu ergama.",
+  "ti": "አሻራ ውልቃዊ ስእልታት ከይዝርግሑ ይሕግዝ፡ ኣብ ድሕሪኦም ዘሎ ገንዘብ ይከታተል። ስእልኻ ካብ ስልክኻ ኣይወጽእን። ዝለኣኽ ሓጺር ኮድ ጥራይ እዩ።",
+  "_review": true
+ },
+ "protected_until": {
+  "en": "Protected until {date}",
+  "am": "እስከ {date} የተጠበቀ",
+  "om": "Hanga {date} eegameera",
+  "ti": "ክሳብ {date} ዝተሓለወ",
+  "_review": true
+ },
+ "btn_renew": {
+  "en": "Renew for 90 days",
+  "am": "ለ90 ቀናት አድስ",
+  "om": "Guyyaa 90f haaromsi",
+  "ti": "ን90 መዓልቲ ሓድስ",
+  "_review": true
+ },
+ "code_paused": {
+  "en": "Paused while a person checks it.",
+  "am": "ሰው እስኪያረጋግጠው ቆሟል።",
+  "om": "Hanga namni mirkaneessutti dhaabbateera.",
+  "ti": "ሰብ ክሳብ ዘረጋግጾ ደው ኢሉ ኣሎ።",
+  "_review": true
+ },
+ "code_expired": {
+  "en": "No longer active. Renew it to protect this again.",
+  "am": "ከእንግዲህ አይሰራም። እንደገና ለመጠበቅ አድሰው።",
+  "om": "Kana booda hin hojjetu. Ammas eeguuf haaromsi.",
+  "ti": "ድሕሪ ሕጂ ኣይሰርሕን። ደጊምካ ንምሕላው ሓድሶ።",
+  "_review": true
  }
 }

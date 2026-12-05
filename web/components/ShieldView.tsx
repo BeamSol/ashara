@@ -12,7 +12,7 @@ import { normaliseAccount } from "@/lib/extract";
 import { HttpError, key, postJSON, sha256Hex } from "@/lib/ashara";
 
 type Body = { owner_key: string; kind: "photo" | "phone"; code: string };
-type Mine = { id: number; kind: string; created_at: string };
+type Mine = { id: number; kind: string; created_at: string; expires_at: string; status: "on" | "paused" | "expired" };
 
 export default function ShieldView() {
   const { t } = useT();
@@ -76,6 +76,10 @@ export default function ShieldView() {
     catch (e) { setNumMsg({ key: e instanceof HttpError && e.status === 429 ? "err_limit" : "err_network", ok: false }); }
   }
 
+  async function renew(id: number) {
+    try { await postJSON(`/api/shield/fingerprint/${id}/renew`, { owner_key: localStorage.getItem("ashara_owner_key") }); loadMine(); } catch {}
+  }
+
   async function withdraw(id: number) {
     try { await postJSON(`/api/shield/fingerprint/${id}/withdraw`, { owner_key: localStorage.getItem("ashara_owner_key") }); loadMine(); } catch {}
   }
@@ -94,11 +98,16 @@ export default function ShieldView() {
         {mine.length === 0 ? <Empty icon="shield">{t("nothing_protected")}</Empty> : (
           <ul className="mb-3">
             {mine.map((m) => (
-              <li key={m.id} className="flex items-center justify-between gap-3 border-b border-line py-3 last:border-b-0">
-                <span className="flex items-center gap-3"><span className="badge size-9 bg-leaf-soft text-leaf"><Icon name={m.kind === "photo" ? "image" : "phone"} className="size-4" /></span>
-                  <span>{t(m.kind === "photo" ? "item_photo" : "item_phone")}<br />
-                  <small className="text-sm tabular-nums text-ink-2">{new Date(m.created_at).toLocaleString()}</small></span></span>
-                <button type="button" className="btn btn-small" onClick={() => withdraw(m.id)}>{t("btn_withdraw")}</button>
+              <li key={m.id} className="border-b border-line py-3 last:border-b-0">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-3">
+                    <span className={`badge size-9 ${m.status === "on" ? "bg-leaf-soft text-leaf" : "bg-saffron-soft text-ink"}`}><Icon name={m.kind === "photo" ? "image" : "phone"} className="size-4" /></span>
+                    <span>{t(m.kind === "photo" ? "item_photo" : "item_phone")}<br />
+                      <small className="text-[12.5px] tabular-nums text-ink-2">{m.status === "on" ? t("protected_until", { date: new Date(m.expires_at).toLocaleDateString() }) : t(m.status === "paused" ? "code_paused" : "code_expired")}</small></span>
+                  </span>
+                  <button type="button" className="btn btn-small" onClick={() => withdraw(m.id)}>{t("btn_withdraw")}</button>
+                </div>
+                {m.status !== "paused" && <button type="button" className="linkbtn ml-12 !min-h-8 !py-0 text-[13px]" onClick={() => renew(m.id)}>{t("btn_renew")}</button>}
               </li>
             ))}
           </ul>

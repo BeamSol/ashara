@@ -53,6 +53,19 @@ confirm it can delete.
 
 For phones, put a tunnel in front of port 8000. All URLs in the pages are relative.
 
+**Telegram Mini App.** Start a tunnel (`ngrok http 8000`), put its https address in `server/.env`
+as `ASHARA_PUBLIC_URL`, and restart Guard. In a private chat with the bot, `/start` and the menu
+button open Shield, Report and Check inside Telegram. The pages drop Telegram's launch data (which
+includes the person's Telegram identity) on arrival and never send it; "Leave this page" closes the
+Mini App. On free ngrok, Telegram shows ngrok's "Visit site" notice once per device.
+
+**Misuse limits.** Ashara cannot check that a protected photo is private, because it never sees
+the photo. Instead: Guard never removes posts by group admins; every removal notice has a
+"Not a private image (admins only)" button that turns that code off in the group, and marks from
+two groups pause the code everywhere; a code that spreads to 5 posters in 3 groups appears on
+`/review` under "Photo codes to check" (counts only) for a person to pause or keep; codes lapse
+after 90 days unless the owner renews them on `/shield`.
+
 Tests: in `server/`, `.venv/bin/pip install pytest && .venv/bin/pytest` (12 tests); in `web/`,
 `npm run test:extract`.
 
