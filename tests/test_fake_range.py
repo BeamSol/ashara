@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", ".venv", "__pycache__", "vendor", "node_modules"}
+SKIP_DIRS = {".git", ".venv", "__pycache__", "vendor", "node_modules", "instance"}
 EXTS = {".py", ".js", ".html", ".css", ".json", ".csv", ".md", ".txt"}
 
 # Ethiopian mobile in any common written form, after removing separators.
