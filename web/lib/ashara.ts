@@ -1,7 +1,7 @@
-// Small helpers shared by every Gasha page.
+// Small helpers shared by every Ashara page.
 
 // Only these keys ever go in localStorage: reporter key, owner key, language.
-export type StoredKey = "gasha_reporter_key" | "gasha_owner_key";
+export type StoredKey = "ashara_reporter_key" | "ashara_owner_key";
 
 export function randomKey(): string {
   const b = new Uint8Array(16);

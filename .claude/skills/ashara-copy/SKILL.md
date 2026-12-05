@@ -1,9 +1,9 @@
 ---
-name: gasha-copy
-description: Rules for every word a person reads in Gasha (buttons, labels, errors, USSD menus, bot messages) in Amharic, Afaan Oromoo, Tigrinya and English. Use whenever writing or changing user-facing text.
+name: ashara-copy
+description: Rules for every word a person reads in Ashara (buttons, labels, errors, USSD menus, bot messages) in Amharic, Afaan Oromoo, Tigrinya and English. Use whenever writing or changing user-facing text.
 ---
 
-# Gasha copy
+# Ashara copy
 
 The reader may be frightened, in a hurry, and reading on a small screen in her
 second language. Every sentence should lower her effort.
@@ -13,9 +13,9 @@ second language. Every sentence should lower her effort.
 - Plain, calm, direct. Short sentences. Common words.
 - Say what will happen, then let her choose. Never push.
 - No blame, no drama, no cheerfulness. Not "Oops!", not "Great job!".
-- Never promise what Gasha cannot do. It cannot delete content from the internet,
+- Never promise what Ashara cannot do. It cannot delete content from the internet,
   identify a person, or guarantee that police or a bank will act.
-- The product speaks as "Gasha" or with no subject. Never "I" or "we".
+- The product speaks as "Ashara" or with no subject. Never "I" or "we".
 
 ## Mechanics
 
@@ -33,7 +33,7 @@ second language. Every sentence should lower her effort.
 - After a report: "Report received. Your code is {code}. Do not contact or pay the seller."
 - Blackmail first aid: "Do not pay. Do not delete the messages. Call 7711 (free) or police 991."
 - Shield, after fingerprinting: "Your photo stayed on this phone. Only a short code was sent."
-- Group notice from the bot: "A protected image was removed by Gasha."
+- Group notice from the bot: "A protected image was removed by Ashara."
 - Alert to the owner: "1 attempt to post your photo was blocked."
 - When nothing was found: "No warning signs found in what you shared. This is not a guarantee."
 - Vault PIN warning: "If you forget this PIN, the screenshot cannot be recovered."
@@ -41,7 +41,7 @@ second language. Every sentence should lower her effort.
 
 ## Languages
 
-- All text lives in `static/texts.json` as `{ "key": { "am": "", "om": "", "ti": "", "en": "" } }`.
+- All text lives in `server/texts.json` as `{ "key": { "am": "", "om": "", "ti": "", "en": "" } }`.
   Pages and the USSD menu read from it. A missing translation falls back to Amharic.
 - Never machine-translate silently. If you draft a translation, mark the key with
   `"_review": true` so a native speaker on the team checks it before the demo.

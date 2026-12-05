@@ -2,7 +2,7 @@
 // Texts from static/texts.json (copied in by `npm run sync-texts`). Missing translation falls back to Amharic.
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import TEXTS from "./texts.json";
-import { quickExit } from "./gasha";
+import { quickExit } from "./ashara";
 
 export const LANGS = ["am", "om", "ti", "en"] as const;
 export type Lang = (typeof LANGS)[number];
@@ -20,7 +20,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("am");
 
   useEffect(() => {
-    const stored = localStorage.getItem("gasha_lang") as Lang | null;
+    const stored = localStorage.getItem("ashara_lang") as Lang | null;
     if (stored && LANGS.includes(stored)) setLangState(stored);
   }, []);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
@@ -37,7 +37,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  const setLang = useCallback((l: Lang) => { localStorage.setItem("gasha_lang", l); setLangState(l); }, []);
+  const setLang = useCallback((l: Lang) => { localStorage.setItem("ashara_lang", l); setLangState(l); }, []);
   const t = useCallback((key: string, fmt?: Record<string, string | number>) => {
     const e = texts[key] ?? {};
     let s = e[lang] || e.am || e.en || key;

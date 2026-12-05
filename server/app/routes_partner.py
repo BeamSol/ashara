@@ -4,7 +4,7 @@ Also holds two small stand-ins for the other side of the integration, so the dem
 in one service: /demo-partner/* plays the payment provider's own backend (receives the
 signed webhook, decrypts case files with its private key) and /demo-bank/* plays the
 bank's backend (downloads the watchlist with its own key). In a real deployment these
-live on the partner's servers and talk to Gasha over HTTPS.
+live on the partner's servers and talk to Ashara over HTTPS.
 """
 import base64
 import hashlib
@@ -71,7 +71,7 @@ def push_alert(conn, partner: dict, case_id: int) -> dict:
         if url.startswith("internal:"):
             return demo_partner_receive(partner["provider"], body, sig)
         r = requests.post(url, data=body, timeout=5, headers={
-            "Content-Type": "application/json", "X-Gasha-Signature": sig})
+            "Content-Type": "application/json", "X-Ashara-Signature": sig})
         return {"delivered": r.ok}
     except Exception:
         return {"delivered": False}
@@ -154,7 +154,7 @@ async def demo_partner_webhook(request: Request):
     """HTTP form of the same receiver, for testing with curl."""
     body = await request.body()
     provider = request.query_params.get("provider", "mobile")
-    return demo_partner_receive(provider, body, request.headers.get("X-Gasha-Signature", ""))
+    return demo_partner_receive(provider, body, request.headers.get("X-Ashara-Signature", ""))
 
 
 @router.get("/demo-partner/inbox")

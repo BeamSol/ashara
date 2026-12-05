@@ -13,10 +13,10 @@ from . import db, routes_partner, routes_shield, routes_trace, routes_ussd
 logging.getLogger("uvicorn.access").disabled = True
 
 ROOT = Path(__file__).resolve().parent.parent
-# The pages are a Next.js static export: build with `cd web && npm run build`.
-WEB = ROOT / "web" / "out"
+# The pages are a Next.js static export in ../web: build with `cd web && npm run build`.
+WEB = ROOT.parent / "web" / "out"
 
-app = FastAPI(title="Gasha", docs_url=None, redoc_url=None)
+app = FastAPI(title="Ashara", docs_url=None, redoc_url=None)
 app.add_middleware(GZipMiddleware, minimum_size=500)
 
 app.include_router(routes_trace.router)
@@ -24,7 +24,6 @@ app.include_router(routes_partner.router)
 app.include_router(routes_ussd.router)
 app.include_router(routes_shield.router)
 
-app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 if (WEB / "_next").is_dir():
     app.mount("/_next", StaticFiles(directory=WEB / "_next"), name="next")
 

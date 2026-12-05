@@ -1,4 +1,4 @@
-# Gasha: project brief for Claude Code
+# Ashara: project brief for Claude Code
 
 You are helping a team of five engineers build a working prototype in one day
 (build window 10:15 to 16:15, feature freeze 14:30). Read this whole file before
@@ -6,7 +6,8 @@ writing code. When this file and a request conflict, ask.
 
 ## What we are building
 
-Gasha protects women from online abuse in Ethiopia. Two modules share one service.
+Ashara (አሻራ, "fingerprint"; renamed from Gasha on 2026-12-05) protects women from online
+abuse in Ethiopia. Two modules share one service.
 
 - **Shield** stops a private photo from spreading. A woman turns her photo into a
   fingerprint code on her own phone. A Telegram bot ("Guard") in protected groups
@@ -36,7 +37,7 @@ confirms -> the mock bank shows a warning.
    human approval. A warning appears only after the provider marks it confirmed.
 6. Nothing is published: no public lists of accounts, channels or people.
 7. Trace never tells anyone to contact or pay a seller.
-8. All demo data is synthetic. Use the fake account range in `seed/` only. Never
+8. All demo data is synthetic. Use the fake account range in `server/seed/` only. Never
    put a real-looking phone or account number in code, tests, screenshots or docs.
 9. Every page has a quick-exit control and shows a neutral title in the browser tab.
 10. If a request would weaken any rule above, stop and say so.
@@ -50,7 +51,7 @@ confirms -> the mock bank shows a warning.
   service, one address, relative URLs. No server components that need a Node server,
   no CDN links, no web fonts over the network. (Changed on 2026-12-05 at the team's
   request; this replaces "plain HTML, no build step, no Tailwind".)
-- Tailwind's default palette is removed in `web/app/globals.css`: only the Gasha tokens
+- Tailwind's default palette is removed in `web/app/globals.css`: only the Ashara tokens
   exist as colours (`bg-ink`, `text-ink-2`, `border-line`, `bg-saffron`, ...).
 - Libraries allowed: next, react, tailwindcss, vis-network (map), PyNaCl (case encryption),
   python-telegram-bot v20+ (Guard), Pillow, requests, python-multipart.
@@ -62,23 +63,26 @@ confirms -> the mock bank shows a warning.
 ## Repository layout
 
 ```
-app/
-  main.py            # app creation, router includes (owner: E2 only)
-  db.py              # tables, helpers
-  extract.py         # payment-line extraction (owner: E3)
-  routes_trace.py    # reports, status, graph, queue, cases (E2)
-  routes_partner.py  # partner API, webhook, watchlist (E2)
-  routes_ussd.py     # /ussd (E2)
-  routes_shield.py   # fingerprint, match, attempt, alerts (E5)
-  fingerprint.py     # Python fingerprint + distance (E4)
-bot/guard.py         # Telegram bot (E4)
-static/texts.json    # every user-facing string (copied into web/lib at build)
-web/app/             # Next.js routes, one folder per page
-web/components/      # page views (ReportView, ShieldView, ...) and shared chrome
-web/lib/             # extract.ts, fingerprint.ts, vault.ts, i18n.tsx, gasha.ts
-seed/                # synthetic channels, accounts, posts, reset script
-tests/
-docs/                # implementation plan PDF, README assets
+server/                # the Python service (run everything here)
+  app/
+    main.py            # app creation, router includes, serves ../web/out (owner: E2 only)
+    db.py              # tables, helpers
+    extract.py         # payment-line extraction (owner: E3)
+    routes_trace.py    # reports, status, graph, queue, cases (E2)
+    routes_partner.py  # partner API, webhook, watchlist (E2)
+    routes_ussd.py     # /ussd (E2)
+    routes_shield.py   # fingerprint, match, attempt, alerts (E5)
+    fingerprint.py     # Python fingerprint + distance (E4)
+  bot/guard.py         # Telegram bot (E4)
+  seed/                # synthetic channels, accounts, posts, reset script
+  tests/
+  texts.json           # every user-facing string (copied into web/lib at build)
+web/                   # the pages (Next.js static export into web/out)
+  app/                 # routes, one folder per page
+  components/          # page views (ReportView, ShieldView, ...) and shared chrome
+  lib/                 # extract.ts, fingerprint.ts, vault.ts, i18n.tsx, ashara.ts
+  tests/               # extract_js_test.mjs
+docs/                  # implementation plan PDF, README assets
 ```
 
 ## Data model
@@ -106,7 +110,7 @@ Reporter and reviewer:
 - `POST /ussd` (form: sessionId, phoneNumber, text) -> plain text starting CON or END
 
 Partner (API key header on every call):
-- webhook push to partner on approval: case id, account, kind, level, counts; HMAC-SHA256 signature in `X-Gasha-Signature`
+- webhook push to partner on approval: case id, account, kind, level, counts; HMAC-SHA256 signature in `X-Ashara-Signature`
 - `GET /partner/v1/alerts?since=`
 - `GET /partner/v1/cases/{id}/file` -> case file sealed to the partner public key (PyNaCl SealedBox)
 - `POST /partner/v1/cases/{id}/decision` {decision: confirmed|not_confirmed|need_more, action_taken, note}
@@ -141,7 +145,7 @@ Shield:
   store {salt, iv, data, sha256} in IndexedDB. No server call.
 - **Guard bot**: on photo -> download largest size to memory -> fingerprint ->
   `/api/shield/match` -> on hit delete the message, post "A protected image was
-  removed by Gasha.", call `/api/shield/attempt` with the caption. On text ->
+  removed by Ashara.", call `/api/shield/attempt` with the caption. On text ->
   extract; if it contains a protected phone number, delete; else if it has an
   account and a price, `POST /api/report` with source `shield`.
 
@@ -164,7 +168,7 @@ Shield:
 - Build the smallest thing that works, run it, then improve. No speculative abstractions.
 - After each feature: run the service, exercise the feature (curl or the page), and
   report what you actually saw. Never claim something works without running it.
-- Write tests only where they pay today: `extract()` against `seed/posts.csv`,
+- Write tests only where they pay today: `extract()` against `server/seed/posts.csv`,
   level rules, fingerprint distance on the test copies, hash chain.
 - Commit small and often with plain messages. Never commit tokens or keys; read
   them from environment variables and keep `.env` in `.gitignore`.
@@ -178,10 +182,10 @@ Shield:
 ## Skills in this repo
 
 Project skills live in `.claude/skills/`. Use them:
-- `gasha-design` before creating or restyling any page.
-- `gasha-copy` whenever you write text a person will read, in any language.
-- `gasha-safety` before every commit that touches data, uploads, logs or the bot.
-- `gasha-demo-check` at each checkpoint (12:00, 13:00, 14:30) and before recording.
+- `ashara-design` before creating or restyling any page.
+- `ashara-copy` whenever you write text a person will read, in any language.
+- `ashara-safety` before every commit that touches data, uploads, logs or the bot.
+- `ashara-demo-check` at each checkpoint (12:00, 13:00, 14:30) and before recording.
 
 If the `frontend-design` skill is installed, follow its process too; where it and
-`gasha-design` differ, `gasha-design` wins because it holds this project's decisions.
+`ashara-design` differ, `ashara-design` wins because it holds this project's decisions.

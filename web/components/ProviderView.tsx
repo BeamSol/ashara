@@ -3,7 +3,7 @@
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { Header } from "./Chrome";
 import { DeskLogin } from "./DeskLogin";
-import { fmtAccount } from "@/lib/gasha";
+import { fmtAccount } from "@/lib/ashara";
 
 type Alert = { case_id: number; account: string; kind: string; level: string; status: string; sent_at: string;
   counts: { reports: number; reporters: number; channels: number } };
@@ -21,11 +21,11 @@ export default function ProviderView() {
   const [note, setNote] = useState("");
   const [dmsg, setDmsg] = useState<{ text: string; ok: boolean } | null>(null);
 
-  useEffect(() => { setPk(sessionStorage.getItem("gasha_partner_key")); }, []);
+  useEffect(() => { setPk(sessionStorage.getItem("ashara_partner_key")); }, []);
 
   const api = useCallback(async (path: string, init?: RequestInit) => {
     const r = await fetch(path, { ...init, headers: { "X-Api-Key": pk ?? "", "Content-Type": "application/json" } });
-    if (r.status === 401) { sessionStorage.removeItem("gasha_partner_key"); setPk(null); setLoginErr("That key was not accepted."); throw new Error("401"); }
+    if (r.status === 401) { sessionStorage.removeItem("ashara_partner_key"); setPk(null); setLoginErr("That key was not accepted."); throw new Error("401"); }
     const d = await r.json();
     if (!r.ok) throw new Error(d.detail || String(r.status));
     return d;
@@ -71,25 +71,25 @@ export default function ProviderView() {
       <Header nav={false} wide sub="Provider console" home="/provider" />
       {!pk ? (
         <DeskLogin title="Partner sign-in" label="Partner API key" button="Open alerts" error={loginErr}
-          onKey={(k) => { sessionStorage.setItem("gasha_partner_key", k); setLoginErr(null); setPk(k); }} />
+          onKey={(k) => { sessionStorage.setItem("ashara_partner_key", k); setLoginErr(null); setPk(k); }} />
       ) : (
         <main className="px-4 pt-5 pb-8 md:px-6">
-          <div className="mb-3 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-            <h1 className="text-lg">{partner ? `Alerts for ${partner}` : "Alerts"}</h1>
-            <span className="text-sm text-ink-2">{hook}</span>
+          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <h1 className="mr-2 text-xl">{partner ? `Alerts for ${partner}` : "Alerts"}</h1>
+            {hook && <span className={`status-label ${hook.includes("verified") ? "status-done" : hook.includes("FAILED") ? "status-danger" : ""}`}>{hook}</span>}
           </div>
           {err && <p role="alert" className="msg-error">{err}</p>}
-          <div className={`grid grid-cols-1 gap-6 ${open ? "min-[1100px]:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]" : ""}`}>
-            <div className="max-h-[60vh] self-start overflow-auto rounded-tight border border-line bg-paper">
+          <div className={`grid grid-cols-1 gap-6 ${open ? "min-[1440px]:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]" : ""}`}>
+            <div className="card max-h-[70vh] self-start overflow-auto">
               <table className="w-full border-collapse text-sm tabular-nums">
                 <thead><tr>{["Case", "Account", "Kind", "Level", "Reports", "Reporters", "Channels", "Sent", "Status", ""].map((h) =>
-                  <th key={h} className="sticky top-0 h-10 whitespace-nowrap border-b border-line bg-paper px-2.5 text-left font-semibold text-ink-2">{h}</th>)}</tr></thead>
+                  <th key={h} className="sticky top-0 h-11 whitespace-nowrap border-b border-line bg-paper px-2.5 text-left text-[13px] font-semibold text-ink-3 first:pl-4">{h}</th>)}</tr></thead>
                 <tbody>
                   {alerts.length === 0 && <tr><td colSpan={10} className="h-10 px-2.5">No alerts yet.</td></tr>}
                   {alerts.map((a) => (
-                    <tr key={a.case_id} className={`even:bg-wash ${open?.id === a.case_id ? "outline-2 -outline-offset-2 outline-ink" : ""}`}>
+                    <tr key={a.case_id} className={`hover:bg-wash [&>td:first-child]:pl-4 ${open?.id === a.case_id ? "bg-ink-soft" : ""}`}>
                       {[`#${a.case_id}`, fmtAccount(a.account), a.kind, a.level, a.counts.reports, a.counts.reporters, a.counts.channels,
-                        new Date(a.sent_at).toLocaleTimeString()].map((v, i) => <td key={i} className="h-10 whitespace-nowrap border-b border-line px-2.5">{v}</td>)}
+                        new Date(a.sent_at).toLocaleTimeString()].map((v, i) => <td key={i} className="h-12 whitespace-nowrap border-b border-line px-2.5">{v}</td>)}
                       <td className="border-b border-line px-2.5"><span className={`status-label ${ST[a.status][1]}`}>{ST[a.status][0]}</span></td>
                       <td className="border-b border-line px-2.5"><button type="button" className="btn btn-small" onClick={() => openCase(a.case_id)}>Open case</button></td>
                     </tr>
@@ -98,10 +98,10 @@ export default function ProviderView() {
               </table>
             </div>
             {f && open && (
-              <section className="rounded-tight border border-line bg-paper p-4 md:p-5">
+              <section className="card animate-rise p-5 md:p-6">
                 <h2 className="mb-1.5 text-lg">Case #{f.case_id}: {fmtAccount(f.account.value)}</h2>
-                <p id="seal" className="mb-4 text-sm text-ink-2">Sealed file of {open.sealed.toLocaleString()} bytes, opened with this partner&apos;s private key. Checksum {open.ok ? "matches." : "DOES NOT match."}</p>
-                <dl className="mb-4 grid grid-cols-[9em_1fr] gap-x-3 gap-y-1.5 text-sm">
+                <p id="seal" className={`mb-4 ${open.ok ? "msg-ok" : "msg-error"} !my-3 text-sm`}>Sealed file of {open.sealed.toLocaleString()} bytes, opened with this partner&apos;s private key. Checksum {open.ok ? "matches." : "DOES NOT match."}</p>
+                <dl className="mb-5 grid grid-cols-[9em_1fr] gap-x-3 gap-y-2 rounded-2xl bg-wash p-4 text-sm">
                   {facts.map(([k, v]) => <Fragment key={k}><dt className="text-ink-2">{k}</dt><dd className="m-0 break-all tabular-nums">{v}</dd></Fragment>)}
                 </dl>
                 <h3 className="mb-1.5">Payment lines</h3>
@@ -115,7 +115,7 @@ export default function ProviderView() {
                 <hr className="my-4 border-line" />
                 <label htmlFor="action" className="label">Action taken</label>
                 <input id="action" value={action} onChange={(e) => setAction(e.target.value)} className="field-input mb-4" autoComplete="off" />
-                <label htmlFor="note" className="label">Note to Gasha</label>
+                <label htmlFor="note" className="label">Note to Ashara</label>
                 <input id="note" value={note} onChange={(e) => setNote(e.target.value)} className="field-input mb-2" autoComplete="off" />
                 {dmsg && <p className={dmsg.ok ? "msg-ok" : "msg-error"}>{dmsg.text}</p>}
                 <div className="mt-3 flex flex-wrap gap-2">

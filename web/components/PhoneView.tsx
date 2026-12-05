@@ -61,17 +61,17 @@ export default function PhoneView() {
   return (
     <>
       <Header nav={false} />
-      <main className="px-4 pt-6 pb-10">
-        <div className="mx-auto mb-2 max-w-[264px]">
+      <main className="hero min-h-[calc(100vh-72px)] px-4 pt-8 pb-12">
+        <div className="mx-auto mb-4 max-w-[280px] rounded-2xl bg-paper p-3.5 shadow-card">
           <label htmlFor="sim" className="label">Demo SIM</label>
           <select id="sim" value={sim} onChange={(e) => setSim(e.target.value)} className="field-input">
             {["090", "091", "092"].map((n) => <option key={n} value={"+251900000" + n}>0900 000 {n}</option>)}
           </select>
         </div>
-        <div aria-label="Feature phone" className="mx-auto mt-2 w-[264px] rounded-t-[36px] rounded-b-[44px] bg-phone-body px-[18px] pt-[22px] pb-6">
+        <div aria-label="Feature phone" className="mx-auto mt-2 w-[280px] rounded-t-[40px] rounded-b-[48px] bg-phone-body px-5 pt-6 pb-7 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6),inset_0_2px_0_rgb(255_255_255/0.08)] ring-1 ring-paper/10">
           <div className="mx-auto mb-3.5 h-1.5 w-14 rounded-full bg-ink-2" />
           <div id="screen" ref={screen} aria-live="polite"
-            className="h-[212px] overflow-y-auto whitespace-pre-wrap break-words rounded-stub bg-phone-screen px-3 py-2.5 font-mono text-[14px] leading-[1.45] text-phone-text">
+            className="h-[220px] overflow-y-auto whitespace-pre-wrap break-words rounded-2xl bg-phone-screen shadow-[inset_0_2px_10px_rgb(0_0_0/0.6)] px-3 py-2.5 font-mono text-[14px] leading-[1.45] text-phone-text">
             <div>{s.mode === "idle" ? "" : s.shown}</div>
             {s.mode !== "ended" && <div className="mt-1.5 min-h-[22px] border-t border-dashed border-phone-text pt-1 after:animate-pulse after:content-['_']">{s.typed}</div>}
           </div>
@@ -88,7 +88,7 @@ export default function PhoneView() {
             ))}
           </div>
         </div>
-        <p className="mx-auto mt-3 max-w-[264px] text-center text-sm text-ink-2">Dial *888# and press Send. Type on the pad or the keyboard.</p>
+        <p className="mx-auto mt-5 max-w-[280px] text-center text-sm text-paper/75">Dial *888# and press Send. Type on the pad or the keyboard.</p>
       </main>
     </>
   );

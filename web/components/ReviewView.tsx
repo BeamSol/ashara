@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Header } from "./Chrome";
 import { DeskLogin } from "./DeskLogin";
-import { fmtAccount } from "@/lib/gasha";
+import { Icon } from "./Icon";
+import { fmtAccount } from "@/lib/ashara";
 
 type Case = { case_id: number; account: string; type: string; provider: string | null; level: string; status: string;
   reports: number; reporters: number; channels: number; channel_names: string[]; sources: string[] };
@@ -24,11 +25,11 @@ export default function ReviewView() {
   const mapEl = useRef<HTMLDivElement>(null);
   const vis = useRef<{ net: any; nodes: any; edges: any } | null>(null);
 
-  useEffect(() => { setRk(sessionStorage.getItem("gasha_reviewer_key")); }, []);
+  useEffect(() => { setRk(sessionStorage.getItem("ashara_reviewer_key")); }, []);
 
   const api = useCallback(async (path: string, init?: RequestInit) => {
     const r = await fetch(path, { ...init, headers: { "X-Reviewer-Key": rk ?? "" } });
-    if (r.status === 401) { sessionStorage.removeItem("gasha_reviewer_key"); setRk(null); setLoginErr("That key was not accepted."); throw new Error("401"); }
+    if (r.status === 401) { sessionStorage.removeItem("ashara_reviewer_key"); setRk(null); setLoginErr("That key was not accepted."); throw new Error("401"); }
     const d = await r.json();
     if (!r.ok) throw new Error(d.detail || String(r.status));
     return d;
@@ -85,32 +86,45 @@ export default function ReviewView() {
       <Header nav={false} wide sub="Review" home="/review" />
       {!rk ? (
         <DeskLogin title="Reviewer sign-in" label="Reviewer key" button="Open the queue" error={loginErr}
-          onKey={(k) => { sessionStorage.setItem("gasha_reviewer_key", k); setLoginErr(null); setRk(k); }} />
+          onKey={(k) => { sessionStorage.setItem("ashara_reviewer_key", k); setLoginErr(null); setRk(k); }} />
       ) : (
         <main className="px-4 pt-5 pb-8 md:px-6">
-          <div className="mb-3 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-            <h1 className="text-lg">Queue</h1>
-            {q && <span className="text-sm text-ink-2">{q.chain.ok ? `Chain intact: ${q.chain.length} reports, end ${q.chain.end!.slice(0, 8)}…${q.chain.end!.slice(-4)}` : `Chain broken at report ${q.chain.broken_at}`}</span>}
-            <span className="text-sm text-ink-2">{updated && `Updated ${updated}`}</span>
+          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <h1 className="mr-2 text-xl">Queue</h1>
+            {q && <span className={`status-label ${q.chain.ok ? "status-done" : "status-danger"}`} title={q.chain.end}>
+              <Icon name={q.chain.ok ? "check" : "lock"} className="size-3.5" stroke={2.4} />
+              {q.chain.ok ? `Chain intact: ${q.chain.length} reports, end ${q.chain.end!.slice(0, 8)}…${q.chain.end!.slice(-4)}` : `Chain broken at report ${q.chain.broken_at}`}</span>}
+            <span className="inline-flex items-center gap-1.5 text-sm text-ink-2"><Icon name="clock" className="size-4" />{updated && `Updated ${updated}`}</span>
           </div>
+          {q && (
+            <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {([["Ready for review", "ready", "bg-saffron"], ["Waiting for reporters", "open", "bg-ink-3"], ["Sent to provider", "sent", "bg-leaf"], ["Confirmed", "confirmed", "bg-madder"]] as const).map(([label, st, dot]) => (
+                <div key={st} className="card flex items-center gap-3 px-4 py-3.5">
+                  <span className={`h-9 w-1.5 rounded-full ${dot}`} />
+                  <span><span className="block text-2xl font-semibold leading-none tabular-nums">{q.cases.filter((c) => c.status === st).length}</span>
+                    <span className="text-[13px] text-ink-2">{label}</span></span>
+                </div>
+              ))}
+            </div>
+          )}
           {err && <p role="alert" className="msg-error">{err}</p>}
-          <div className="grid grid-cols-1 gap-6 min-[1100px]:grid-cols-[minmax(0,1fr)_340px]">
-            <div className="max-h-[calc(100vh-210px)] overflow-auto rounded-tight border border-line bg-paper">
+          <div className="grid grid-cols-1 gap-5 min-[1100px]:grid-cols-[minmax(0,1fr)_360px]">
+            <div className="card max-h-[calc(100vh-290px)] min-h-[320px] overflow-auto">
               <table className="w-full border-collapse text-sm tabular-nums">
                 <thead><tr>{["Account", "Level", "Status", "Reports", "Reporters", "Channels", "From", ""].map((h) =>
-                  <th key={h} className="sticky top-0 z-[1] h-10 whitespace-nowrap border-b border-line bg-paper px-1.5 text-left font-semibold text-ink-2">{h}</th>)}</tr></thead>
+                  <th key={h} className="sticky top-0 z-[1] h-11 whitespace-nowrap border-b border-line bg-paper px-2 text-left text-[13px] font-semibold text-ink-3 first:pl-4">{h}</th>)}</tr></thead>
                 <tbody>
                   {q?.cases.map((c) => (
-                    <tr key={c.case_id} className="even:bg-wash">
-                      <td className="h-10 whitespace-nowrap border-b border-line px-1.5" title={`${c.provider ?? "unknown provider"}, ${c.type}`}>{fmtAccount(c.account)}</td>
+                    <tr key={c.case_id} className="hover:bg-wash [&>td]:px-2 [&>td:first-child]:pl-4">
+                      <td className="h-12 whitespace-nowrap border-b border-line font-semibold" title={`${c.provider ?? "unknown provider"}, ${c.type}`}>{fmtAccount(c.account)}</td>
                       <td className={`border-b border-line px-1.5 ${c.level === "high" || c.level === "confirmed" ? "font-semibold" : ""}`}
                         title={c.level === "low" ? "Needs 3 different reporters before it can be approved." : undefined}>{c.level}</td>
-                      <td className="border-b border-line px-1.5"><span className={`status-label ${STATUS[c.status][1]}`}>{STATUS[c.status][0]}</span></td>
-                      <td className="border-b border-line px-1.5">{c.reports}</td>
-                      <td className="border-b border-line px-1.5">{c.reporters}</td>
-                      <td className="border-b border-line px-1.5" title={c.channel_names.join(", ") || "no channel named"}>{c.channels}</td>
-                      <td className="whitespace-nowrap border-b border-line px-1.5 text-ink-2">{c.sources.join(", ")}</td>
-                      <td className="border-b border-line px-1.5">
+                      <td className="border-b border-line"><span className={`status-label ${STATUS[c.status][1]}`}>{STATUS[c.status][0]}</span></td>
+                      <td className="border-b border-line">{c.reports}</td>
+                      <td className="border-b border-line">{c.reporters}</td>
+                      <td className="border-b border-line" title={c.channel_names.join(", ") || "no channel named"}>{c.channels}</td>
+                      <td className="whitespace-nowrap border-b border-line text-ink-2">{c.sources.join(", ")}</td>
+                      <td className="border-b border-line">
                         <span className="flex gap-1.5">
                           {c.status === "ready" && <button type="button" className="btn-fill btn-small" onClick={() => act(c.case_id, "approve")}>Approve</button>}
                           {(c.status === "ready" || c.status === "open") && <button type="button" className="btn-danger btn-small"
@@ -123,7 +137,7 @@ export default function ReviewView() {
               </table>
             </div>
             <div>
-              <div ref={mapEl} aria-label="Map of channels and accounts" className="h-[520px] rounded-tight border border-line bg-paper min-[1100px]:h-[calc(100vh-210px)]" />
+              <div ref={mapEl} aria-label="Map of channels and accounts" className="card h-[520px] min-[1100px]:h-[calc(100vh-290px)] min-[1100px]:min-h-[320px]" />
               <div className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1.5 text-[13px] text-ink-2">
                 <span><span className="mr-1 inline-block size-2.5 rounded-[2px] border-[1.5px] border-ink bg-paper" />Channel</span>
                 <span><span className="mr-1 inline-block size-2.5 rounded-full bg-ink-2" />Account, open</span>

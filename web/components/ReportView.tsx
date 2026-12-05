@@ -7,7 +7,7 @@ import { ReporterPage, Panel, Empty } from "./Chrome";
 import { Icon } from "./Icon";
 import { useT } from "@/lib/i18n";
 import { extract, normaliseAccount } from "@/lib/extract";
-import { fmtAccount, group, HttpError, key, postJSON, sha256Hex } from "@/lib/gasha";
+import { fmtAccount, group, HttpError, key, postJSON, sha256Hex } from "@/lib/ashara";
 import * as vault from "@/lib/vault";
 import Link from "next/link";
 
@@ -18,8 +18,9 @@ type Rect = { x: number; y: number; w: number; h: number };
 
 function Step({ n, children }: { n: number; children: React.ReactNode }) {
   return (
-    <div className="relative mb-7 pl-10 sm:pl-11">
-      <span aria-hidden="true" className="absolute top-[-2px] left-0 grid size-7 place-items-center rounded-full bg-ink text-sm font-semibold text-paper sm:size-[30px]">{n}</span>
+    <div className="relative mb-8 pl-12">
+      <span aria-hidden="true" className="absolute top-[-4px] left-0 grid size-9 place-items-center rounded-full bg-saffron text-[15px] font-semibold text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.12)]">{n}</span>
+      {n < 3 && <span aria-hidden="true" className="absolute top-9 bottom-[-28px] left-[17px] w-0.5 rounded-full bg-line" />}
       {children}
     </div>
   );
@@ -102,7 +103,7 @@ export default function ReportView() {
       const out = await postJSON<{ receipt_code: string }>("/api/report", {
         source: "web", kind, channel: channel.trim(), text: text.trim(), accounts,
         prices: isNaN(p) ? [] : [p], image_sha256: sha, crop: cropOn && crop ? crop : null,
-        reporter_key: key("gasha_reporter_key"),
+        reporter_key: key("ashara_reporter_key"),
       });
       forgetScreenshot();
       setReceipt({ code: out.receipt_code, kind });
@@ -181,14 +182,25 @@ export default function ReportView() {
   // ---------- receipt ----------
   if (receipt) {
     return (
-      <ReporterPage current="/" aside={null}>
-        <h1 className="mb-3 text-xl">{t("receipt_title")}</h1>
-        <div role="status" className="relative mt-2 mb-6 animate-rise rounded-stub border border-t-[6px] border-line border-t-leaf bg-paper px-5.5 pt-5.5 pb-5">
-          <span className="text-sm text-ink-2">{t("label_code")}</span>
-          <p className="mt-1.5 text-2xl font-semibold tracking-[0.06em] tabular-nums">{receipt.code}</p>
-          <hr className="-mx-5.5 my-4.5 border-0 border-t-2 border-dashed border-line" />
-          <p className="mb-4">{t("report_received", { code: receipt.code })}</p>
-          <p className="text-sm text-ink-2">{t("receipt_keep")}</p>
+      <ReporterPage current="/" aside={null} title={t("receipt_title")} chips={[t("trust_anonymous"), t("trust_private")]}>
+        <div role="status" className="relative mb-6 animate-rise overflow-hidden rounded-stub bg-paper shadow-card ring-1 ring-line">
+          <div className="flex items-center gap-3 bg-leaf px-5 py-4 text-paper">
+            <span className="grid size-9 place-items-center rounded-full bg-paper text-leaf"><Icon name="check" className="size-5" stroke={2.4} /></span>
+            <span className="font-semibold">{t("track_received")}</span>
+          </div>
+          <div className="px-5 pt-5 pb-6 text-center">
+            <span className="text-sm text-ink-2">{t("label_code")}</span>
+            <p className="mt-1 text-[38px] font-semibold leading-tight tracking-[0.08em] tabular-nums">{receipt.code}</p>
+          </div>
+          <div aria-hidden="true" className="relative">
+            <span className="absolute top-1/2 -left-3 size-6 -translate-y-1/2 rounded-full bg-wash ring-1 ring-line" />
+            <span className="absolute top-1/2 -right-3 size-6 -translate-y-1/2 rounded-full bg-wash ring-1 ring-line" />
+            <hr className="mx-5 border-0 border-t-2 border-dashed border-line" />
+          </div>
+          <div className="px-5 pt-5 pb-5">
+            <p className="mb-3">{t("report_received", { code: receipt.code })}</p>
+            <p className="flex items-start gap-2 text-sm text-ink-2"><Icon name="key" className="mt-0.5 size-[18px]" />{t("receipt_keep")}</p>
+          </div>
         </div>
         {receipt.kind === "blackmail" && <p className="msg-error">{t("blackmail_first_aid")}</p>}
         <button type="button" className="linkbtn" onClick={() => location.reload()}>{t("btn_new_report")}</button>
@@ -201,11 +213,11 @@ export default function ReportView() {
       <Panel icon="lock" title={t("vault_title")}>
         <p className="mb-3.5 text-sm text-ink-2">{t("vault_help")}</p>
         {items.length === 0 ? <Empty icon="image">{t("vault_empty")}</Empty> : (
-          <ul className="mb-4 border-t border-line">
+          <ul className="mb-4">
             {items.map((it) => (
-              <li key={it.id} className="flex items-center justify-between gap-3 border-b border-line py-3">
-                <span className="text-sm tabular-nums">{new Date(it.created_at).toLocaleString()}<br />
-                  <small className="text-ink-2">{group(it.sha256.slice(0, 16), 4)}</small></span>
+              <li key={it.id} className="flex items-center justify-between gap-3 border-b border-line py-3 last:border-b-0">
+                <span className="flex items-center gap-3 text-sm tabular-nums"><span className="badge size-9 bg-wash"><Icon name="lock" className="size-4" /></span><span>{new Date(it.created_at).toLocaleString()}<br />
+                  <small className="text-ink-2">{group(it.sha256.slice(0, 16), 4)}</small></span></span>
                 {openId === it.id ? (
                   <span className="flex gap-2">
                     <input aria-label={t("vault_pin_label")} type="password" inputMode="numeric" maxLength={12} autoFocus
@@ -224,15 +236,13 @@ export default function ReportView() {
       </Panel>
       <Panel icon="shield" title={t("nav_shield")}>
         <p className="mb-2.5 text-sm text-ink-2">{t("shield_intro")}</p>
-        <Link href="/shield" className="font-semibold">{t("btn_choose_photo")}</Link>
+        <Link href="/shield" className="btn w-full"><Icon name="fingerprint" className="size-5" />{t("btn_choose_photo")}</Link>
       </Panel>
     </>
   );
 
   return (
-    <ReporterPage current="/" aside={aside}>
-      <h1 className="mb-3 text-xl">{t("report_title")}</h1>
-      <p className="mb-7 max-w-[60ch] text-ink-2">{t("report_intro")}</p>
+    <ReporterPage current="/" aside={aside} title={t("report_title")} intro={t("report_intro")} chips={[t("trust_anonymous"), t("trust_private")]}>
 
       <Step n={1}>
         <label htmlFor="text" className="label">{t("label_text")}</label>
@@ -243,14 +253,17 @@ export default function ReportView() {
       <Step n={2}>
         <fieldset>
           <legend className="label">{t("label_kind")}</legend>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {([["sale", "image", "kind_sale"], ["blackmail", "phone", "kind_blackmail"]] as const).map(([v, icon, k]) => (
-              <label key={v} className="group relative flex min-h-16 cursor-pointer items-center gap-3 rounded-tight border-[1.5px] border-line bg-paper px-3.5 py-3 font-semibold hover:border-ink-2 has-checked:border-ink has-checked:bg-wash has-checked:shadow-[inset_0_0_0_1px_var(--color-ink)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink">
+              <label key={v} className="group relative flex min-h-[76px] cursor-pointer items-center gap-3.5 rounded-2xl border-2 border-line bg-paper px-4 py-3.5 font-semibold transition-colors hover:border-ink-3 has-checked:border-ink has-checked:bg-ink-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink">
                 <input type="radio" name="kind" value={v} checked={kind === v} onChange={() => setKind(v)} className="peer absolute size-px opacity-0" />
-                <span className="grid size-5 flex-none place-items-center rounded-full border-[1.5px] border-ink-2 peer-checked:border-ink">
-                  <span className="hidden size-2.5 rounded-full bg-ink group-has-checked:block" />
+                <span className={`grid size-11 flex-none place-items-center rounded-2xl ${v === "sale" ? "bg-madder-soft text-madder" : "bg-saffron-soft text-ink"}`}>
+                  <Icon name={icon} className="size-6" />
                 </span>
-                <Icon name={icon} />{t(k)}
+                <span className="flex-1 leading-snug">{t(k)}</span>
+                <span className="grid size-6 flex-none place-items-center rounded-full border-2 border-line text-paper group-has-checked:border-ink group-has-checked:bg-ink">
+                  <Icon name="check" className="size-3.5" stroke={3} />
+                </span>
               </label>
             ))}
           </div>
@@ -264,14 +277,15 @@ export default function ReportView() {
           <p className="help">{t("help_channel")}</p>
         </div>
         <span className="label">{t("label_screenshot")}</span>
-        <label className="relative flex cursor-pointer items-center gap-3.5 rounded-tight border-[1.5px] border-dashed border-ink-2 bg-paper p-4 font-semibold hover:border-ink hover:bg-wash focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink">
-          <Icon name="image" />{t("btn_choose_screenshot")}
+        <label className="drop">
+          <span className="grid size-12 flex-none place-items-center rounded-2xl bg-paper text-ink shadow-card"><Icon name="image" className="size-6" /></span>
+          <span className="flex-1">{t("btn_choose_screenshot")}{file && <small className="mt-0.5 block truncate text-sm font-normal text-ink-2">{file.name}</small>}</span>
           <input id="shot" type="file" accept="image/*" onChange={onShot} className="absolute size-px opacity-0" />
         </label>
-        <p className="mt-2.5 flex items-start gap-2.5 text-sm text-ink-2"><span className="mt-0.5 text-leaf"><Icon name="lock" className="size-[18px]" /></span>{t("help_screenshot")}</p>
+        <p className="mt-3 flex items-start gap-2.5 rounded-tight bg-leaf-soft px-3.5 py-2.5 text-sm text-ink"><span className="mt-0.5 text-leaf"><Icon name="lock" className="size-[18px]" /></span>{t("help_screenshot")}</p>
 
         {file && (
-          <div className="mt-3 border-l-2 border-line pl-3.5">
+          <div className="mt-4 rounded-2xl bg-wash px-4 py-3">
             <p className="mt-2.5 mb-1 text-sm tabular-nums text-ink-2">SHA-256 {sha ? group(sha.slice(0, 16), 4) + " …" : "…"}</p>
             {!keepOpen ? (
               <button type="button" id="keep-btn" className="linkbtn" onClick={() => setKeepOpen(true)}>{t("btn_keep_safe")}</button>
@@ -317,11 +331,11 @@ export default function ReportView() {
       <button type="button" id="check-btn" className={rows ? "linkbtn" : "btn-primary"} onClick={check}>{t("btn_check")}</button>
 
       {rows && (
-        <section ref={foundRef} className="mt-7 rounded-stub bg-wash px-4 py-5 md:p-6">
-          <h2 className="mb-1 text-lg">{t("found_title")}</h2>
+        <section ref={foundRef} className="mt-8 animate-rise rounded-stub bg-wash px-4 py-5 ring-1 ring-line md:p-6">
+          <h2 className="mb-1 flex items-center gap-3 text-lg"><span className="badge bg-paper"><Icon name="search" className="size-5" /></span>{t("found_title")}</h2>
           <p className="mb-4 text-sm text-ink-2">{t("found_help")}</p>
           {rows.map((r, i) => (
-            <div key={i} className="mb-2.5 grid gap-2.5 rounded-tight border border-line bg-paper p-3 sm:grid-cols-[3fr_2fr]">
+            <div key={i} className="mb-3 grid gap-3 rounded-2xl bg-paper p-4 shadow-card sm:grid-cols-[3fr_2fr]">
               <div>
                 <label htmlFor={`acct${i}`} className="mb-1 block text-sm font-semibold">{t("label_account")}</label>
                 <input id={`acct${i}`} className="acct field-input text-lg font-semibold tracking-[0.02em] tabular-nums" type="text" inputMode="tel" autoComplete="off"

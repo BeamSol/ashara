@@ -1,9 +1,9 @@
 ---
-name: gasha-safety
-description: Do-no-harm and privacy checklist for Gasha. Use before any commit that touches stored data, uploads, logging, the Telegram bot, partner calls or demo data, and whenever asked to review safety.
+name: ashara-safety
+description: Do-no-harm and privacy checklist for Ashara. Use before any commit that touches stored data, uploads, logging, the Telegram bot, partner calls or demo data, and whenever asked to review safety.
 ---
 
-# Gasha safety check
+# Ashara safety check
 
 Safety, privacy and do-no-harm carry 30% of the judging score and matter more
 than any feature. Run this list against the change in front of you and report
@@ -39,7 +39,7 @@ Fix fails before committing. If a fail cannot be fixed now, say so plainly.
 ## Secrets and data
 
 - [ ] No token, API key or private key in the repo, in page source or in logs.
-- [ ] Only numbers from `seed/` appear in code, tests, fixtures and screenshots.
+- [ ] Only numbers from `server/seed/` appear in code, tests, fixtures and screenshots.
 - [ ] Sample images are harmless stand-ins (for example a coffee cup).
 
 ## Interface

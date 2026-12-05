@@ -8,7 +8,7 @@ Setup once per laptop:
 3. Optional but recommended: install Anthropic's frontend-design plugin inside
    Claude Code with `/plugin install frontend-design@claude-plugins-official`.
    If that command is not recognised in your version, open `/plugin` and look for
-   it in the official marketplace. The project skill `gasha-design` works without it.
+   it in the official marketplace. The project skill `ashara-design` works without it.
 4. Start Claude Code in the repo root and paste the kickoff prompt, then your role prompt.
 
 Check the hackathon rules on AI coding tools and on bringing prepared material
@@ -21,7 +21,7 @@ before using this.
 ```
 Read CLAUDE.md and the four skills in .claude/skills/ fully before doing anything.
 Then, without writing code yet:
-1. Tell me in five lines what Gasha is and which story must work end to end.
+1. Tell me in five lines what Ashara is and which story must work end to end.
 2. List the ten safety rules in your own words, one line each.
 3. Tell me which files I own (I am {E1|E2|E3|E4|E5}) and which I must not edit.
 4. Ask me anything that is unclear.
@@ -36,10 +36,10 @@ break a safety rule or the API contract.
 
 ```
 I am E1. Build the reporter pages in plain HTML, CSS and vanilla JS.
-Use the gasha-design skill before any markup and gasha-copy for every string.
+Use the ashara-design skill before any markup and ashara-copy for every string.
 
 Order of work:
-1. static/css/tokens.css and base.css from gasha-design, including the tibeb band
+1. static/css/tokens.css and base.css from ashara-design, including the tibeb band
    and the quick-exit control. Show me a screenshot of an empty page at 360px
    before going further.
 2. pages/report.html: paste box, sale or blackmail choice, channel name. On
@@ -82,7 +82,7 @@ Order of work:
 6. Reject oversized crops. Turn off IP logging on reporter routes.
 
 Write tests for levels, the hash chain and the 3-reporter threshold. Run the
-gasha-safety skill before each commit. Tell E5 when main.py is ready to include
+ashara-safety skill before each commit. Tell E5 when main.py is ready to include
 routes_shield.py; do not edit that file yourself.
 ```
 
@@ -100,16 +100,16 @@ Order of work:
 2. extract.py per CLAUDE.md, with a test that prints "N of M correct" on posts.csv.
    Then the same rules in extract.js with the same test cases. Show me both scores.
 3. pages/review.html: vis-network map from /api/graph (vendored, no CDN), styled
-   per gasha-design, refreshing every 5 seconds; queue as a real table with level,
+   per ashara-design, refreshing every 5 seconds; queue as a real table with level,
    counts, status, Approve and Reject.
 4. pages/provider.html: incoming alerts, open a case (decrypt with the demo
    partner key), buttons Confirmed / Not confirmed / Need more with an action field.
 5. pages/bank.html: a deliberately different-looking third-party app. Transfer
    form; on Send, fetch the watchlist, fingerprint the typed account in the
-   browser, and show the warning from gasha-copy if it is listed.
+   browser, and show the warning from ashara-copy if it is listed.
 
-Use gasha-design for all three pages (dense, table-first, no stat tiles) and
-gasha-copy for every label. After each step, open the page and describe what you see.
+Use ashara-design for all three pages (dense, table-first, no stat tiles) and
+ashara-copy for every label. After each step, open the page and describe what you see.
 ```
 
 ## E4: Shield bot (Guard)
@@ -129,13 +129,13 @@ Order of work:
    cropped copies; print the distances; propose a threshold.
 4. on_photo: download the largest size to memory, fingerprint, call
    /api/shield/match; on a hit delete the message, send the one-line notice from
-   gasha-copy, and call /api/shield/attempt with the caption as pay_line.
+   ashara-copy, and call /api/shield/attempt with the caption as pay_line.
 5. on_text: run extract(); if the text contains a protected phone number, delete
    it; else if it has an account and a price, POST /api/report with source "shield".
 6. If time allows: private-chat "no copy" path (fingerprint, delete the message,
    register the code) and "share my contact" to register her own number.
 
-Never write image bytes to disk or logs. Run the gasha-safety skill before each
+Never write image bytes to disk or logs. Run the ashara-safety skill before each
 commit. After step 4, post a matching and a non-matching photo in the group and
 tell me exactly what happened to each.
 ```
@@ -154,9 +154,9 @@ Order of work:
 2. routes_shield.py: fingerprint (5 per owner per day), match (bit distance under
    the configured threshold), attempt (creates a Trace report when pay_line holds
    an account and a price), alerts (only for the caller's owner_key).
-3. pages/shield.html per gasha-design: one action, "Choose a photo". After
+3. pages/shield.html per ashara-design: one action, "Choose a photo". After
    fingerprinting show "Photo sent: 0 bytes" and "Code sent: 32 bytes" with the
-   code in four groups, and the fixed sentence from gasha-copy. Must work offline
+   code in four groups, and the fixed sentence from ashara-copy. Must work offline
    until the send step.
 4. pages/shield_alerts.html: text-only list of blocked attempts, newest first.
 5. A small "what was sent" panel on /shield that prints the exact JSON body of the
@@ -165,7 +165,7 @@ Order of work:
    rejects a protected photo using the same match call.
 
 The photo must never be placed in a fetch body, FormData or URL. Run the
-gasha-safety skill before each commit and the gasha-demo-check skill at 12:00,
+ashara-safety skill before each commit and the ashara-demo-check skill at 12:00,
 13:00 and 14:30.
 ```
 
@@ -173,8 +173,8 @@ gasha-safety skill before each commit and the gasha-demo-check skill at 12:00,
 
 ## Useful follow-up prompts
 
-- Design pass: `Use gasha-design. Screenshot /{page} at 360x640 and 1280x800, list every "tell to avoid" you can see, fix them, and show me before and after.`
-- Copy pass: `Use gasha-copy. List every user-facing string on /{page} with its key, flag any that break the rules, and fix them in texts.json.`
-- Safety pass: `Use gasha-safety on the whole repo and give me the pass/fail table.`
-- Checkpoint: `Use gasha-demo-check and run the chain now. Stop at the first failure.`
+- Design pass: `Use ashara-design. Screenshot /{page} at 360x640 and 1280x800, list every "tell to avoid" you can see, fix them, and show me before and after.`
+- Copy pass: `Use ashara-copy. List every user-facing string on /{page} with its key, flag any that break the rules, and fix them in texts.json.`
+- Safety pass: `Use ashara-safety on the whole repo and give me the pass/fail table.`
+- Checkpoint: `Use ashara-demo-check and run the chain now. Stop at the first failure.`
 - README: `Update README.md: three commands to run, the demo steps, and the real / mocked / not built table from the current state of the code. Do not describe anything as working unless you ran it in this session.`

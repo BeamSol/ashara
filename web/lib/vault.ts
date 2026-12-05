@@ -1,9 +1,9 @@
 // Vault: screenshots encrypted on this phone. No server call, ever.
 // PBKDF2 (200k, SHA-256) from the PIN -> AES-GCM 256. Stored in IndexedDB as
 // {created_at, salt, iv, data, sha256, type}.
-import { sha256Hex } from "./gasha";
+import { sha256Hex } from "./ashara";
 
-const DB = "gasha", STORE = "vault";
+const DB = "ashara", STORE = "vault";
 export type VaultItem = { id: number; created_at: string; sha256: string };
 
 function open(): Promise<IDBDatabase> {

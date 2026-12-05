@@ -1,6 +1,6 @@
-# Gasha
+# Ashara
 
-Gasha protects women in Ethiopia from private images being spread and from
+Ashara protects women in Ethiopia from private images being spread and from
 blackmail. It has two parts that share one service:
 
 - **Shield**: a woman turns her photo into a short code on her own phone. Guard, a
@@ -13,25 +13,34 @@ blackmail. It has two parts that share one service:
 
 When Guard removes a post with a "pay here" line, that line becomes a Trace report.
 
+## Folders
+
+```
+server/   Python service: FastAPI app, Guard bot, seed data, tests, texts.json
+web/      Next.js pages (TypeScript, Tailwind CSS v4), built to web/out
+```
+
+The server serves the built pages, the API and USSD at one address, so phones and the
+tunnel need only one link.
+
 ## Run (three commands)
 
 ```
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && (cd web && npm install && npm run build)
+cd server && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && (cd ../web && npm install && npm run build)
 .venv/bin/python -m seed.reset
 .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log
 ```
 
-The pages are a Next.js app in `web/` (TypeScript, Tailwind CSS v4), exported as
-static files to `web/out/`, which FastAPI serves. Run `npm run build` again after
-changing anything in `web/` or `static/texts.json`. To work on the pages with hot reload,
-keep uvicorn running and use `cd web && npm run dev`, then open port 3000 (it passes
-API calls through to port 8000).
+All three run inside `server/`. Run `npm run build` in `web/` again after changing
+anything in `web/` or `server/texts.json`. To work on the pages with hot reload, keep
+uvicorn running and use `cd web && npm run dev`, then open port 3000 (it passes API calls
+through to port 8000).
 
-`seed.reset` prints four keys and writes them to `instance/secrets.json`, which git
+`seed.reset` prints four keys and writes them to `server/instance/secrets.json`, which git
 ignores. You need the **reviewer key** for `/review` and the **provider API key** for
 `/provider`. Run the reset again at any time to wipe the data and make new keys.
 
-Guard (the Telegram bot) runs in a second terminal:
+Guard (the Telegram bot) runs in a second terminal, also in `server/`:
 
 ```
 cp .env.example .env    # put the bot token from BotFather in it
@@ -39,13 +48,13 @@ set -a; . ./.env; set +a; .venv/bin/python -m bot.guard
 ```
 
 In BotFather, turn privacy mode off (`/setprivacy` -> Disable). Add the bot to the test
-group as an admin with "Delete messages", then send `/gasha_check` in the group to
+group as an admin with "Delete messages", then send `/ashara_check` in the group to
 confirm it can delete.
 
 For phones, put a tunnel in front of port 8000. All URLs in the pages are relative.
 
-Tests: `.venv/bin/pip install pytest && .venv/bin/pytest` (12 tests) and
-`cd web && npm run test:extract`.
+Tests: in `server/`, `.venv/bin/pip install pytest && .venv/bin/pytest` (12 tests); in `web/`,
+`npm run test:extract`.
 
 ## Pages
 
@@ -63,7 +72,7 @@ Tests: `.venv/bin/pip install pytest && .venv/bin/pytest` (12 tests) and
 ## Demo steps (the chain)
 
 1. On a phone, open `/shield`, tap **Choose a photo** and pick the stand-in
-   (`tests/fixtures/standin_cup.jpg`, a coffee cup). The page shows "Photo sent: 0 bytes"
+   (`server/tests/fixtures/standin_cup.jpg`, a coffee cup). The page shows "Photo sent: 0 bytes"
    and "Code sent: 32 bytes". **What was sent** shows the exact request body.
 2. In the test group, post the same photo (Telegram recompresses it) with the caption
    `Pay to see more: 300 birr telebirr 0900 000 001`. Guard deletes it and posts one line.
@@ -98,7 +107,7 @@ Last verified in this session through the real pages in headless Chrome and with
 | Case file sealed to the partner (PyNaCl SealedBox), HMAC-signed webhook | Real crypto |
 | Payment provider and bank backends | **Mocked** inside this service (`/demo-partner/*`, `/demo-bank/*`) |
 | USSD | Real Africa's Talking request format; the phone is a web prop, not a real short code |
-| Languages | English final. Amharic, Afaan Oromoo and Tigrinya drafted by Claude: **every key needs a native speaker's check** (`"_review": true` in `static/texts.json`) |
+| Languages | English final. Amharic, Afaan Oromoo and Tigrinya drafted by Claude: **every key needs a native speaker's check** (`"_review": true` in `server/texts.json`) |
 | Page weight | About 200 KB gzipped per page, over the 150 KB target: React and the Next.js router alone are about 155 KB. Accepted when the team chose Next.js |
 | PDQ fingerprint | Not built; both sides use the 256-bit difference hash |
 | Private-chat "no copy" path in Guard | Not built |
@@ -106,8 +115,8 @@ Last verified in this session through the real pages in headless Chrome and with
 
 ## Numbers for the deck (measured)
 
-- Extraction: 18 of 18 posts in `seed/posts.csv` correct, in Python and in JS.
-- Fingerprint distance to the original, threshold 45 (from `tests/test_fingerprint.py`):
+- Extraction: 18 of 18 posts in `server/seed/posts.csv` correct, in Python and in JS.
+- Fingerprint distance to the original, threshold 45 (from `server/tests/test_fingerprint.py`):
   resized 50% 21, Telegram-like 1280px q80 17, q60 31, 2.5% crop per side 37, brighter 11.
   Unrelated photos: 155 to 205. Misses: q50 and below (49+), crops of 5% or more per side (52+).
 - Browser against Python on the same file: 16 bits apart. The browser's original against
@@ -122,15 +131,15 @@ Last verified in this session through the real pages in headless Chrome and with
 - No route accepts an image except the optional crop, and that is capped at 60 KB.
 - Reporter keys, owner keys and USSD phone numbers are stored only as hashes.
   USSD numbers get a salted HMAC on arrival.
-- Access logging is disabled in code (`app/main.py`), so no IP address is logged.
+- Access logging is disabled in code (`server/app/main.py`), so no IP address is logged.
 - Reviewer and partner keys sit in `sessionStorage` for one tab. `localStorage` holds
   only the reporter key, the owner key and the language.
 - Guard and Shield attempts are scoped: only Guard can call match or attempt or send
   `shield` reports, and alerts come back only for the same owner key.
-- Every number in the repo is in the fake range (`seed/FAKE_RANGE.md`).
-  `tests/test_fake_range.py` fails on any other.
+- Every number in the repo is in the fake range (`server/seed/FAKE_RANGE.md`).
+  `server/tests/test_fake_range.py` fails on any other.
 - The mock bank has no quick-exit button on purpose: it plays a third party's app.
-  Every Gasha page has one, and pressing Escape twice does the same.
+  Every Ashara page has one, and pressing Escape twice does the same.
 
 ## Honest limits
 
@@ -150,5 +159,5 @@ Last verified in this session through the real pages in headless Chrome and with
 ## Team ownership
 
 E1 report, status, vault, crop · E2 `main.py`, `db.py`, trace, partner and USSD routes, `/phone` ·
-E3 extraction, seed, `/review`, `/provider`, `/bank` · E4 `bot/guard.py`, `app/fingerprint.py` ·
+E3 extraction, seed, `/review`, `/provider`, `/bank` · E4 `server/bot/guard.py`, `server/app/fingerprint.py` ·
 E5 `routes_shield.py`, `/shield`, `/shield/alerts`. See `CLAUDE.md`.

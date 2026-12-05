@@ -305,7 +305,7 @@ def build_case_file(conn, case_id: int) -> dict:
         "not_included": ["reporter identities or keys", "phone numbers of reporters",
                          "IP addresses", "any image or screenshot"],
         "requested_action": ("Check whether this account is used to sell private images or to "
-                             "demand money. Act under your own rules and tell Gasha the outcome: "
+                             "demand money. Act under your own rules and tell Ashara the outcome: "
                              "confirmed, not confirmed, or need more information."),
         "approved_at": c["approved_at"],
     }

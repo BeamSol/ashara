@@ -57,10 +57,10 @@
   "_review": true
  },
  "report_intro": {
-  "am": "ገንዘብ የሚጠይቀውን መልእክት ወይም ፖስት ለጥፍ። ጋሻ የአካውንት ቁጥሩን እና ዋጋውን ያነባል።",
-  "om": "Ergaa ykn maxxansa maallaqa gaafatu asitti maxxansi. Gaashaan lakkoofsa herregaa fi gatii isa irraa dubbisa.",
-  "ti": "ገንዘብ ዝሓትት መልእኽቲ ወይ ፖስት ለጥፍ። ጋሻ ቁጽሪ ሕሳብን ዋጋን ካብኡ የንብብ።",
-  "en": "Paste the message or post that asks for money. Gasha reads the account number and price from it.",
+  "am": "ገንዘብ የሚጠይቀውን መልእክት ወይም ፖስት ለጥፍ። አሻራ የአካውንት ቁጥሩን እና ዋጋውን ያነባል።",
+  "om": "Ergaa ykn maxxansa maallaqa gaafatu asitti maxxansi. Asharaan lakkoofsa herregaa fi gatii isa irraa dubbisa.",
+  "ti": "ገንዘብ ዝሓትት መልእኽቲ ወይ ፖስት ለጥፍ። አሻራ ቁጽሪ ሕሳብን ዋጋን ካብኡ የንብብ።",
+  "en": "Paste the message or post that asks for money. Ashara reads the account number and price from it.",
   "_review": true
  },
  "label_text": {
@@ -113,10 +113,10 @@
   "_review": true
  },
  "found_title": {
-  "am": "ጋሻ ያገኘው",
-  "om": "Wanta Gaashaan argate",
-  "ti": "ጋሻ ዝረኸቦ",
-  "en": "What Gasha found",
+  "am": "አሻራ ያገኘው",
+  "om": "Wanta Asharaan argate",
+  "ti": "አሻራ ዝረኸቦ",
+  "en": "What Ashara found",
   "_review": true
  },
  "found_help": {
@@ -330,10 +330,10 @@
   "_review": true
  },
  "vault_help": {
-  "am": "እነዚህ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። ጋሻ ሊያያቸው አይችልም።",
-  "om": "Kunneen bilbila kana qofa irratti kuufamu. Gaashaan isaan arguu hin danda'u.",
-  "ti": "እዚኦም ኣብዚ ተሌፎን ጥራይ እዮም ዝዕቀቡ። ጋሻ ክርእዮም ኣይክእልን።",
-  "en": "These are kept only on this phone. Gasha cannot see them.",
+  "am": "እነዚህ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። አሻራ ሊያያቸው አይችልም።",
+  "om": "Kunneen bilbila kana qofa irratti kuufamu. Asharaan isaan arguu hin danda'u.",
+  "ti": "እዚኦም ኣብዚ ተሌፎን ጥራይ እዮም ዝዕቀቡ። አሻራ ክርእዮም ኣይክእልን።",
+  "en": "These are kept only on this phone. Ashara cannot see them.",
   "_review": true
  },
  "vault_empty": {
@@ -470,10 +470,10 @@
   "_review": true
  },
  "shield_intro": {
-  "am": "ጋሻ ከፎቶው በዚህ ስልክ ላይ አጭር ኮድ ይሠራል። ጋሻን የሚጠቀሙ ግሩፖች ከኮዱ ጋር የሚመሳሰሉ ቅጂዎችን ያስወግዳሉ።",
-  "om": "Gaashaan bilbila kana irratti suuraa irraa koodii gabaabaa uuma. Gareewwan Gaashaa fayyadaman garagalcha koodii wajjin walsimu ni haqu.",
-  "ti": "ጋሻ ኣብዚ ተሌፎን ካብቲ ስእሊ ሓጺር ኮድ ይሰርሕ። ጋሻ ዝጥቀሙ ጉጅለታት ምስቲ ኮድ ዝሰማማዕ ቅዳሕ የወግዱ።",
-  "en": "Gasha makes a short code from the photo on this phone. Groups that use Gasha remove copies that match the code.",
+  "am": "አሻራ ከፎቶው በዚህ ስልክ ላይ አጭር ኮድ ይሠራል። አሻራን የሚጠቀሙ ግሩፖች ከኮዱ ጋር የሚመሳሰሉ ቅጂዎችን ያስወግዳሉ።",
+  "om": "Asharaan bilbila kana irratti suuraa irraa koodii gabaabaa uuma. Gareewwan Ashara fayyadaman garagalcha koodii wajjin walsimu ni haqu.",
+  "ti": "አሻራ ኣብዚ ተሌፎን ካብቲ ስእሊ ሓጺር ኮድ ይሰርሕ። አሻራ ዝጥቀሙ ጉጅለታት ምስቲ ኮድ ዝሰማማዕ ቅዳሕ የወግዱ።",
+  "en": "Ashara makes a short code from the photo on this phone. Groups that use Ashara remove copies that match the code.",
   "_review": true
  },
  "btn_choose_photo": {
@@ -561,10 +561,10 @@
   "_review": true
  },
  "shield_number_help": {
-  "am": "ጋሻን የሚጠቀሙ ግሩፖች ይህን ቁጥር የያዙ መልእክቶችን ያስወግዳሉ። የሚላከው ከቁጥሩ የተሠራ ኮድ ብቻ ነው።",
-  "om": "Gareewwan Gaashaa fayyadaman ergaa lakkoofsa kana qabu ni haqu. Koodii lakkoofsa irraa uumame qofatu ergama.",
-  "ti": "ጋሻ ዝጥቀሙ ጉጅለታት ነዚ ቁጽሪ ዝሓዘ መልእኽቲ የወግዱ። ዝለኣኽ ካብቲ ቁጽሪ ዝተሰርሐ ኮድ ጥራይ እዩ።",
-  "en": "Groups that use Gasha remove messages that contain this number. Only a code made from the number is sent.",
+  "am": "አሻራን የሚጠቀሙ ግሩፖች ይህን ቁጥር የያዙ መልእክቶችን ያስወግዳሉ። የሚላከው ከቁጥሩ የተሠራ ኮድ ብቻ ነው።",
+  "om": "Gareewwan Ashara fayyadaman ergaa lakkoofsa kana qabu ni haqu. Koodii lakkoofsa irraa uumame qofatu ergama.",
+  "ti": "አሻራ ዝጥቀሙ ጉጅለታት ነዚ ቁጽሪ ዝሓዘ መልእኽቲ የወግዱ። ዝለኣኽ ካብቲ ቁጽሪ ዝተሰርሐ ኮድ ጥራይ እዩ።",
+  "en": "Groups that use Ashara remove messages that contain this number. Only a code made from the number is sent.",
   "_review": true
  },
  "label_phone": {
@@ -673,17 +673,17 @@
   "_review": true
  },
  "group_notice": {
-  "am": "የተጠበቀ ምስል በጋሻ ተወግዷል።",
-  "om": "Suuraan eegame Gaashaan haqameera.",
-  "ti": "ዝተሓለወ ስእሊ ብጋሻ ተኣልዩ።",
-  "en": "A protected image was removed by Gasha.",
+  "am": "የተጠበቀ ምስል በአሻራ ተወግዷል።",
+  "om": "Suuraan eegame Asharaan haqameera.",
+  "ti": "ዝተሓለወ ስእሊ ብአሻራ ተኣልዩ።",
+  "en": "A protected image was removed by Ashara.",
   "_review": true
  },
  "ussd_menu": {
-  "am": "ጋሻ\n1 አካውንት ሪፖርት አድርግ\n2 ሪፖርት ተከታተል\n3 የማስፈራሪያ እርዳታ\n9 ቋንቋ",
-  "om": "Gaashaa\n1 Herrega gabaasi\n2 Gabaasa ilaali\n3 Gargaarsa doorsisaa\n9 Afaan",
-  "ti": "ጋሻ\n1 ሕሳብ ሓብር\n2 ሪፖርት ተኸታተል\n3 ሓገዝ ምፍርራሕ\n9 ቋንቋ",
-  "en": "Gasha\n1 Report an account\n2 Check a report\n3 Help with blackmail\n9 Language",
+  "am": "አሻራ\n1 አካውንት ሪፖርት አድርግ\n2 ሪፖርት ተከታተል\n3 የማስፈራሪያ እርዳታ\n9 ቋንቋ",
+  "om": "Ashara\n1 Herrega gabaasi\n2 Gabaasa ilaali\n3 Gargaarsa doorsisaa\n9 Afaan",
+  "ti": "አሻራ\n1 ሕሳብ ሓብር\n2 ሪፖርት ተኸታተል\n3 ሓገዝ ምፍርራሕ\n9 ቋንቋ",
+  "en": "Ashara\n1 Report an account\n2 Check a report\n3 Help with blackmail\n9 Language",
   "_review": true
  },
  "ussd_kind": {
@@ -761,6 +761,48 @@
   "om": "Suuraan bilbila kana irratti hafa.",
   "ti": "እቲ ስእሊ ኣብዚ ተሌፎን ይተርፍ።",
   "en": "The photo stays on this phone.",
+  "_review": true
+ },
+ "track_received": {
+  "am": "ደርሷል",
+  "om": "Gaheera",
+  "ti": "በጺሑ",
+  "en": "Received",
+  "_review": true
+ },
+ "track_review": {
+  "am": "በግምገማ ላይ",
+  "om": "Qorannoo irra",
+  "ti": "ኣብ ገምጋም",
+  "en": "Under review",
+  "_review": true
+ },
+ "track_sent": {
+  "am": "ለአገልግሎት ሰጪ ተልኳል",
+  "om": "Dhiyeessaatti ergame",
+  "ti": "ናብ ኣገልግሎት ሃቢ ተላኢኹ",
+  "en": "Sent to provider",
+  "_review": true
+ },
+ "track_confirmed": {
+  "am": "ተረጋግጧል",
+  "om": "Mirkanaa'eera",
+  "ti": "ተረጋጊጹ",
+  "en": "Confirmed",
+  "_review": true
+ },
+ "trust_anonymous": {
+  "am": "ስም አያስፈልግም",
+  "om": "Maqaan hin barbaachisu",
+  "ti": "ስም ኣየድልን",
+  "en": "No name needed",
+  "_review": true
+ },
+ "trust_private": {
+  "am": "ምንም አይታተምም",
+  "om": "Homtuu hin maxxanfamu",
+  "ti": "ዋላ ሓንቲ ኣይሕተምን",
+  "en": "Nothing is published",
   "_review": true
  }
 }

@@ -18,13 +18,13 @@ from app.extract import extract
 from app.fingerprint import fingerprint
 from app.texts import t
 
-API = os.environ.get("GASHA_API", "http://127.0.0.1:8000").rstrip("/")
-LANG = os.environ.get("GASHA_BOT_LANG", "am")
+API = os.environ.get("ASHARA_API", "http://127.0.0.1:8000").rstrip("/")
+LANG = os.environ.get("ASHARA_BOT_LANG", "am")
 log = logging.getLogger("guard")
 
 
 def _guard_key() -> str:
-    return os.environ.get("GASHA_GUARD_KEY") or config.secrets().get("guard_key", "")
+    return os.environ.get("ASHARA_GUARD_KEY") or config.secrets().get("guard_key", "")
 
 
 def _post(path: str, body: dict) -> dict:
@@ -104,7 +104,7 @@ async def on_text(update, context):
 
 
 async def check(update, context):
-    """/gasha_check in a group: is Guard an admin that can delete messages?"""
+    """/ashara_check in a group: is Guard an admin that can delete messages?"""
     me = await context.bot.get_chat_member(update.effective_chat.id, context.bot.id)
     ok = getattr(me, "can_delete_messages", False) or me.status == "creator"
     await update.effective_message.reply_text(
@@ -120,7 +120,7 @@ def main():
     if not token:
         raise SystemExit("Set TELEGRAM_BOT_TOKEN (see .env.example).")
     app = Application.builder().token(token).build()
-    app.add_handler(CommandHandler("gasha_check", check))
+    app.add_handler(CommandHandler("ashara_check", check))
     app.add_handler(MessageHandler(filters.PHOTO, on_photo))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_text))
     log.info("Guard running against %s", API)

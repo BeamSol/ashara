@@ -1,8 +1,8 @@
 "use client";
-// Mock third-party bank app. Owner: E3. Deliberately not in Gasha's style: no band, its own palette.
+// Mock third-party bank app. Owner: E3. Deliberately not in Ashara's style: no band, its own palette.
 import { useState } from "react";
 import { normaliseAccount } from "@/lib/extract";
-import { quickExit, sha256Hex } from "@/lib/gasha";
+import { quickExit, sha256Hex } from "@/lib/ashara";
 
 export default function BankView() {
   const [to, setTo] = useState(""); const [amount, setAmount] = useState(""); const [ref, setRef] = useState("");
@@ -61,7 +61,7 @@ export default function BankView() {
         )}
         {done && <p id="done" className="mt-[18px] font-semibold text-bank-ok">{done}</p>}
       </div>
-      <p className="mx-3.5 mt-2 mb-6 text-center text-[12px] text-bank-muted">Demo app for the Gasha prototype. No money moves.</p>
+      <p className="mx-3.5 mt-2 mb-6 text-center text-[12px] text-bank-muted">Demo app for the Ashara prototype. No money moves.</p>
     </div>
   );
 }

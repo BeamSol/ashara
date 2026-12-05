@@ -1,9 +1,9 @@
 ---
-name: gasha-demo-check
-description: End-to-end demo verification for Gasha. Use at each checkpoint (12:00, 13:00, 14:30), before recording the video, and whenever asked "does the demo work".
+name: ashara-demo-check
+description: End-to-end demo verification for Ashara. Use at each checkpoint (12:00, 13:00, 14:30), before recording the video, and whenever asked "does the demo work".
 ---
 
-# Gasha demo check
+# Ashara demo check
 
 Run the real thing. Do not reason about whether it should work. For each step,
 perform it (curl, the page, or the bot) and record what happened. Report a short
@@ -12,7 +12,7 @@ table: step, expected, observed, pass or fail. Stop at the first fail in the
 
 ## Before starting
 
-1. Run `seed/reset` so the database holds only seed data.
+1. Run `cd server && .venv/bin/python -m seed.reset` so the database holds only seed data.
 2. Confirm the service answers on its local address and through the tunnel.
 3. Confirm the bot is running and is an admin in the test group.
 
@@ -41,10 +41,10 @@ table: step, expected, observed, pass or fail. Stop at the first fail in the
 ## Numbers to capture for the deck
 
 Seconds from posting to removal; how many of the edited test copies matched;
-extraction accuracy on `seed/posts.csv`; bytes sent when fingerprinting; seconds
+extraction accuracy on `server/seed/posts.csv`; bytes sent when fingerprinting; seconds
 from approval to the provider alert.
 
 ## Finish
 
-Run the `gasha-safety` checklist once on the current state, then reset the seed
+Run the `ashara-safety` checklist once on the current state, then reset the seed
 data so the next run starts clean.

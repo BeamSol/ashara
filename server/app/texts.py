@@ -1,9 +1,9 @@
-"""Server-side reader for static/texts.json (USSD menu, bot notice)."""
+"""Server-side reader for texts.json (USSD menu, bot notice)."""
 import json
 from functools import lru_cache
 from pathlib import Path
 
-PATH = Path(__file__).resolve().parent.parent / "static" / "texts.json"
+PATH = Path(__file__).resolve().parent.parent / "texts.json"
 LANGS = ("am", "om", "ti", "en")
 
 
