@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* Gasha tokens (gasha-design). The default palette is removed: only these colours exist. */
+@theme {
+  --color-*: initial;
+  --color-paper: #FFFFFF;    /* page */
+  --color-wash: #F2F4F8;     /* quiet panels, table stripes */
+  --color-ink: #1B2450;      /* indigo: text, primary buttons, the band */
+  --color-ink-2: #4A5578;    /* secondary text */
+  --color-line: #C9CFDD;     /* borders */
+  --color-saffron: #E3A008;  /* reported, caution, under review */
+  --color-madder: #B3261E;   /* confirmed danger, destructive, quick exit */
+  --color-leaf: #1F7A4D;     /* done, protected, sent */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  /* the /phone prop only */
+  --color-phone-body: #2A2F3A;
+  --color-phone-screen: #0F1A12;
+  --color-phone-text: #7CF29A;
+
+  /* /bank only: a third party's app, deliberately not Gasha's palette */
+  --color-bank-head: #50637D;
+  --color-bank-bg: #EEF1F5;
+  --color-bank-text: #1F2933;
+  --color-bank-muted: #66788A;
+  --color-bank-accent: #2D7FF9;
+  --color-bank-warn-bg: #FFF4E5;
+  --color-bank-warn: #8A4B00;
+  --color-bank-line: #D5DCE4;
+  --color-bank-ok: #1E8E5A;
+
+  --radius-tight: 4px;       /* inputs, buttons */
+  --radius-stub: 10px;       /* the receipt stub, sheets and phone frames */
+  --spacing-tap: 48px;       /* minimum touch target */
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Ethiopic", sans-serif;
+  --text-sm: 15px;
+  --text-base: 17px;
+  --text-lg: 21px;
+  --text-xl: 28px;
+  --text-2xl: 34px;
+  --font-weight-semibold: 650;
+  --animate-rise: rise 180ms ease-out;
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-wash text-ink font-sans text-base leading-normal; }
+  :lang(am) body, :lang(ti) body, body:lang(am), body:lang(ti) { line-height: 1.7; }
+  h1, h2, h3 { @apply font-semibold leading-tight; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  a { text-underline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  /* The tibeb band: the only ornament. Saffron diamonds on indigo, madder and leaf bars. */
+  .tibeb {
+    height: 8px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 34px, var(--color-madder) 34px 36px, transparent 36px 40px,
+                                var(--color-leaf) 40px 42px, transparent 42px 48px),
+      linear-gradient(135deg, var(--color-ink) 25%, transparent 25%) -4px 0 / 8px 8px,
+      linear-gradient(225deg, var(--color-ink) 25%, transparent 25%) -4px 0 / 8px 8px,
+      linear-gradient(315deg, var(--color-ink) 25%, transparent 25%) 0 0 / 8px 8px,
+      linear-gradient(45deg, var(--color-ink) 25%, transparent 25%) 0 0 / 8px 8px,
+      var(--color-saffron);
+  }
+  @media (min-width: 720px) {
+    .tibeb {
+      height: 12px;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 51px, var(--color-madder) 51px 54px, transparent 54px 60px,
+                                  var(--color-leaf) 60px 63px, transparent 63px 72px),
+        linear-gradient(135deg, var(--color-ink) 25%, transparent 25%) -6px 0 / 12px 12px,
+        linear-gradient(225deg, var(--color-ink) 25%, transparent 25%) -6px 0 / 12px 12px,
+        linear-gradient(315deg, var(--color-ink) 25%, transparent 25%) 0 0 / 12px 12px,
+        linear-gradient(45deg, var(--color-ink) 25%, transparent 25%) 0 0 / 12px 12px,
+        var(--color-saffron);
+    }
+  }
+
+  .field-input {
+    @apply w-full min-h-tap rounded-tight border border-line bg-paper px-3.5 py-2.5 text-ink hover:border-ink-2 focus-visible:border-ink focus-visible:outline-offset-0;
+  }
+  .btn, .btn-primary, .btn-fill, .btn-danger {
+    @apply inline-flex min-h-tap cursor-pointer items-center justify-center gap-2 rounded-tight border-[1.5px] border-ink bg-paper px-5 font-semibold text-ink no-underline hover:bg-wash disabled:cursor-progress disabled:opacity-60;
+  }
+  .btn-primary { @apply w-full min-h-[52px] bg-ink text-paper hover:border-ink-2 hover:bg-ink-2; }
+  .btn-fill { @apply bg-ink text-paper hover:border-ink-2 hover:bg-ink-2; }
+  .btn-danger { @apply border-madder text-madder; }
+  .btn-small { @apply min-h-9 px-3 text-sm; }
+  .linkbtn { @apply min-h-tap cursor-pointer border-0 bg-transparent py-2 font-semibold text-ink underline underline-offset-[3px]; }
+  .label { @apply mb-2 block font-semibold; }
+  .help { @apply mt-2 text-sm text-ink-2; }
+  .msg, .msg-error, .msg-ok, .msg-wait { @apply my-4 max-w-[60ch] rounded-r-tight border-l-4 border-ink bg-wash px-3.5 py-3; }
+  .msg-error { @apply border-madder; }
+  .msg-ok { @apply border-leaf; }
+  .msg-wait { @apply border-saffron; }
+  .sheet { @apply bg-paper px-4 pt-7 pb-8 md:rounded-stub md:border md:border-line md:px-10 md:pt-9 md:pb-10; }
+  .status-label { @apply inline-block whitespace-nowrap rounded-tight border border-line bg-paper px-2 text-[14px] leading-relaxed font-semibold text-ink-2; }
+  .status-wait { @apply border-transparent bg-saffron text-ink; }
+  .status-done { @apply border-transparent bg-leaf text-paper; }
+  .status-danger { @apply border-transparent bg-madder text-paper; }
+}

@@ -3,8 +3,9 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", ".venv", "__pycache__", "vendor", "node_modules", "instance"}
-EXTS = {".py", ".js", ".html", ".css", ".json", ".csv", ".md", ".txt"}
+SKIP_DIRS = {".git", ".venv", "__pycache__", "vendor", "node_modules", "instance", ".next", "out"}
+EXTS = {".py", ".js", ".mjs", ".ts", ".tsx", ".html", ".css", ".json", ".csv", ".md", ".txt"}
+SKIP_FILES = {"package-lock.json"}  # npm integrity hashes, not our data
 
 # Ethiopian mobile in any common written form, after removing separators.
 MOBILE = re.compile(r"(?:\+?251|0)?([79]\d{8})")
@@ -21,7 +22,7 @@ def _allowed_account(digits: str) -> bool:
 
 def _files():
     for p in ROOT.rglob("*"):
-        if p.is_file() and p.suffix in EXTS and not SKIP_DIRS & set(p.parts):
+        if p.is_file() and p.suffix in EXTS and p.name not in SKIP_FILES and not SKIP_DIRS & set(p.parts):
             yield p
 
 
@@ -30,6 +31,7 @@ def test_only_fake_numbers():
     for p in _files():
         text = p.read_text(encoding="utf-8", errors="ignore")
         text = re.sub(r"<svg.*?</svg>", "", text, flags=re.S)   # icon path data, not numbers
+        text = re.sub(r"\bd=\"[^\"]*\"", "", text)   # path data outside an <svg> block
         squashed = re.sub(r"(?<=\d)[ .\- ](?=\d)", "", text)
         for m in LONG_DIGITS.finditer(squashed):
             d = m.group(0)

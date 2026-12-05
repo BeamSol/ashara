@@ -1,0 +1,28 @@
+{
+  "name": "gasha-web",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "sync-texts": "node -e \"require('fs').copyFileSync('../static/texts.json','lib/texts.json')\"",
+    "predev": "npm run sync-texts",
+    "prebuild": "npm run sync-texts",
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "test:extract": "node --experimental-strip-types --no-warnings ../tests/extract_js_test.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vis-network": "^10.1.5"
+  }
+}

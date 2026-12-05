@@ -1,4 +1,4 @@
-"""Payment-line extraction. Owner: E3. Same rules live in static/js/extract.js.
+"""Payment-line extraction. Owner: E3. Same rules live in web/lib/extract.ts.
 
 extract(text) -> {"accounts": [{"type", "value", "provider"}], "prices": [int], "provider": str|None}
 """

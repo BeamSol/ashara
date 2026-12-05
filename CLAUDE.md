@@ -45,9 +45,14 @@ confirms -> the mock bank shows a warning.
 
 - One Python service: FastAPI + SQLite (`sqlite3` or SQLModel, keep it simple).
   It serves the API and all pages.
-- Pages: plain HTML, CSS and vanilla JavaScript. No build step, no framework, no
-  Tailwind, no component library, no CDN links. Vendor any library into `static/vendor/`.
-- Libraries allowed: vis-network (map), PyNaCl (case encryption),
+- Pages: a Next.js app (App Router, TypeScript, Tailwind CSS v4) in `web/`, built as a
+  **static export** (`output: "export"`) into `web/out/`, which FastAPI serves. One
+  service, one address, relative URLs. No server components that need a Node server,
+  no CDN links, no web fonts over the network. (Changed on 2026-12-05 at the team's
+  request; this replaces "plain HTML, no build step, no Tailwind".)
+- Tailwind's default palette is removed in `web/app/globals.css`: only the Gasha tokens
+  exist as colours (`bg-ink`, `text-ink-2`, `border-line`, `bg-saffron`, ...).
+- Libraries allowed: next, react, tailwindcss, vis-network (map), PyNaCl (case encryption),
   python-telegram-bot v20+ (Guard), Pillow, requests, python-multipart.
   Ask before adding anything else.
 - Fingerprint: PDQ if `pdq-wasm` (browser) and `pdqhash` (Python) both work;
@@ -67,8 +72,10 @@ app/
   routes_shield.py   # fingerprint, match, attempt, alerts (E5)
   fingerprint.py     # Python fingerprint + distance (E4)
 bot/guard.py         # Telegram bot (E4)
-static/              # css, js, vendor, texts.json
-pages/               # one html file per page
+static/texts.json    # every user-facing string (copied into web/lib at build)
+web/app/             # Next.js routes, one folder per page
+web/components/      # page views (ReportView, ShieldView, ...) and shared chrome
+web/lib/             # extract.ts, fingerprint.ts, vault.ts, i18n.tsx, gasha.ts
 seed/                # synthetic channels, accounts, posts, reset script
 tests/
 docs/                # implementation plan PDF, README assets
@@ -117,7 +124,7 @@ Shield:
   Ethiopian mobiles `(?:\+?251|0)?([79]\d{8})` and normalise to `+251XXXXXXXXX`;
   find 10 to 16 digit account numbers that are not mobiles; prices followed by
   birr/br/etb or the Amharic word; provider keywords in Latin and Ethiopic script.
-  The same rules exist in `static/js/extract.js`. The report page always shows what
+  The same rules exist in `web/lib/extract.ts`. The report page always shows what
   it found and lets the person correct it before sending.
 - **Levels**: confirmed -> `confirmed`; fewer than 3 reporter keys -> `low` (never
   sent); 6+ reporters or 3+ channels or any blackmail report -> `high`; else `medium`.

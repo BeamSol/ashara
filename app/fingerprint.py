@@ -1,4 +1,4 @@
-"""Image fingerprint and distance. Owner: E4. Browser twin: static/js/fingerprint.js.
+"""Image fingerprint and distance. Owner: E4. Browser twin: web/lib/fingerprint.ts.
 
 Method "dhash" (config.FINGERPRINT_METHOD): EXIF-rotate, greyscale (ITU-R 601),
 area-average down to 17x16, compare each pixel with its right neighbour -> 256 bits

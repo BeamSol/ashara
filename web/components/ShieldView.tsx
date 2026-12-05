@@ -1,0 +1,155 @@
+"use client";
+// Shield page. Owner: E5.
+// The photo is read into this page, turned into a 64-character code, and dropped.
+// Only {owner_key, kind, code} is ever sent. Works offline up to the send step.
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { Empty, Panel, ReporterPage } from "./Chrome";
+import { Icon } from "./Icon";
+import { useT } from "@/lib/i18n";
+import { fingerprintBlob } from "@/lib/fingerprint";
+import { normaliseAccount } from "@/lib/extract";
+import { group, HttpError, key, postJSON, sha256Hex } from "@/lib/gasha";
+
+type Body = { owner_key: string; kind: "photo" | "phone"; code: string };
+type Mine = { id: number; kind: string; created_at: string };
+
+export default function ShieldView() {
+  const { t } = useT();
+  const [working, setWorking] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [code, setCode] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
+  const [lastBody, setLastBody] = useState<Body | null>(null);
+  const pending = useRef<Body | null>(null);
+  const sending = useRef(false);
+  const [phone, setPhone] = useState("");
+  const [numMsg, setNumMsg] = useState<{ key: string; ok: boolean } | null>(null);
+  const [mine, setMine] = useState<Mine[]>([]);
+
+  const loadMine = useCallback(async () => {
+    const k = localStorage.getItem("gasha_owner_key");
+    if (!k) { setMine([]); return; }
+    try { setMine(await (await fetch("/api/shield/mine?owner_key=" + encodeURIComponent(k))).json()); } catch {}
+  }, []);
+  useEffect(() => { loadMine(); }, [loadMine]);
+
+  const send = useCallback(async () => {
+    const body = pending.current;
+    if (!body || sending.current) return;
+    sending.current = true;
+    setLastBody(body);
+    try {
+      await postJSON("/api/shield/fingerprint", body);
+      pending.current = null; setSent(true); setErr(null); loadMine();
+    } catch (e) {
+      if (e instanceof HttpError && e.status === 429) { setErr("err_limit"); pending.current = null; }
+      else setErr("err_offline");
+    } finally { sending.current = false; }
+  }, [loadMine]);
+
+  useEffect(() => {
+    window.addEventListener("online", send);
+    return () => window.removeEventListener("online", send);
+  }, [send]);
+
+  async function onPhoto(e: React.ChangeEvent<HTMLInputElement>) {
+    let f = e.target.files?.[0] ?? null;
+    e.target.value = ""; // forget the file handle
+    if (!f) return;
+    setErr(null); setSent(false); setCode(null); setWorking(true);
+    let c: string;
+    try { c = await fingerprintBlob(f); } catch { setWorking(false); setErr("err_photo"); return; }
+    f = null;
+    setWorking(false); setCode(c);
+    pending.current = { owner_key: key("gasha_owner_key"), kind: "photo", code: c };
+    await send();
+  }
+
+  async function addNumber() {
+    setNumMsg(null);
+    const a = normaliseAccount(phone);
+    if (!a || a.type !== "mobile") { setNumMsg({ key: "err_bad_number", ok: false }); return; }
+    const body: Body = { owner_key: key("gasha_owner_key"), kind: "phone", code: await sha256Hex(a.value) };
+    setLastBody(body);
+    try { await postJSON("/api/shield/fingerprint", body); setPhone(""); setNumMsg({ key: "number_saved", ok: true }); loadMine(); }
+    catch (e) { setNumMsg({ key: e instanceof HttpError && e.status === 429 ? "err_limit" : "err_network", ok: false }); }
+  }
+
+  async function withdraw(id: number) {
+    try { await postJSON(`/api/shield/fingerprint/${id}/withdraw`, { owner_key: localStorage.getItem("gasha_owner_key") }); loadMine(); } catch {}
+  }
+
+  const aside = (
+    <>
+      <Panel icon="phone" title={t("shield_number_title")}>
+        <p className="mb-3.5 text-sm text-ink-2">{t("shield_number_help")}</p>
+        <label htmlFor="phone" className="label">{t("label_phone")}</label>
+        <input id="phone" type="tel" inputMode="tel" autoComplete="off" placeholder="0900 000 001" value={phone}
+          onChange={(e) => setPhone(e.target.value)} className="field-input mb-3 tabular-nums" />
+        {numMsg && <p role="status" className={numMsg.ok ? "msg-ok" : "msg-error"}>{t(numMsg.key)}</p>}
+        <button type="button" className="btn" onClick={addNumber}>{t("btn_add_number")}</button>
+      </Panel>
+      <Panel icon="shield" title={t("protected_items")}>
+        {mine.length === 0 ? <Empty icon="shield">{t("nothing_protected")}</Empty> : (
+          <ul className="mb-3 border-t border-line">
+            {mine.map((m) => (
+              <li key={m.id} className="flex items-center justify-between gap-3 border-b border-line py-3">
+                <span>{t(m.kind === "photo" ? "item_photo" : "item_phone")}<br />
+                  <small className="text-sm tabular-nums text-ink-2">{new Date(m.created_at).toLocaleString()}</small></span>
+                <button type="button" className="btn btn-small" onClick={() => withdraw(m.id)}>{t("btn_withdraw")}</button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <Link href="/shield/alerts" className="font-semibold">{t("alerts_title")}</Link>
+      </Panel>
+    </>
+  );
+
+  return (
+    <ReporterPage current="/shield" aside={aside}>
+      <h1 className="mb-3 text-xl">{t("shield_title")}</h1>
+      <p className="mb-7 max-w-[60ch] text-ink-2">{t("shield_intro")}</p>
+
+      <label className="relative flex min-h-[210px] cursor-pointer flex-col items-center justify-center gap-2 rounded-tight border-2 border-dashed border-ink-2 bg-wash px-5 py-7 text-center font-semibold hover:border-ink hover:bg-paper focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink">
+        <Icon name="shield" className="size-14" stroke={1.25} />
+        <span className="text-lg">{t("btn_choose_photo")}</span>
+        <span className="text-sm font-normal text-ink-2">{t("help_screenshot_photo")}</span>
+        <input id="photo" type="file" accept="image/*" onChange={onPhoto} className="absolute size-px opacity-0" />
+      </label>
+
+      {working && <p className="msg">{t("shield_working")}</p>}
+      {err && <p role="alert" id="err" className="msg-error">{t(err)}</p>}
+
+      {code && (
+        <div role="status">
+          <div className="mt-5 mb-4 grid grid-cols-2 overflow-hidden rounded-tight border border-line">
+            <div className="bg-wash px-4 py-3.5">
+              <div className="text-sm text-ink-2">{t("photo_sent")}</div>
+              <div className="whitespace-nowrap text-xl font-semibold tabular-nums text-leaf">{t("n_bytes", { n: 0 })}</div>
+            </div>
+            <div className="border-l border-line px-4 py-3.5">
+              <div className="text-sm text-ink-2">{t("code_sent")}</div>
+              <div id="code-bytes" className="whitespace-nowrap text-xl font-semibold tabular-nums">{sent ? t("n_bytes", { n: code.length / 2 }) : "–"}</div>
+            </div>
+          </div>
+          <div id="code" className="mb-4 grid grid-cols-1 gap-x-4 gap-y-1 tracking-[0.04em] tabular-nums min-[440px]:grid-cols-[auto_auto] min-[440px]:justify-start">
+            {[0, 16, 32, 48].map((i) => <span key={i}>{group(code.slice(i, i + 16), 4)}</span>)}
+          </div>
+          {sent && <p className="flex items-start gap-2.5 text-sm text-ink-2"><span className="mt-0.5 text-leaf"><Icon name="lock" className="size-[18px]" /></span>{t("shield_done")}</p>}
+        </div>
+      )}
+      {code && !sent && err === "err_offline" && <button type="button" id="retry" className="btn" onClick={send}>{t("btn_send_code")}</button>}
+
+      {lastBody && (
+        <details className="mt-4 rounded-tight border border-line px-3.5 open:pb-3.5">
+          <summary className="flex min-h-tap cursor-pointer items-center font-semibold">{t("what_sent")}</summary>
+          <pre className="m-0 whitespace-pre-wrap break-all rounded-tight bg-wash p-3 text-[13px]">
+            {"POST /api/shield/fingerprint\nContent-Type: application/json\n\n" + JSON.stringify(lastBody, null, 1)}
+          </pre>
+        </details>
+      )}
+    </ReporterPage>
+  );
+}

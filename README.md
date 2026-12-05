@@ -16,10 +16,16 @@ When Guard removes a post with a "pay here" line, that line becomes a Trace repo
 ## Run (three commands)
 
 ```
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && (cd web && npm install && npm run build)
 .venv/bin/python -m seed.reset
 .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log
 ```
+
+The pages are a Next.js app in `web/` (TypeScript, Tailwind CSS v4), exported as
+static files to `web/out/`, which FastAPI serves. Run `npm run build` again after
+changing anything in `web/` or `static/texts.json`. To work on the pages with hot reload,
+keep uvicorn running and use `cd web && npm run dev`, then open port 3000 (it passes
+API calls through to port 8000).
 
 `seed.reset` prints four keys and writes them to `instance/secrets.json`, which git
 ignores. You need the **reviewer key** for `/review` and the **provider API key** for
@@ -39,7 +45,7 @@ confirm it can delete.
 For phones, put a tunnel in front of port 8000. All URLs in the pages are relative.
 
 Tests: `.venv/bin/pip install pytest && .venv/bin/pytest` (12 tests) and
-`node tests/extract_js_test.js`.
+`cd web && npm run test:extract`.
 
 ## Pages
 
@@ -93,6 +99,7 @@ Last verified in this session through the real pages in headless Chrome and with
 | Payment provider and bank backends | **Mocked** inside this service (`/demo-partner/*`, `/demo-bank/*`) |
 | USSD | Real Africa's Talking request format; the phone is a web prop, not a real short code |
 | Languages | English final. Amharic, Afaan Oromoo and Tigrinya drafted by Claude: **every key needs a native speaker's check** (`"_review": true` in `static/texts.json`) |
+| Page weight | About 200 KB gzipped per page, over the 150 KB target: React and the Next.js router alone are about 155 KB. Accepted when the team chose Next.js |
 | PDQ fingerprint | Not built; both sides use the 256-bit difference hash |
 | Private-chat "no copy" path in Guard | Not built |
 | Mock marketplace upload page | Not built |
