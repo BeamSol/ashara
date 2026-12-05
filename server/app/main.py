@@ -26,6 +26,9 @@ app.include_router(routes_shield.router)
 
 if (WEB / "_next").is_dir():
     app.mount("/_next", StaticFiles(directory=WEB / "_next"), name="next")
+if (WEB / "models").is_dir():
+    # The on-phone person check (Shield). Weights only: the photo is checked in the browser.
+    app.mount("/models", StaticFiles(directory=WEB / "models"), name="models")
 
 PAGE_PATHS = ["/", "/report", "/status", "/phone", "/review", "/provider", "/bank", "/shield", "/shield/alerts"]
 

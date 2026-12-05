@@ -69,7 +69,8 @@ CREATE TABLE IF NOT EXISTS fingerprints (
   status TEXT NOT NULL DEFAULT 'on',     -- on | paused (misuse limit, see routes_shield)
   renewed_at TEXT,                       -- codes lapse after config.CODE_DAYS unless renewed
   flagged_at TEXT,                       -- set when a reviewer should look at the counts
-  reviewed_at TEXT                       -- a reviewer resumed it: spread alone no longer flags it
+  reviewed_at TEXT,                      -- a reviewer resumed it: spread alone no longer flags it
+  checked INTEGER NOT NULL DEFAULT 0     -- 1 if the phone's person check found a person (photos)
 );
 CREATE TABLE IF NOT EXISTS attempts (
   id INTEGER PRIMARY KEY,
@@ -113,7 +114,8 @@ def init_db() -> None:
         conn.executescript(SCHEMA)
         # Older demo databases: add the misuse-limit columns if they are missing.
         have = {r["name"] for r in conn.execute("PRAGMA table_info(fingerprints)")}
-        for col, ddl in [("status", "TEXT NOT NULL DEFAULT 'on'"), ("renewed_at", "TEXT"), ("flagged_at", "TEXT"), ("reviewed_at", "TEXT")]:
+        for col, ddl in [("status", "TEXT NOT NULL DEFAULT 'on'"), ("renewed_at", "TEXT"), ("flagged_at", "TEXT"), ("reviewed_at", "TEXT"),
+                         ("checked", "INTEGER NOT NULL DEFAULT 0")]:
             if col not in have:
                 conn.execute(f"ALTER TABLE fingerprints ADD COLUMN {col} {ddl}")
 

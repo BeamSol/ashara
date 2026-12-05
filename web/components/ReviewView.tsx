@@ -11,7 +11,7 @@ type Case = { case_id: number; account: string; type: string; provider: string |
 type Queue = { cases: Case[]; chain: { ok: boolean; length: number; end?: string; broken_at?: number } };
 type Graph = { nodes: any[]; edges: any[] };
 // Shield codes a reviewer should look at. Counts only: no image, no code, no owner, no group names.
-type Code = { id: number; kind: string; status: "on" | "paused"; removals: number; posters: number; groups: number; disputed_groups: number };
+type Code = { id: number; kind: string; status: "on" | "paused"; removals: number; posters: number; groups: number; disputed_groups: number; checked: number };
 
 const STATUS: Record<string, [string, string]> = {
   open: ["open", ""], ready: ["ready", "status-wait"], approved: ["approved", "status-wait"], sent: ["sent", "status-done"],
@@ -123,13 +123,14 @@ export default function ReviewView() {
               <p className="mb-3 text-[13px] text-ink-2">Shield codes that spread widely or that group admins marked as a mistake. You see counts only: never the photo, the code, the owner or the groups. Pause a code if it looks like misuse.</p>
               <div className="overflow-auto">
                 <table className="w-full border-collapse text-sm tabular-nums">
-                  <thead><tr>{["Code", "Status", "Removals", "Posters", "Groups", "Admin said mistake", ""].map((h) =>
+                  <thead><tr>{["Code", "Status", "Person check", "Removals", "Posters", "Groups", "Admin said mistake", ""].map((h) =>
                     <th key={h} className="h-9 whitespace-nowrap border-b border-line px-2 text-left text-[13px] font-semibold text-ink-3">{h}</th>)}</tr></thead>
                   <tbody>
                     {codes.map((c) => (
                       <tr key={c.id} className="[&>td]:h-11 [&>td]:border-b [&>td]:border-line [&>td]:px-2">
                         <td className="font-semibold">#{c.id} {c.kind}</td>
                         <td><span className={`status-label ${c.status === "paused" ? "status-danger" : "status-wait"}`}>{c.status === "paused" ? "paused" : "on, flagged"}</span></td>
+                        <td>{c.checked ? "person found" : <span className="font-semibold text-madder">no person found</span>}</td>
                         <td>{c.removals}</td><td>{c.posters}</td><td>{c.groups}</td>
                         <td className={c.disputed_groups ? "font-semibold text-madder" : ""}>{c.disputed_groups} {c.disputed_groups === 1 ? "group" : "groups"}</td>
                         <td>{c.status === "paused"

@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent  # the whole repo: server/ and web/
-SKIP_DIRS = {".git", ".venv", "__pycache__", "vendor", "node_modules", "instance", ".next", "out"}
+SKIP_DIRS = {".git", ".venv", "__pycache__", "vendor", "node_modules", "instance", ".next", "out", "models"}  # models: detector weights
 EXTS = {".py", ".js", ".mjs", ".ts", ".tsx", ".html", ".css", ".json", ".csv", ".md", ".txt"}
 SKIP_FILES = {"package-lock.json"}  # npm integrity hashes, not our data
 

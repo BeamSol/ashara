@@ -14,6 +14,9 @@ Fix fails before committing. If a fail cannot be fixed now, say so plainly.
 
 - [ ] No code path uploads a Shield photo. Search for `FormData`, `fetch(`,
       `multipart` and `upload` in Shield pages and confirm only the code is sent.
+- [ ] The person check runs in the browser only: the model is fetched from `/models`,
+      the small copy is emptied after the check, and the body is still only
+      {owner_key, kind, code, checked}.
 - [ ] The bot holds image bytes in memory only: no `open(..., 'wb')`, no temp
       files, no logging of bytes, no forwarding.
 - [ ] The service rejects any crop larger than the configured limit and has no

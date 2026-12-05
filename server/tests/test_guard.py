@@ -81,7 +81,8 @@ def test_web_cannot_pretend_to_be_guard(client):
 
 def _protect(client, owner="owner-test-1"):
     code = fingerprint(open(SRC, "rb").read())
-    return client.post("/api/shield/fingerprint", json={"owner_key": owner, "kind": "photo", "code": code}).json()["id"]
+    return client.post("/api/shield/fingerprint", json={"owner_key": owner, "kind": "photo", "code": code,
+                                                       "checked": True}).json()["id"]
 
 
 def _copy():
@@ -105,7 +106,7 @@ def test_admin_dispute_turns_code_off_in_that_group_then_pauses(client):
     assert guard.decide_photo(_copy(), "", {"id": "-3", "title": "C"}, 9)["delete"] is False     # paused everywhere
     rows = client.get("/api/shield/review", headers=REV).json()
     assert rows[0]["id"] == fid and rows[0]["status"] == "paused" and rows[0]["disputed_groups"] == 2
-    assert set(rows[0]) == {"id", "kind", "status", "flagged_at", "removals", "posters", "groups", "disputed_groups"}
+    assert set(rows[0]) == {"id", "kind", "status", "flagged_at", "checked", "removals", "posters", "groups", "disputed_groups"}
     assert client.get("/api/shield/review").status_code == 401
     client.post(f"/api/shield/code/{fid}/resume", headers=REV).raise_for_status()
     assert guard.decide_photo(_copy(), "", {"id": "-3", "title": "C"}, 9)["delete"] is True
@@ -130,3 +131,13 @@ def test_code_lapses_after_90_days_unless_renewed(client):
     assert client.post(f"/api/shield/fingerprint/{fid}/renew", json={"owner_key": "someone-else"}).status_code == 404
     client.post(f"/api/shield/fingerprint/{fid}/renew", json={"owner_key": "owner-test-1"}).raise_for_status()
     assert guard.decide_photo(_copy(), "", {"id": "-1", "title": "A"}, 7)["delete"] is True
+
+
+def test_unchecked_code_is_flagged_at_first_removal_and_paused_by_one_admin(client):
+    code = fingerprint(open(SRC, "rb").read())     # no person in the cup: the page sends checked=false
+    fid = client.post("/api/shield/fingerprint", json={"owner_key": "owner-test-2", "kind": "photo", "code": code}).json()["id"]
+    a = guard.decide_photo(_copy(), "", {"id": "-1", "title": "A"}, 7)
+    assert a["delete"] is True                                   # still protected
+    rows = client.get("/api/shield/review", headers=REV).json()
+    assert rows[0]["id"] == fid and rows[0]["checked"] == 0      # but a reviewer sees it at once
+    assert guard.decide_dispute(a["attempt"]["id"], {"id": "-1"})["paused"] is True

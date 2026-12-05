@@ -84,6 +84,10 @@ button per screen.
 **The receipt**: a ticket card: a leaf strip with "Received", the code large (30px,
 tabular numerals), a dashed tear line with notches, then the instruction.
 
+**The Shield flow**: a big fingerprint pad ("Make a fingerprint of a photo"), then a card
+with the 17x16 grey grid drawn blocky beside three steps (reading, checking for a person,
+making the fingerprint). A refusal is a saffron message with "This photo shows me".
+
 **The Shield result**: "Photo sent: 0 bytes" on leaf-soft next to "Code sent: 32
 bytes" on lilac-soft, then the code as sixteen small chips.
 

@@ -8,6 +8,10 @@ limits how a code can be used instead:
 - a code lapses after config.CODE_DAYS unless the owner renews it;
 - a group admin can mark a removal as a mistake: the code is then off in that group, and
   marks from config.DISPUTES_TO_PAUSE different groups pause it everywhere;
+- the page checks on the phone that a person is in the photo. A photo where none was found can
+  still be protected (the check misses some close-ups), but its code is "unchecked": its first
+  removal flags it for a reviewer, and one admin mark pauses it. Calls that skip the page
+  are unchecked too;
 - wide spread (config.FLAG_POSTERS posters in config.FLAG_GROUPS groups) flags the code for a
   reviewer, who sees counts only and can pause or resume it. Spread alone never pauses a code,
   because a real leak spreads too.
@@ -52,6 +56,7 @@ class FingerprintIn(BaseModel):
     owner_key: str
     kind: str      # photo: 64-hex image fingerprint; phone: sha256 hex of +251XXXXXXXXX
     code: str
+    checked: bool = False   # photo: the on-phone person check found a person
 
 
 @router.post("/api/shield/fingerprint")
@@ -73,8 +78,9 @@ def add_fingerprint(body: FingerprintIn):
                          (owner,)).fetchone()["n"]
         if n >= config.FINGERPRINTS_PER_OWNER_PER_DAY:
             raise HTTPException(429, "This phone has protected 5 items today. Try again tomorrow.")
-        cur = conn.execute("INSERT INTO fingerprints (owner_key, kind, code, created_at) "
-                           "VALUES (?,?,?,?)", (owner, body.kind, code, db.now()))
+        cur = conn.execute("INSERT INTO fingerprints (owner_key, kind, code, created_at, checked) "
+                           "VALUES (?,?,?,?,?)", (owner, body.kind, code, db.now(),
+                                                  1 if body.kind == "phone" or body.checked else 0))
     return {"id": cur.lastrowid}
 
 
@@ -176,7 +182,9 @@ def attempt(body: AttemptIn):
                             None if body.poster is None else str(body.poster), db.now(), report_id))
         spread = conn.execute("SELECT COUNT(DISTINCT poster_id) posters, COUNT(DISTINCT chat_id) chats "
                               "FROM attempts WHERE fingerprint_id = ?", (body.fingerprint_id,)).fetchone()
-        if spread["posters"] >= config.FLAG_POSTERS and spread["chats"] >= config.FLAG_GROUPS:
+        unchecked = not conn.execute("SELECT checked FROM fingerprints WHERE id = ?",
+                                     (body.fingerprint_id,)).fetchone()["checked"]
+        if unchecked or (spread["posters"] >= config.FLAG_POSTERS and spread["chats"] >= config.FLAG_GROUPS):
             conn.execute("UPDATE fingerprints SET flagged_at = coalesce(flagged_at, ?) WHERE id = ? "
                          "AND reviewed_at IS NULL",
                          (db.now(), body.fingerprint_id))
@@ -199,7 +207,9 @@ def dispute(body: DisputeIn):
                      (att["fingerprint_id"], body.attempt_id, att["chat_id"], db.now()))
         groups = conn.execute("SELECT COUNT(DISTINCT chat_id) n FROM disputes WHERE fingerprint_id = ?",
                               (att["fingerprint_id"],)).fetchone()["n"]
-        paused = groups >= config.DISPUTES_TO_PAUSE
+        checked = conn.execute("SELECT checked FROM fingerprints WHERE id = ?",
+                               (att["fingerprint_id"],)).fetchone()["checked"]
+        paused = groups >= (config.DISPUTES_TO_PAUSE if checked else config.DISPUTES_TO_PAUSE_UNCHECKED)
         if paused:
             conn.execute("UPDATE fingerprints SET status = 'paused', flagged_at = coalesce(flagged_at, ?) "
                          "WHERE id = ?", (db.now(), att["fingerprint_id"]))
@@ -211,7 +221,7 @@ def review():
     """Codes a reviewer should look at: counts only. No code, no owner, no image, no group names."""
     with db.get_db() as conn:
         rows = conn.execute(
-            "SELECT f.id, f.kind, f.status, f.flagged_at, "
+            "SELECT f.id, f.kind, f.status, f.flagged_at, f.checked, "
             " (SELECT COUNT(*) FROM attempts a WHERE a.fingerprint_id = f.id) removals, "
             " (SELECT COUNT(DISTINCT poster_id) FROM attempts a WHERE a.fingerprint_id = f.id) posters, "
             " (SELECT COUNT(DISTINCT chat_id) FROM attempts a WHERE a.fingerprint_id = f.id) groups, "

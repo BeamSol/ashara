@@ -1,22 +1,44 @@
 "use client";
 // Shield page. Owner: E5.
-// The photo is read into this page, turned into a 64-character code, and dropped.
-// Only {owner_key, kind, code} is ever sent. Works offline up to the send step.
+// The photo is read into this page, checked on this phone for a person, turned into a
+// 64-character code, and dropped. Only {owner_key, kind, code, checked} is ever sent.
+// Works offline up to the send step (the person check needs its model once).
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Empty, Panel, ReporterPage } from "./Chrome";
 import { Icon } from "./Icon";
 import { useT } from "@/lib/i18n";
-import { fingerprintBlob } from "@/lib/fingerprint";
+import { GRID, readPhoto } from "@/lib/fingerprint";
+import { hasPerson, isReady, warmUp } from "@/lib/personcheck";
 import { normaliseAccount } from "@/lib/extract";
 import { HttpError, key, postJSON, sha256Hex } from "@/lib/ashara";
 
-type Body = { owner_key: string; kind: "photo" | "phone"; code: string };
+type Body = { owner_key: string; kind: "photo" | "phone"; code: string; checked?: boolean };
+type Stage = "reading" | "checking" | "making" | "done";
+const STAGES = ["reading", "checking", "making"] as const;
+const STAGE_TEXT = { reading: "step_reading", checking: "step_checking", making: "step_making" } as const;
+
+/** The 17x16 grey grid, drawn big and blocky. This is everything the code is made from. */
+function Grid({ grey }: { grey: number[] }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = ref.current; if (!c) return;
+    const ctx = c.getContext("2d")!;
+    const img = ctx.createImageData(GRID.W, GRID.H);
+    grey.forEach((v, i) => { const g = Math.round(v); img.data.set([g, g, g, 255], i * 4); });
+    ctx.putImageData(img, 0, 0);
+  }, [grey]);
+  return <canvas ref={ref} width={GRID.W} height={GRID.H} aria-hidden="true" className="h-[96px] w-[102px] flex-none rounded-lg ring-1 ring-line [image-rendering:pixelated]" />;
+}
 type Mine = { id: number; kind: string; created_at: string; expires_at: string; status: "on" | "paused" | "expired" };
 
 export default function ShieldView() {
   const { t } = useT();
-  const [working, setWorking] = useState(false);
+  const [stage, setStage] = useState<Stage | null>(null);
+  const [slow, setSlow] = useState(false);
+  const [grid, setGrid] = useState<number[] | null>(null);
+  const [refused, setRefused] = useState<"no_person" | "check_unavailable" | null>(null);
+  const held = useRef<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [code, setCode] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
@@ -53,17 +75,31 @@ export default function ShieldView() {
     return () => window.removeEventListener("online", send);
   }, [send]);
 
+  async function protect(c: string, checked: boolean) {
+    setStage("making"); setRefused(null); held.current = null;
+    await new Promise((r) => setTimeout(r, 250)); // let the step be seen
+    setCode(c); setStage("done");
+    pending.current = { owner_key: key("ashara_owner_key"), kind: "photo", code: c, checked };
+    await send();
+  }
+
   async function onPhoto(e: React.ChangeEvent<HTMLInputElement>) {
     let f = e.target.files?.[0] ?? null;
     e.target.value = ""; // forget the file handle
     if (!f) return;
-    setErr(null); setSent(false); setCode(null); setWorking(true);
-    let c: string;
-    try { c = await fingerprintBlob(f); } catch { setWorking(false); setErr("err_photo"); return; }
+    setErr(null); setSent(false); setCode(null); setGrid(null); setRefused(null); held.current = null;
+    setStage("reading");
+    let r: Awaited<ReturnType<typeof readPhoto>>;
+    try { r = await readPhoto(f); } catch { setStage(null); setErr("err_photo"); return; }
     f = null;
-    setWorking(false); setCode(c);
-    pending.current = { owner_key: key("ashara_owner_key"), kind: "photo", code: c };
-    await send();
+    setGrid(r.grey); setStage("checking"); setSlow(!isReady());
+    let found: boolean | null;
+    try { found = (await hasPerson(r.small)).person; } catch { found = null; }
+    r.small.width = r.small.height = 0; // drop the small copy
+    setSlow(false);
+    if (found) { await protect(r.code, true); return; }
+    held.current = r.code; // kept only until she decides
+    setRefused(found === null ? "check_unavailable" : "no_person");
   }
 
   async function addNumber() {
@@ -120,18 +156,50 @@ export default function ShieldView() {
   return (
     <ReporterPage current="/shield" aside={aside} title={t("shield_title")} intro={t("shield_intro")} chips={[t("help_screenshot_photo").replace(/[.።]$/, "")]}>
 
-      <label className="drop min-h-[210px] flex-col justify-center px-5 py-8 text-center">
+      <label className="drop min-h-[210px] flex-col justify-center px-5 py-8 text-center" onPointerDown={warmUp} onFocus={warmUp}>
         <span className="relative mb-2 grid size-20 place-items-center rounded-full bg-paper text-ink shadow-card">
           <span aria-hidden="true" className="absolute -inset-3 rounded-full border-2 border-brand/15" />
           <span aria-hidden="true" className="absolute -inset-6 rounded-full border-2 border-brand/8" />
           <Icon name="fingerprint" className="size-10 text-brand" stroke={1.4} />
         </span>
-        <span className="text-lg">{t("btn_choose_photo")}</span>
-        <span className="text-sm font-normal text-ink-2">{t("help_screenshot_photo")}</span>
+        <span className="text-lg">{t("shield_fp_button")}</span>
+        <span className="max-w-[46ch] text-sm font-normal text-ink-2">{t("shield_fp_help")}</span>
         <input id="photo" type="file" accept="image/*" onChange={onPhoto} className="absolute size-px opacity-0" />
       </label>
 
-      {working && <p className="msg">{t("shield_working")}</p>}
+      {stage && (
+        <div className="mt-5 flex animate-rise items-start gap-4 rounded-stub bg-wash p-4 ring-1 ring-line">
+          {grid ? <Grid grey={grid} /> : <span className="h-[96px] w-[102px] flex-none animate-pulse rounded-lg bg-ink-soft" />}
+          <div className="min-w-0 flex-1">
+            <ol id="steps" className="grid gap-1.5 text-sm">
+              {STAGES.map((s, i) => {
+                const at = stage === "done" ? 3 : STAGES.indexOf(stage as (typeof STAGES)[number]);
+                const stop = refused && s !== "reading";
+                const state = stop ? (s === "checking" ? "stop" : "todo") : i < at ? "done" : i === at ? "now" : "todo";
+                return (
+                  <li key={s} data-state={state} className={`flex items-center gap-2 ${state === "todo" ? "text-ink-3" : "font-semibold"}`}>
+                    <span className={`grid size-5 flex-none place-items-center rounded-full ${state === "done" ? "bg-leaf text-on-status" : state === "now" ? "border-2 border-brand border-t-transparent animate-spin" : state === "stop" ? "bg-saffron text-on-status" : "border border-line"}`}>
+                      {state === "done" && <Icon name="check" className="size-3" stroke={3} />}
+                      {state === "stop" && <span className="text-[11px] font-bold leading-none">!</span>}
+                    </span>
+                    {t(STAGE_TEXT[s])}
+                  </li>
+                );
+              })}
+            </ol>
+            {slow && <p className="mt-1.5 text-[12.5px] text-ink-2">{t("check_first_time")}</p>}
+            {grid && <p className="mt-2 text-[12.5px] text-ink-2">{t("grid_caption")}</p>}
+          </div>
+        </div>
+      )}
+
+      {refused && (
+        <div id="refused" className="msg-wait">
+          <p className="font-semibold">{t(refused)}</p>
+          <button type="button" id="shows-me" className="linkbtn" onClick={() => held.current && protect(held.current, false)}>{t("btn_shows_me")}</button>
+          <p className="text-[12.5px] text-ink-2">{t("shows_me_note")}</p>
+        </div>
+      )}
       {err && <p role="alert" id="err" className="msg-error">{t(err)}</p>}
 
       {code && (

@@ -14,6 +14,7 @@ FINGERPRINTS_PER_OWNER_PER_DAY = 5
 # Misuse limits for Shield codes (the server never sees the photo, so it limits use instead).
 CODE_DAYS = 90                 # a code stops matching after this many days unless renewed
 DISPUTES_TO_PAUSE = 2          # admin "mistake" taps from this many different groups pause a code
+DISPUTES_TO_PAUSE_UNCHECKED = 1  # ...or from one group, if the phone found no person in the photo
 FLAG_POSTERS, FLAG_GROUPS = 5, 3   # this spread sends the code's counts to a reviewer (it keeps working)
 CROP_MAX_BYTES = 60_000      # reject larger crops; no endpoint takes a full screenshot
 REPORTERS_FOR_CASE = 3       # distinct reporter keys before a case can be "ready"

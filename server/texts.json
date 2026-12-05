@@ -1000,5 +1000,82 @@
   "om": "Kana booda hin hojjetu. Ammas eeguuf haaromsi.",
   "ti": "ድሕሪ ሕጂ ኣይሰርሕን። ደጊምካ ንምሕላው ሓድሶ።",
   "_review": true
+ },
+ "shield_fp_button": {
+  "en": "Make a fingerprint of a photo",
+  "am": "የፎቶ አሻራ ስራ",
+  "om": "Suuraa irraa ashaaraa uumi",
+  "ti": "ናይ ስእሊ ኣሻራ ስራሕ",
+  "_review": true
+ },
+ "shield_fp_help": {
+  "en": "Choose the photo. This phone turns it into a short code, the photo's fingerprint. The photo itself is never uploaded.",
+  "am": "ፎቶውን ምረጥ። ይህ ስልክ ወደ አጭር ኮድ ይቀይረዋል፤ ይህ የፎቶው አሻራ ነው። ፎቶው ራሱ በፍጹም አይጫንም።",
+  "om": "Suuraa filadhu. Bilbilli kun gara koodii gabaabaatti jijjiira; kunis ashaaraa suuraati. Suuraan ofii isaa gonkumaa hin olkaa'amu.",
+  "ti": "ስእሊ ምረጽ። እዚ ስልኪ ናብ ሓጺር ኮድ ይቕይሮ፤ እዚ ኣሻራ ናይቲ ስእሊ እዩ። እቲ ስእሊ ባዕሉ ፈጺሙ ኣይጽዓንን።",
+  "_review": true
+ },
+ "step_reading": {
+  "en": "Reading the photo on this phone",
+  "am": "ፎቶውን በዚህ ስልክ ላይ በማንበብ ላይ",
+  "om": "Suuraa bilbila kana irratti dubbisaa jira",
+  "ti": "ስእሊ ኣብዚ ስልኪ ይንበብ ኣሎ",
+  "_review": true
+ },
+ "step_checking": {
+  "en": "Checking that a person is in it",
+  "am": "ሰው እንዳለበት በማረጋገጥ ላይ",
+  "om": "Namni keessa jiraachuu mirkaneessaa jira",
+  "ti": "ሰብ ከም ዘለዎ የረጋግጽ ኣሎ",
+  "_review": true
+ },
+ "step_making": {
+  "en": "Making the fingerprint",
+  "am": "አሻራውን በመስራት ላይ",
+  "om": "Ashaaraa uumaa jira",
+  "ti": "ኣሻራ ይሰርሕ ኣሎ",
+  "_review": true
+ },
+ "grid_caption": {
+  "en": "The code is made only from this small grey grid. The photo stays on this phone.",
+  "am": "ኮዱ የሚሰራው ከዚህ ትንሽ ግራጫ ፍርግርግ ብቻ ነው። ፎቶው በዚህ ስልክ ላይ ይቀራል።",
+  "om": "Koodiin kan uumamu giriidii daalachaa xiqqoo kana qofa irraati. Suuraan bilbila kana irra hafa.",
+  "ti": "እቲ ኮድ ካብዛ ንእሽቶ ሓሙኽሽቲ መርበብ ጥራይ እዩ ዝስራሕ። እቲ ስእሊ ኣብዚ ስልኪ ይተርፍ።",
+  "_review": true
+ },
+ "no_person": {
+  "en": "No person found in this photo. Ashara protects photos of people, so a cup, a letter or a screenshot cannot be protected.",
+  "am": "በዚህ ፎቶ ውስጥ ሰው አልተገኘም። አሻራ የሚጠብቀው የሰዎችን ፎቶ ነው፤ ስለዚህ የኩባያ፣ የደብዳቤ ወይም የስክሪንሾት ፎቶ መጠበቅ አይቻልም።",
+  "om": "Suuraa kana keessatti namni hin argamne. Asharaan suuraa namootaa eega; kanaaf suuraan kubbaayyaa, xalayaa ykn screenshot eegamuu hin danda'u.",
+  "ti": "ኣብዚ ስእሊ ሰብ ኣይተረኽበን። አሻራ ስእሊ ሰባት እዩ ዝሕሉ፤ ስለዚ ስእሊ ኩባያ፡ ደብዳበ ወይ ስክሪንሾት ክሕሎ ኣይክእልን።",
+  "_review": true
+ },
+ "btn_shows_me": {
+  "en": "This photo shows me",
+  "am": "ይህ ፎቶ እኔን ያሳያል",
+  "om": "Suuraan kun ana agarsiisa",
+  "ti": "እዚ ስእሊ ኣነ የርኢ",
+  "_review": true
+ },
+ "shows_me_note": {
+  "en": "The check misses some close-up photos. Ashara will protect it, but a reviewer will see that no person was found, and one group admin can turn it off.",
+  "am": "ማረጋገጫው አንዳንድ በቅርበት የተነሱ ፎቶዎችን ይስታል። አሻራ ይጠብቀዋል፤ ነገር ግን ገምጋሚው ሰው እንዳልተገኘ ያያል፣ አንድ የግሩፕ አስተዳዳሪም ሊያጠፋው ይችላል።",
+  "om": "Mirkaneessaan suuraalee dhihoo kaafaman tokko tokko ni dhabsiisa. Asharaan ni eega, garuu qorataan akka namni hin argamne ni arga, bulchaan garee tokkos dhaabuu danda'a.",
+  "ti": "እቲ ምርግጋጽ ገለ ብቐረባ ዝተሳእሉ ስእልታት ይሰሓቶም። አሻራ ክሕልዎ እዩ፤ ግን ገምጋሚ ሰብ ከም ዘይተረኽበ ክርኢ እዩ፡ ሓደ ኣመሓዳሪ ጉጅለ ድማ ከጥፍኦ ይኽእል።",
+  "_review": true
+ },
+ "check_unavailable": {
+  "en": "The person check could not start (it needs the internet the first time). You can still protect this photo.",
+  "am": "የሰው ማረጋገጫው መጀመር አልቻለም (ለመጀመሪያ ጊዜ ኢንተርኔት ያስፈልገዋል)። አሁንም ይህን ፎቶ መጠበቅ ትችላለህ።",
+  "om": "Mirkaneessaan namaa jalqabuu hin dandeenye (yeroo jalqabaa interneetii barbaada). Ammallee suuraa kana eeguu dandeessa.",
+  "ti": "ምርግጋጽ ሰብ ክጅምር ኣይከኣለን (ንመጀመርታ ግዜ ኢንተርነት የድልዮ)። ሕጂ'ውን ነዚ ስእሊ ክትሕልዎ ትኽእል ኢኻ።",
+  "_review": true
+ },
+ "check_first_time": {
+  "en": "Getting the person check ready. This happens only once.",
+  "am": "የሰው ማረጋገጫውን በማዘጋጀት ላይ። ይህ አንድ ጊዜ ብቻ ነው።",
+  "om": "Mirkaneessaa namaa qopheessaa jira. Kun si'a tokko qofa.",
+  "ti": "ምርግጋጽ ሰብ የዳሉ ኣሎ። እዚ ሓንሳብ ጥራይ እዩ።",
+  "_review": true
  }
 }

@@ -18,7 +18,8 @@ function boxWeights(src: number, dst: number): [number, number][][] {
   return out;
 }
 
-export function fromImageData(img: ImageData): string {
+/** The 17x16 grey grid the code is made from (this small grid is all the code ever "sees"). */
+export function greyGrid(img: ImageData): Float64Array {
   const { width: w, height: h, data: d } = img;
   const wx = boxWeights(w, W), wy = boxWeights(h, H);
   const tmp = new Float64Array(h * W * 3);
@@ -38,6 +39,10 @@ export function fromImageData(img: ImageData): string {
       grey[y * W + x] = 0.299 * R + 0.587 * G + 0.114 * B;
     }
   }
+  return grey;
+}
+
+export function codeFromGrid(grey: Float64Array): string {
   let hex = "", nib = 0, n = 0;
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < 16; x++) {
@@ -46,6 +51,32 @@ export function fromImageData(img: ImageData): string {
     }
   }
   return hex;
+}
+
+export function fromImageData(img: ImageData): string {
+  return codeFromGrid(greyGrid(img));
+}
+
+export const GRID = { W, H };
+
+/** Read a photo once: its code, its 17x16 grey grid (for showing), and a small copy (max 480px)
+ *  for the on-phone person check. The caller must empty `small` (width = 0) when done. */
+export async function readPhoto(blob: Blob): Promise<{ code: string; grey: number[]; small: HTMLCanvasElement }> {
+  const bmp = await createImageBitmap(blob, { imageOrientation: "from-image" });
+  const k = Math.min(1, Math.sqrt(MAX_PIXELS / (bmp.width * bmp.height)));
+  const w = Math.max(1, Math.round(bmp.width * k)), h = Math.max(1, Math.round(bmp.height * k));
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const ctx = c.getContext("2d", { willReadFrequently: true })!;
+  ctx.drawImage(bmp, 0, 0, w, h);
+  const grey = greyGrid(ctx.getImageData(0, 0, w, h));
+  c.width = c.height = 0; // drop the full-size pixels
+  const s = Math.min(1, 480 / Math.max(bmp.width, bmp.height));
+  const small = document.createElement("canvas");
+  small.width = Math.max(1, Math.round(bmp.width * s)); small.height = Math.max(1, Math.round(bmp.height * s));
+  small.getContext("2d")!.drawImage(bmp, 0, 0, small.width, small.height);
+  bmp.close();
+  return { code: codeFromGrid(grey), grey: Array.from(grey), small };
 }
 
 export async function fingerprintBlob(blob: Blob): Promise<string> {

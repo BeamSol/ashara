@@ -54,7 +54,9 @@ confirms -> the mock bank shows a warning.
 - Tailwind's default palette is removed in `web/app/globals.css`: only the Ashara tokens
   exist as colours (`bg-ink`, `text-ink-2`, `border-line`, `bg-saffron`, ...).
 - Libraries allowed: next, react, tailwindcss, vis-network (map), PyNaCl (case encryption),
-  python-telegram-bot v20+ (Guard), Pillow, requests, python-multipart.
+  python-telegram-bot v20+ (Guard), Pillow, requests, python-multipart,
+  @tensorflow/tfjs-core, -converter, -backend-webgl, -backend-cpu and
+  @tensorflow-models/coco-ssd (the on-phone person check on /shield, 2026-12-05).
   Ask before adding anything else.
 - Fingerprint: PDQ if `pdq-wasm` (browser) and `pdqhash` (Python) both work;
   otherwise the 256-bit difference hash described below on both sides. The browser
@@ -133,6 +135,13 @@ is private): codes lapse after 90 days unless renewed; Guard never removes posts
 an admin can mark a removal as a mistake (the code is then off in that group, and marks from 2
 groups pause it); 5 posters in 3 groups flags a code for a reviewer, who sees counts only. Spread
 alone never pauses a code, because a real leak spreads too.
+
+Person check (2026-12-05): before making a code, /shield runs a small object detector
+(COCO-SSD lite, 8-bit weights in `web/public/models/`, served at `/models`, about 4.5 MB, loaded
+only after a photo is picked) on a small copy of the photo, in the browser. No person: the page
+refuses (a cup, a letter) but offers "This photo shows me". Such codes are stored `checked = 0`
+(`POST /api/shield/fingerprint` takes `checked`): flagged for a reviewer at their first removal,
+and one group's admin mark pauses them. The photo still never leaves the browser.
 
 ## Core logic
 
