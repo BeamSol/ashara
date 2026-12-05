@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-multipart
+pynacl
+pillow
+requests
+python-telegram-bot>=20

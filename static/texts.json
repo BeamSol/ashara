@@ -1,0 +1,11 @@
+{
+  "_note": "Keys: {am, om, ti, en}. Missing translation falls back to am. Draft translations must carry \"_review\": true until a native speaker checks them.",
+  "report_received": { "am": "", "om": "", "ti": "", "en": "Report received. Your code is {code}. Do not contact or pay the seller.", "_review": true },
+  "blackmail_first_aid": { "am": "", "om": "", "ti": "", "en": "Do not pay. Do not delete the messages. Call 7711 (free) or police 991.", "_review": true },
+  "shield_done": { "am": "", "om": "", "ti": "", "en": "Your photo stayed on this phone. Only a short code was sent.", "_review": true },
+  "group_notice": { "am": "", "om": "", "ti": "", "en": "A protected image was removed by Gasha.", "_review": true },
+  "owner_alert": { "am": "", "om": "", "ti": "", "en": "1 attempt to post your photo was blocked.", "_review": true },
+  "nothing_found": { "am": "", "om": "", "ti": "", "en": "No warning signs found in what you shared. This is not a guarantee.", "_review": true },
+  "vault_pin_warning": { "am": "", "om": "", "ti": "", "en": "If you forget this PIN, the screenshot cannot be recovered.", "_review": true },
+  "bank_warning": { "am": "", "om": "", "ti": "", "en": "This account has been reported for blackmail or selling private images. Do you still want to continue?", "_review": true }
+}
