@@ -72,8 +72,10 @@ light/dark, quick exit), a footer (brand, links, "Press Esc twice", demo note), 
 on phones a floating four-tab bar (Home, Report, Check, Protect).
 
 **Landing (/)**: light gradient hero with a headline, one paragraph, two buttons
-(Report an account, Protect a photo) and a small preview built from real
-components; "How Ashara works" in three cards; "What Ashara never does" on a
+(Report an account, Protect a photo) and a preview built from real components that
+rotates every 3.2 s through four scenes (Shield, receipt, USSD in Amharic, bank warning),
+pausing on hover and for reduced motion. Each card carries a small woven tibeb strip
+(`.tibeb`): the only place the tibeb appears (team request, 2026-12-05); "How Ashara works" in three cards; "What Ashara never does" on a
 raspberry-to-lilac panel; a card linking to the status check.
 
 **Reporter pages (/report, /status, /shield, /shield/alerts)**: a light gradient

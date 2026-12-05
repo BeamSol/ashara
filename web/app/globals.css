@@ -164,5 +164,14 @@
   /* Upload zone: a soft tinted field with a dashed edge. */
   .drop { @apply relative flex cursor-pointer items-center gap-3.5 rounded-stub border-2 border-dashed border-brand/25 bg-brand-soft/50 p-3.5 text-sm font-semibold transition-colors hover:border-brand/60 hover:bg-brand-soft focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand; }
   .hero { background: var(--hero); }
+  /* A small woven tibeb strip (Habesha border), used as an accent on the landing preview only. */
+  .tibeb {
+    height: 10px;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 5px, var(--brand) 5px 7px, transparent 7px 12px),
+      repeating-linear-gradient(-45deg, transparent 0 5px, var(--lilac) 5px 7px, transparent 7px 12px),
+      linear-gradient(var(--saffron-soft), var(--saffron-soft));
+    border-block: 2px solid var(--saffron);
+  }
   .glass { @apply bg-paper/85 backdrop-blur-md; }
 }

@@ -1,38 +1,86 @@
 "use client";
 // Landing page: what Ashara does, the two ways in, and what it never does.
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import TEXTS from "@/lib/texts.json";
 import { Footer, Header, TabBar } from "./Chrome";
 import { Icon, type IconName } from "./Icon";
 import { useT } from "@/lib/i18n";
 
-/** A small product preview: the Shield result and a receipt, drawn with the real page styles. */
+/** The product preview: four small scenes that change every few seconds (Shield, receipt, USSD, bank).
+ *  Drawn with the real page styles; decorative, so hidden from screen readers. */
+const SLIDES = 4;
 function Preview() {
   const { t } = useT();
+  const [i, setI] = useState(0);
+  const [hold, setHold] = useState(false);
+  useEffect(() => {
+    if (hold || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setI((n) => (n + 1) % SLIDES), 3200);
+    return () => clearInterval(id);
+  }, [hold]);
+  const ussd = (TEXTS as any).ussd_menu.am as string;
+
+  const slide = (n: number, body: React.ReactNode) => (
+    <div className={`absolute inset-0 flex items-center justify-center transition-all duration-700 ease-out ${i === n ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}>{body}</div>
+  );
+  const Card = ({ children, tilt }: { children: React.ReactNode; tilt: string }) => (
+    <div className={`card relative w-full max-w-[340px] overflow-hidden ${tilt}`}><div className="tibeb" />{children}</div>
+  );
+
   return (
-    <div aria-hidden="true" className="relative mx-auto w-full max-w-[380px] select-none">
+    <div aria-hidden="true" className="relative mx-auto w-full max-w-[380px] select-none" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
       <div className="absolute -inset-6 rounded-[40px] bg-[radial-gradient(closest-side,var(--brand-soft),transparent)]" />
-      <div className="card relative rotate-[-2deg] p-4">
-        <div className="mb-3 flex items-center gap-2 text-[13px] font-semibold text-ink-2"><span className="badge size-7"><Icon name="fingerprint" className="size-4" /></span>{t("nav_shield")}</div>
-        <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-xl bg-leaf-soft p-3">
-            <div className="text-[11.5px] font-semibold text-leaf">{t("photo_sent")}</div>
-            <div className="text-xl font-semibold tabular-nums text-leaf">{t("n_bytes", { n: 0 })}</div>
+      <div className="relative h-[300px]">
+        {slide(0, (
+          <Card tilt="rotate-[-2deg]">
+            <div className="p-4">
+              <div className="mb-3 flex items-center gap-2 text-[13px] font-semibold text-ink-2"><span className="badge size-7"><Icon name="fingerprint" className="size-4" /></span>{t("nav_shield")}<span className="ml-auto text-[12px] font-normal text-ink-3">ፎቶው ስልክሽ ላይ ይቀራል</span></div>
+              <div className="grid grid-cols-2 gap-2">
+                <div className="rounded-xl bg-leaf-soft p-3"><div className="text-[11.5px] font-semibold text-leaf">{t("photo_sent")}</div><div className="text-xl font-semibold tabular-nums text-leaf">{t("n_bytes", { n: 0 })}</div></div>
+                <div className="rounded-xl bg-lilac-soft p-3"><div className="text-[11.5px] font-semibold text-lilac">{t("code_sent")}</div><div className="text-xl font-semibold tabular-nums">{t("n_bytes", { n: 32 })}</div></div>
+              </div>
+              <div className="mt-2 grid grid-cols-4 gap-1 text-[11px] font-semibold tabular-nums text-ink-3">
+                {["e97f", "a2bf", "53fe", "f3fb"].map((c) => <span key={c} className="rounded-md bg-wash py-1 text-center ring-1 ring-line">{c}</span>)}
+              </div>
+            </div>
+          </Card>
+        ))}
+        {slide(1, (
+          <Card tilt="rotate-[1.5deg]">
+            <div className="flex items-center gap-2 bg-leaf px-4 py-2 text-[13px] font-semibold text-on-status"><Icon name="check" className="size-4" stroke={2.6} />{t("track_received")}<span className="ml-auto font-normal opacity-90">ደርሷል</span></div>
+            <div className="px-4 py-3">
+              <div className="text-[11.5px] text-ink-3">{t("label_code")}</div>
+              <div className="text-[24px] font-semibold tracking-[0.08em] tabular-nums">7KQ2-M4XD</div>
+              <div className="mt-2 border-t-2 border-dashed border-line pt-2 text-[12.5px] text-ink-2">ሻጩን አታግኙ፤ አትክፈሉ። · Do not contact or pay the seller.</div>
+            </div>
+          </Card>
+        ))}
+        {slide(2, (
+          <div className="relative rotate-[-1.5deg] rounded-t-[30px] rounded-b-[36px] bg-phone-body px-4 pt-4 pb-5 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.55)] ring-1 ring-white/10">
+            <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-white/20" />
+            <div className="w-[210px] whitespace-pre-line rounded-xl bg-phone-screen px-3 py-2.5 font-mono text-[12.5px] leading-[1.5] text-phone-text">{ussd}</div>
+            <div className="mt-3 flex items-center justify-between px-1 text-[12px] font-semibold text-white/80"><span>*888#</span><span className="rounded-full bg-[#1E7A50] px-2.5 py-0.5 text-white">Send</span></div>
           </div>
-          <div className="rounded-xl bg-lilac-soft p-3">
-            <div className="text-[11.5px] font-semibold text-lilac">{t("code_sent")}</div>
-            <div className="text-xl font-semibold tabular-nums">{t("n_bytes", { n: 32 })}</div>
-          </div>
-        </div>
-        <div className="mt-2 grid grid-cols-4 gap-1 text-[11px] font-semibold tabular-nums text-ink-3">
-          {["e97f", "a2bf", "53fe", "f3fb"].map((c) => <span key={c} className="rounded-md bg-wash py-1 text-center ring-1 ring-line">{c}</span>)}
-        </div>
+        ))}
+        {slide(3, (
+          <Card tilt="rotate-[2deg]">
+            <div className="p-4">
+              <div className="mb-2 flex items-center gap-2 text-[13px] font-semibold text-ink-2"><span className="badge size-7 bg-lilac-soft text-lilac"><Icon name="bank" className="size-4" /></span>Sample Bank<span className="ml-auto tabular-nums text-ink-3">ብር 300.00</span></div>
+              <div className="rounded-xl bg-madder-soft p-3">
+                <div className="text-[13.5px] font-semibold text-madder">ከመላክዎ በፊት ያረጋግጡ</div>
+                <div className="text-[12.5px] text-ink-2">Check before you send: <b className="tabular-nums text-ink">0900 000 012</b> was reported and confirmed.</div>
+              </div>
+              <div className="mt-2 grid grid-cols-2 gap-2 text-[12.5px] font-semibold">
+                <span className="rounded-lg bg-brand py-1.5 text-center text-on-brand">Cancel</span>
+                <span className="rounded-lg py-1.5 text-center ring-1 ring-line">Continue</span>
+              </div>
+            </div>
+          </Card>
+        ))}
       </div>
-      <div className="card relative mt-[-10px] ml-10 rotate-[2.5deg] overflow-hidden">
-        <div className="flex items-center gap-2 bg-leaf px-4 py-2 text-[13px] font-semibold text-on-status"><Icon name="check" className="size-4" stroke={2.6} />{t("track_received")}</div>
-        <div className="px-4 py-3">
-          <div className="text-[11.5px] text-ink-3">{t("label_code")}</div>
-          <div className="text-[22px] font-semibold tracking-[0.08em] tabular-nums">7KQ2-M4XD</div>
-        </div>
+      <div className="relative mt-3 flex justify-center gap-1.5">
+        {Array.from({ length: SLIDES }, (_, n) => <span key={n} className={`h-1.5 rounded-full transition-all ${i === n ? "w-5 bg-brand" : "w-1.5 bg-line"}`} />)}
       </div>
     </div>
   );
