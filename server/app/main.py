@@ -19,6 +19,19 @@ WEB = ROOT.parent / "web" / "out"
 app = FastAPI(title="Ashara", docs_url=None, redoc_url=None)
 app.add_middleware(GZipMiddleware, minimum_size=500)
 
+
+@app.middleware("http")
+async def privacy_headers(request, call_next):
+    resp = await call_next(request)
+    # The browser itself refuses any fetch, upload or beacon to another server, so no page
+    # (nor the person-check model, nor any library) can send anything outside Ashara.
+    resp.headers["Content-Security-Policy"] = "connect-src 'self'; form-action 'self'"
+    resp.headers["Referrer-Policy"] = "no-referrer"
+    if request.url.path.startswith("/models/"):
+        # keep the checker on the phone, so the person check also works with the internet off
+        resp.headers["Cache-Control"] = "public, max-age=2592000"
+    return resp
+
 app.include_router(routes_trace.router)
 app.include_router(routes_partner.router)
 app.include_router(routes_ussd.router)

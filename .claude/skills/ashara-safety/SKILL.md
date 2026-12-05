@@ -17,6 +17,8 @@ Fix fails before committing. If a fail cannot be fixed now, say so plainly.
 - [ ] The person check runs in the browser only: the model is fetched from `/models`,
       the small copy is emptied after the check, and the body is still only
       {owner_key, kind, code, checked}.
+- [ ] Pages are still served with `Content-Security-Policy: connect-src 'self'`
+      (`server/app/main.py`), so nothing can be sent to another server.
 - [ ] The bot holds image bytes in memory only: no `open(..., 'wb')`, no temp
       files, no logging of bytes, no forwarding.
 - [ ] The service rejects any crop larger than the configured limit and has no

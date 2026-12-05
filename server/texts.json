@@ -1077,5 +1077,12 @@
   "om": "Mirkaneessaa namaa qopheessaa jira. Kun si'a tokko qofa.",
   "ti": "ምርግጋጽ ሰብ የዳሉ ኣሎ። እዚ ሓንሳብ ጥራይ እዩ።",
   "_review": true
+ },
+ "shield_offline_tip": {
+  "en": "Want to be sure? Turn off your internet, then choose the photo. The fingerprint is still made. Only the code is sent, when you are back online.",
+  "am": "እርግጠኛ መሆን ትፈልጋለህ? ኢንተርኔትህን አጥፋና ፎቶውን ምረጥ። አሻራው አሁንም ይሰራል። ተመልሰህ መስመር ላይ ስትሆን ኮዱ ብቻ ይላካል።",
+  "om": "Mirkaneeffachuu barbaaddaa? Interneetii kee cufiitii suuraa filadhu. Ashaaraan ammallee ni uumama. Yeroo deebitee toora irra jirtu koodiin qofa ni ergama.",
+  "ti": "ርግጸኛ ክትከውን ትደሊ ዲኻ? ኢንተርነትካ ኣጥፍእ፡ ድሕሪኡ ስእሊ ምረጽ። እቲ ኣሻራ ሕጂ'ውን ይስራሕ። ናብ መስመር ምስ ተመለስካ ኮድ ጥራይ እዩ ዝለኣኽ።",
+  "_review": true
  }
 }

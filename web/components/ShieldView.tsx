@@ -55,6 +55,11 @@ export default function ShieldView() {
     try { setMine(await (await fetch("/api/shield/mine?owner_key=" + encodeURIComponent(k))).json()); } catch {}
   }, []);
   useEffect(() => { loadMine(); }, [loadMine]);
+  useEffect(() => {
+    // Fetch the person checker while online, so a photo can then be checked with the internet off.
+    const saveData = (navigator as any).connection?.saveData;
+    if (navigator.onLine && !saveData) { const id = setTimeout(warmUp, 800); return () => clearTimeout(id); }
+  }, []);
 
   const send = useCallback(async () => {
     const body = pending.current;
@@ -164,6 +169,9 @@ export default function ShieldView() {
         </span>
         <span className="text-lg">{t("shield_fp_button")}</span>
         <span className="max-w-[46ch] text-sm font-normal text-ink-2">{t("shield_fp_help")}</span>
+        <span id="offline-tip" className="mt-1 inline-flex max-w-[46ch] items-start gap-1.5 rounded-xl bg-paper/70 px-3 py-2 text-left text-[12.5px] font-normal text-ink-2 ring-1 ring-line">
+          <Icon name="shield" className="mt-0.5 size-4 flex-none text-leaf" />{t("shield_offline_tip")}
+        </span>
         <input id="photo" type="file" accept="image/*" onChange={onPhoto} className="absolute size-px opacity-0" />
       </label>
 

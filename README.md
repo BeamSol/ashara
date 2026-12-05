@@ -74,6 +74,12 @@ unchecked: a reviewer sees "no person found" at its first removal, and one admin
 The page shows each step and the 17x16 grey grid the code is made from; only the code is sent.
 For the demo, protect a consenting team member's own photo: the stand-in cup is now refused.
 
+**Offline proof.** The checker downloads when `/shield` opens (and is cached for 30 days), so a
+person can open the page, turn on airplane mode, and still fingerprint a photo; the code is sent
+when the phone is back online. Every page is served with `Content-Security-Policy: connect-src
+'self'`, so the browser itself blocks any request to a server other than Ashara's (tested: a fetch
+and a beacon to an outside address were both blocked).
+
 Tests: in `server/`, `.venv/bin/pip install pytest && .venv/bin/pytest` (16 tests); in `web/`,
 `npm run test:extract`.
 
