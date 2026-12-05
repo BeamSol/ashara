@@ -69,7 +69,7 @@ export default function ProviderView() {
   return (
     <DeskShell active="/provider">
       {!pk ? (
-        <DeskLogin title="Partner sign-in" label="Partner API key" button="Open alerts" error={loginErr}
+        <DeskLogin who="partner" title="Partner sign-in" label="Partner API key" button="Open alerts" error={loginErr}
           hint={<p className="mb-4 rounded-tight bg-wash px-3.5 py-2.5 text-[13px] text-ink-2 ring-1 ring-line">
             Each case goes to the provider of its account. Phone and mobile money numbers (0900 …) go to
             <b> Demo mobile money</b>; bank accounts (1000 …) go to <b>Sample Bank</b>. Use that partner's key.</p>}
@@ -88,7 +88,9 @@ export default function ProviderView() {
                 <thead><tr>{["Case", "Account", "Kind", "Level", "Reports", "Reporters", "Channels", "Sent", "Status", ""].map((h) =>
                   <th key={h} className="sticky top-0 h-11 whitespace-nowrap border-b border-line bg-paper px-2.5 text-left text-[13px] font-semibold text-ink-3 first:pl-4">{h}</th>)}</tr></thead>
                 <tbody>
-                  {alerts.length === 0 && <tr><td colSpan={10} className="h-10 px-2.5">No alerts yet.</td></tr>}
+                  {alerts.length === 0 && <tr><td colSpan={10} className="h-24 px-4 text-center text-ink-2">
+                    No alerts for {partner || "this provider"} yet. A case arrives here after a reviewer approves it on /review.<br />
+                    {partner === "Sample Bank" ? "Phone and wallet numbers (0900 …) go to Demo mobile money." : "Bank accounts (1000 …) go to Sample Bank."} Use “Switch provider” to see them.</td></tr>}
                   {alerts.map((a) => (
                     <tr key={a.case_id} className={`hover:bg-wash [&>td:first-child]:pl-4 ${open?.id === a.case_id ? "bg-brand-soft/60" : ""}`}>
                       {[`#${a.case_id}`, fmtAccount(a.account), a.kind, a.level, a.counts.reports, a.counts.reporters, a.counts.channels,

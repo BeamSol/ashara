@@ -1,5 +1,6 @@
 """App creation and router includes. Owner: E2."""
 import logging
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -7,7 +8,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import db, routes_partner, routes_shield, routes_trace, routes_ussd
+from . import config, db, routes_partner, routes_shield, routes_trace, routes_ussd
 
 # Safety rule 4: no IP addresses in logs, even if uvicorn is started without --no-access-log.
 logging.getLogger("uvicorn.access").disabled = True
@@ -43,7 +44,7 @@ if (WEB / "models").is_dir():
     # The on-phone person check (Shield). Weights only: the photo is checked in the browser.
     app.mount("/models", StaticFiles(directory=WEB / "models"), name="models")
 
-PAGE_PATHS = ["/", "/report", "/status", "/phone", "/review", "/provider", "/bank", "/shield", "/shield/alerts"]
+PAGE_PATHS = ["/", "/report", "/status", "/phone", "/review", "/provider", "/bank", "/shield", "/shield/alerts", "/demo"]
 
 db.init_db()
 
@@ -51,6 +52,19 @@ db.init_db()
 @app.get("/api/health")
 def health() -> dict:
     return {"ok": True}
+
+
+@app.get("/api/demo/keys", include_in_schema=False)
+def demo_keys() -> dict:
+    """Desk keys for testers, shown on /demo and the sign-in screens. Only while ASHARA_DEMO_KEYS=1:
+    with it on, anyone who has the address can open /review and /provider. Off by default."""
+    if os.environ.get("ASHARA_DEMO_KEYS") != "1":
+        raise HTTPException(404, "Demo keys are off.")
+    import json
+    s = json.loads(config.SECRETS_PATH.read_text())
+    return {"reviewer": s["reviewer_key"],
+            "partners": [{"name": "Demo mobile money", "key": s["partners"]["mobile"]["api_key"], "accounts": "0900 ... numbers"},
+                         {"name": "Sample Bank", "key": s["partners"]["bank"]["api_key"], "accounts": "1000 ... bank accounts"}]}
 
 
 def _page_route(path: str):

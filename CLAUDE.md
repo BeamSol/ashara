@@ -188,6 +188,7 @@ and one group's admin mark pauses them. The photo still never leaves the browser
 | Mock bank | `/bank` | E3 |
 | Shield (fingerprint a photo, add my number) | `/shield` | E5 |
 | Shield alerts | `/shield/alerts` | E5 |
+| Tester hub (every page, demo keys if `ASHARA_DEMO_KEYS=1`, demo story) | `/demo` | E2 |
 
 ## How to work
 

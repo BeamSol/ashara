@@ -165,6 +165,8 @@ def _app_buttons():
         [InlineKeyboardButton(t("nav_shield", LANG), web_app=WebAppInfo(PUBLIC_URL + "/shield"))],
         [InlineKeyboardButton(t("nav_report", LANG), web_app=WebAppInfo(PUBLIC_URL + "/report")),
          InlineKeyboardButton(t("nav_status", LANG), web_app=WebAppInfo(PUBLIC_URL + "/status"))],
+        # for the team and testers: every page, the demo keys (if ASHARA_DEMO_KEYS=1) and the demo story
+        [InlineKeyboardButton("Tester hub (demo)", web_app=WebAppInfo(PUBLIC_URL + "/demo"))],
     ])
 
 

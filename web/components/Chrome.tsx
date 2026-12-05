@@ -28,8 +28,8 @@ export function ThemeToggle({ withLabel = false, english = false }: { withLabel?
   const label = english ? (dark ? "Light mode" : "Dark mode") : t(dark ? "theme_light" : "theme_dark");
   return (
     <button type="button" onClick={toggle} aria-label={label} title={label}
-      className={`inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-paper text-ink-2 transition-colors hover:border-ink-3 hover:text-ink ${withLabel ? "px-3 text-[13px] font-semibold" : "w-9"}`}>
-      <Icon name={dark ? "sun" : "moon"} className="size-[17px]" stroke={1.8} />{withLabel && label}
+      className={`inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-paper text-ink-2 transition-colors hover:border-ink-3 hover:text-ink ${withLabel ? "w-9 text-[13px] font-semibold lg:w-auto lg:px-3" : "w-9"}`}>
+      <Icon name={dark ? "sun" : "moon"} className="size-[17px]" stroke={1.8} />{withLabel && <span className="hidden lg:inline">{label}</span>}
     </button>
   );
 }
@@ -113,6 +113,7 @@ export function Footer() {
         <ul className="space-y-2 text-[13.5px]">
           {NAV.map((n) => <li key={n.href}><Link href={n.href} className="font-semibold text-ink-2 no-underline hover:text-brand">{t(n.key)}</Link></li>)}
           <li><Link href="/shield/alerts" className="font-semibold text-ink-2 no-underline hover:text-brand">{t("alerts_title")}</Link></li>
+          <li><Link href="/demo" className="inline-flex items-center gap-1.5 font-semibold text-ink-2 no-underline hover:text-brand"><Icon name="key" className="size-4" />Tester hub</Link></li>
         </ul>
         <div className="space-y-3 text-[13px] text-ink-2">
           <p className="flex items-start gap-2"><Icon name="lock" className="mt-0.5 size-4 text-brand" />{t("footer_exit")}</p>
@@ -188,11 +189,12 @@ export function Empty({ icon, children }: { icon: IconName; children: React.Reac
 
 // ---------- staff desk: sidebar layout for the review, provider, bank and phone demo tools ----------
 
-const DESK: { href: string; label: string; icon: IconName; note: string }[] = [
-  { href: "/review", label: "Review queue", icon: "grid", note: "Ashara reviewers" },
-  { href: "/provider", label: "Provider console", icon: "inbox", note: "Payment provider" },
-  { href: "/bank", label: "Bank app", icon: "bank", note: "Partner bank (demo)" },
-  { href: "/phone", label: "USSD phone", icon: "phone", note: "Feature phone (demo)" },
+const DESK: { href: string; label: string; icon: IconName; note: string; short: string }[] = [
+  { href: "/demo", label: "Tester hub", icon: "key", note: "Every page and key", short: "Hub" },
+  { href: "/review", label: "Review queue", icon: "grid", note: "Ashara reviewers", short: "Review" },
+  { href: "/provider", label: "Provider console", icon: "inbox", note: "Payment provider", short: "Provider" },
+  { href: "/bank", label: "Bank app", icon: "bank", note: "Partner bank (demo)", short: "Bank" },
+  { href: "/phone", label: "USSD phone", icon: "phone", note: "Feature phone (demo)", short: "USSD" },
 ];
 
 export function DeskShell({ active, children }: { active: string; children: React.ReactNode }) {
@@ -201,7 +203,7 @@ export function DeskShell({ active, children }: { active: string; children: Reac
       <aside className="glass sticky top-0 z-40 flex items-center gap-2 border-b border-line px-4 py-2.5 lg:h-screen lg:flex-col lg:items-stretch lg:gap-0 lg:border-r lg:border-b-0 lg:px-4 lg:py-5">
         <Link href="/" className="mr-auto no-underline lg:mr-0 lg:mb-7 lg:px-2"><Brand /></Link>
         <p className="mb-2 hidden px-2 text-xs font-semibold text-ink-3 lg:block">Demo desk</p>
-        <nav aria-label="Desk" className="hidden gap-1 sm:flex lg:flex-col">
+        <nav aria-label="Desk" className="hidden gap-1 md:flex lg:flex-col">
           {DESK.map((d) => (
             <Link key={d.href} href={d.href} aria-current={active === d.href ? "page" : undefined}
               className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13.5px] font-semibold text-ink-2 no-underline transition-colors hover:bg-ink-soft hover:text-ink aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand">
@@ -211,11 +213,21 @@ export function DeskShell({ active, children }: { active: string; children: Reac
           ))}
         </nav>
         <div className="flex items-center gap-2 lg:mt-auto lg:flex-col lg:items-stretch">
+          <Link href="/" className="btn btn-small hidden no-underline lg:flex"><Icon name="home" className="size-4" />Back to the app</Link>
           <ThemeToggle withLabel english />
           <QuickExit label="Leave this page" />
         </div>
       </aside>
-      <div className="min-w-0">{children}</div>
+      <div className="min-w-0 pb-24 md:pb-0">{children}</div>
+      {/* phones (and the Telegram Mini App): the desk links as a bottom tab bar */}
+      <nav aria-label="Desk" className="glass fixed inset-x-2 bottom-2 z-40 grid grid-cols-6 rounded-2xl border border-line p-1 shadow-bar md:hidden">
+        {[{ href: "/", short: "App", icon: "home" as IconName }, ...DESK].map((d) => (
+          <Link key={d.href} href={d.href} aria-current={active === d.href ? "page" : undefined}
+            className="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold text-ink-2 no-underline aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand">
+            <Icon name={d.icon} className="size-5" />{d.short}
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }

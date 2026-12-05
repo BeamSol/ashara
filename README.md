@@ -31,6 +31,16 @@ cd server && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt 
 .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log
 ```
 
+To use the settings in `server/.env` (for example the tester keys below), start the server with
+`set -a; . ./.env; set +a` first.
+
+**Tester hub (`/demo`).** Every page with one line on what it does, the demo story in order, the
+demo numbers, and the staff keys with "Open signed in" buttons. It is linked from every footer,
+from the desk sidebar ("Tester hub"; on phones a bottom tab bar), and from the bot's `/start`.
+The keys appear (there and as "Sign in as ..." buttons on `/review` and `/provider`) only while
+`ASHARA_DEMO_KEYS=1` is in `server/.env`: then anyone with the address can open the staff tools,
+so remove it before any real use.
+
 All three run inside `server/`. Run `npm run build` in `web/` again after changing
 anything in `web/` or `server/texts.json`. To work on the pages with hot reload, keep
 uvicorn running and use `cd web && npm run dev`, then open port 3000 (it passes API calls

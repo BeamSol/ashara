@@ -19,6 +19,8 @@ Fix fails before committing. If a fail cannot be fixed now, say so plainly.
       {owner_key, kind, code, checked}.
 - [ ] Pages are still served with `Content-Security-Policy: connect-src 'self'`
       (`server/app/main.py`), so nothing can be sent to another server.
+- [ ] `ASHARA_DEMO_KEYS` is off (absent or empty) for anything but a test with synthetic data:
+      while it is 1, `/api/demo/keys` shows the desk keys to anyone with the address.
 - [ ] The bot holds image bytes in memory only: no `open(..., 'wb')`, no temp
       files, no logging of bytes, no forwarding.
 - [ ] The service rejects any crop larger than the configured limit and has no

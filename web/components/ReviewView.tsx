@@ -25,6 +25,7 @@ export default function ReviewView() {
   const [codes, setCodes] = useState<Code[]>([]);
   const [err, setErr] = useState<string | null>(null);
   const [updated, setUpdated] = useState("");
+  const [filter, setFilter] = useState<string | null>(null);
   const mapEl = useRef<HTMLDivElement>(null);
   const vis = useRef<{ net: any; nodes: any; edges: any } | null>(null);
 
@@ -94,7 +95,7 @@ export default function ReviewView() {
   return (
     <DeskShell active="/review">
       {!rk ? (
-        <DeskLogin title="Reviewer sign-in" label="Reviewer key" button="Open the queue" error={loginErr}
+        <DeskLogin who="reviewer" title="Reviewer sign-in" label="Reviewer key" button="Open the queue" error={loginErr}
           onKey={(k) => { sessionStorage.setItem("ashara_reviewer_key", k); setLoginErr(null); setRk(k); }} />
       ) : (
         <main className="px-4 pt-6 pb-10 md:px-8">
@@ -108,15 +109,18 @@ export default function ReviewView() {
           {q && (
             <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {([["Ready for review", "ready", "bg-saffron"], ["Waiting for reporters", "open", "bg-ink-3"], ["Sent to provider", "sent", "bg-leaf"], ["Confirmed", "confirmed", "bg-madder"]] as const).map(([label, st, dot]) => (
-                <div key={st} className="card flex items-center gap-3 px-4 py-3.5">
+                <button key={st} type="button" aria-pressed={filter === st} onClick={() => setFilter(filter === st ? null : st)}
+                  className="card flex cursor-pointer items-center gap-3 px-4 py-3.5 text-left transition-colors hover:border-ink-3 aria-pressed:border-brand aria-pressed:ring-2 aria-pressed:ring-brand-soft">
                   <span className={`h-9 w-1.5 rounded-full ${dot}`} />
                   <span><span className="block text-[22px] font-semibold leading-none tabular-nums">{q.cases.filter((c) => c.status === st).length}</span>
                     <span className="text-[13px] text-ink-2">{label}</span></span>
-                </div>
+                </button>
               ))}
             </div>
           )}
           {err && <p role="alert" className="msg-error">{err}</p>}
+          {filter && <p className="mb-3 flex items-center gap-2 text-sm text-ink-2">Showing only <span className={`status-label ${STATUS[filter][1]}`}>{STATUS[filter][0]}</span>
+            <button type="button" className="linkbtn !min-h-0 !py-0" onClick={() => setFilter(null)}>Show all</button></p>}
           {codes.length > 0 && (
             <section className="card mb-5 p-4 md:p-5">
               <h2 className="mb-1 flex items-center gap-2.5 text-base"><span className="badge bg-saffron-soft text-ink"><Icon name="fingerprint" className="size-[18px]" /></span>Photo codes to check</h2>
@@ -149,17 +153,26 @@ export default function ReviewView() {
           <div className="grid grid-cols-1 gap-5 min-[1400px]:grid-cols-[minmax(0,1fr)_360px]">
             <div className="card max-h-[calc(100vh-290px)] min-h-[320px] overflow-auto">
               <table className="w-full border-collapse text-sm tabular-nums">
-                <thead><tr>{["Account", "Level", "Status", "Reports", "Reporters", "Channels", "From", ""].map((h) =>
+                <thead><tr>{["Account", "Goes to", "Level", "Status", "Reports", "Reporters", "Channels", "From", ""].map((h) =>
                   <th key={h} className="sticky top-0 z-[1] h-11 whitespace-nowrap border-b border-line bg-paper px-2 text-left text-[13px] font-semibold text-ink-3 first:pl-4">{h}</th>)}</tr></thead>
                 <tbody>
-                  {q?.cases.map((c) => (
+                  {q && q.cases.filter((c) => !filter || c.status === filter).length === 0 && (
+                    <tr><td colSpan={9} className="h-24 px-4 text-center text-ink-2">{filter ? "No cases with this status." : "No reports yet. Send one from /report or /phone."}</td></tr>)}
+                  {q?.cases.filter((c) => !filter || c.status === filter).map((c) => (
                     <tr key={c.case_id} className="hover:bg-wash [&>td]:px-2 [&>td:first-child]:pl-4">
                       <td className="h-12 whitespace-nowrap border-b border-line font-semibold" title={`${c.provider ?? "unknown provider"}, ${c.type}`}>{fmtAccount(c.account)}</td>
+                      <td className="whitespace-nowrap border-b border-line text-ink-2">{c.type === "bank" ? "Sample Bank" : "Demo mobile money"}</td>
                       <td className={`border-b border-line px-1.5 ${c.level === "high" || c.level === "confirmed" ? "font-semibold" : ""}`}
                         title={c.level === "low" ? "Needs 3 different reporters before it can be approved." : undefined}>{c.level}</td>
                       <td className="border-b border-line"><span className={`status-label ${STATUS[c.status][1]}`}>{STATUS[c.status][0]}</span></td>
                       <td className="border-b border-line">{c.reports}</td>
-                      <td className="border-b border-line">{c.reporters}</td>
+                      <td className="border-b border-line">
+                        {c.reporters >= 3 ? c.reporters : (
+                          <span className="inline-flex items-center gap-2 whitespace-nowrap" title="A case needs 3 different reporters">
+                            <span className="h-1.5 w-12 overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full bg-saffron" style={{ width: `${(c.reporters / 3) * 100}%` }} /></span>
+                            <span className="text-ink-2">{c.reporters} of 3</span>
+                          </span>)}
+                      </td>
                       <td className="border-b border-line" title={c.channel_names.join(", ") || "no channel named"}>{c.channels}</td>
                       <td className="whitespace-nowrap border-b border-line text-ink-2">{c.sources.join(", ")}</td>
                       <td className="border-b border-line">
