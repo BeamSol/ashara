@@ -2,14 +2,13 @@
 // Landing page: what Ashara does, the two ways in, and what it never does.
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import TEXTS from "@/lib/texts.json";
 import { Footer, Header, TabBar } from "./Chrome";
 import { Icon, type IconName } from "./Icon";
 import { useT } from "@/lib/i18n";
 
-/** The product preview: four small scenes that change every few seconds (Shield, receipt, USSD, bank).
+/** The product preview: two scenes that change every few seconds (Shield, receipt).
  *  Drawn with the real page styles, each over an optional photo; decorative, so hidden from screen readers. */
-const SLIDES = 4;
+const SLIDES = 2;
 function Preview() {
   const { t } = useT();
   const [i, setI] = useState(0);
@@ -19,11 +18,10 @@ function Preview() {
     const id = setInterval(() => setI((n) => (n + 1) % SLIDES), 3200);
     return () => clearInterval(id);
   }, [hold]);
-  const ussd = (TEXTS as any).ussd_menu.am as string;
 
-  // Photos behind the scenes: /img/scene-1.jpg … scene-4.jpg (README, "Landing photos": Wikimedia
-  // 1–2 from the team, 3–4 Wikimedia Commons, credited). A missing file falls back to the drawn scene alone.
-  const [pics, setPics] = useState<boolean[]>([false, false, false, false]);
+  // Photos behind the scenes: /img/scene-1.jpg and scene-2.jpg (README, "Landing photos": supplied
+  // by the team). A missing file falls back to the drawn scene alone.
+  const [pics, setPics] = useState<boolean[]>([false, false]);
   const any = pics.some(Boolean);
   useEffect(() => {
     pics.forEach((_, n) => {
@@ -72,34 +70,10 @@ function Preview() {
             </div>
           </Card>
         ))}
-        {slide(2, (
-          <div className="relative rotate-[-1.5deg] rounded-t-[30px] rounded-b-[36px] bg-phone-body px-4 pt-4 pb-5 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.55)] ring-1 ring-white/10">
-            <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-white/20" />
-            <div className="w-[210px] whitespace-pre-line rounded-xl bg-phone-screen px-3 py-2.5 font-mono text-[12.5px] leading-[1.5] text-phone-text">{ussd}</div>
-            <div className="mt-3 flex items-center justify-between px-1 text-[12px] font-semibold text-white/80"><span>*888#</span><span className="rounded-full bg-[#1E7A50] px-2.5 py-0.5 text-white">Send</span></div>
-          </div>
-        ))}
-        {slide(3, (
-          <Card tilt="rotate-[2deg]">
-            <div className="p-4">
-              <div className="mb-2 flex items-center gap-2 text-[13px] font-semibold text-ink-2"><span className="badge size-7 bg-lilac-soft text-lilac"><Icon name="bank" className="size-4" /></span>Sample Bank<span className="ml-auto tabular-nums text-ink-3">ብር 300.00</span></div>
-              <div className="rounded-xl bg-madder-soft p-3">
-                <div className="text-[13.5px] font-semibold text-madder">ከመላክዎ በፊት ያረጋግጡ</div>
-                <div className="text-[12.5px] text-ink-2">Check before you send: <b className="tabular-nums text-ink">0900 000 012</b> was reported and confirmed.</div>
-              </div>
-              <div className="mt-2 grid grid-cols-2 gap-2 text-[12.5px] font-semibold">
-                <span className="rounded-lg bg-brand py-1.5 text-center text-on-brand">Cancel</span>
-                <span className="rounded-lg py-1.5 text-center ring-1 ring-line">Continue</span>
-              </div>
-            </div>
-          </Card>
-        ))}
       </div>
       <div className="relative mt-3 flex justify-center gap-1.5">
         {Array.from({ length: SLIDES }, (_, n) => <span key={n} className={`h-1.5 rounded-full transition-all ${i === n ? "w-5 bg-brand" : "w-1.5 bg-line"}`} />)}
       </div>
-      {any && <p className="relative mt-2 text-center text-[11px] text-ink-3">
-        Images 1–2: Ashara team. Photos 3–4: Khajitdadddy, N. Van Iperen (<a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline" rel="noreferrer">CC BY-SA 4.0</a>) · Wikimedia Commons</p>}
     </div>
   );
 }

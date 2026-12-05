@@ -169,25 +169,17 @@ Last verified in this session through the real pages in headless Chrome and with
 
 ## Landing photos
 
-The landing preview shows an image behind each of its four scenes. Scenes 1 and 2 are
-images the team supplied; the team holds their source and the right to use them. If either
-shows a real person, keep that person's written agreement. Scenes 3 and 4 are photos from
-Wikimedia Commons. All four are served from `/img` by the same service (no CDN), cropped to 1200 x 800 and
-re-saved without metadata. They show Habesha women (habesha kemis, netela, a Timkat
-choir) cropped so that no face shows: a stranger's face must never
-appear beside "a private photo", because those people never agreed to that.
+The landing preview rotates between two scenes, each over an image the team supplied
+(2026-12-05). The team holds their source and the right to use them; if either shows a real
+person, keep that person's written agreement. They are cropped to 1200 x 800, re-saved
+without metadata and served from `/img` by the same service (no CDN).
 
-| File | Scene | Photo | Author | Licence |
-|---|---|---|---|---|
-| `scene-1.jpg` | Shield | A woman surrounded by phones held up to film her | Ashara team (supplied 2026-12-05) | Team's own |
-| `scene-2.jpg` | Receipt | A woman in a habesha kemis reporting a blackmail message | Ashara team (supplied 2026-12-05) | Team's own |
-| `scene-3.jpg` | USSD | [Youth Singing Hymns for Timket](https://commons.wikimedia.org/wiki/File:Youth_Singing_Hymns_for_Timket.jpg) | Khajitdadddy | CC BY-SA 4.0 |
-| `scene-4.jpg` | Bank | [Coffee ceremony, Lalibela](https://commons.wikimedia.org/wiki/File:Coffee_ceremony,_Lalibela.jpg) | Niels Van Iperen | CC BY-SA 4.0 |
+| File | Scene | Image |
+|---|---|---|
+| `scene-1.jpg` | Shield | A woman surrounded by phones held up to film her |
+| `scene-2.jpg` | Receipt | A woman in a habesha kemis reporting a blackmail message |
 
-The cropped copies are shared under the same licences; the page shows a credit line under
-the preview. To use team photos instead, replace a file with the same name: only people who
-agreed in writing, everyday scenes, never posed as a victim, no children, and update this
-table and the credit line in `web/components/LandingView.tsx`. Strip metadata first, from
+To change one, replace the file with the same name and rebuild. Strip metadata first, from
 `server/`: `.venv/bin/python -c "from PIL import Image, ImageOps; ImageOps.exif_transpose(Image.open('in.jpg')).convert('RGB').save('scene-1.jpg', quality=75)"`.
 A missing file shows the drawn scene alone.
 
