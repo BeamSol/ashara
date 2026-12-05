@@ -3,17 +3,12 @@ import { useState } from "react";
 import { Icon } from "./Icon";
 import { useDemoKeys } from "@/lib/demokeys";
 
-const ABOUT: Record<"reviewer" | "partner", { eyebrow: string; heading: string; line: string; chips: string[] }> = {
-  reviewer: { eyebrow: "Ashara reviewers", heading: "Review queue", line: "Decide which reported accounts go to the payment provider.",
-    chips: ["3+ reporters", "A person decides", "No names"] },
-  partner: { eyebrow: "Payment provider", heading: "Provider console", line: "Open sealed cases for your accounts and confirm them.",
-    chips: ["Signed alerts", "Sealed files", "No names"] },
-};
+const HEADING = { reviewer: "Review queue", partner: "Provider console" } as const;
 
 /** Ashara's emblem, drawn large: the fingerprint inside a shield, with soft rings. */
 function Emblem() {
   return (
-    <svg viewBox="0 0 200 200" aria-hidden="true" className="h-auto w-24 md:w-[min(62%,220px)] drop-shadow-[0_18px_30px_rgb(0_0_0/0.18)]">
+    <svg viewBox="0 0 200 200" aria-hidden="true" className="h-auto w-24 md:w-[min(78%,300px)] drop-shadow-[0_18px_30px_rgb(0_0_0/0.18)]">
       <circle cx="100" cy="100" r="96" fill="none" stroke="white" strokeOpacity=".12" strokeWidth="1.5" />
       <circle cx="100" cy="100" r="78" fill="none" stroke="white" strokeOpacity=".18" strokeWidth="1.5" strokeDasharray="3 7" />
       <circle cx="172" cy="62" r="4" fill="white" fillOpacity=".7" />
@@ -33,43 +28,36 @@ export function DeskLogin({ title, label, button, error, onKey, hint, who }:
   const [v, setV] = useState("");
   const demo = useDemoKeys();
   const choices = !demo ? [] : who === "reviewer" ? [{ name: "Reviewer", key: demo.reviewer, accounts: "Opens the review queue" }] : demo.partners;
-  const about = ABOUT[who];
 
   return (
-    <div className="flex min-h-[calc(100vh-60px)] items-center px-4 py-8 lg:min-h-screen lg:px-10">
+    <div className="flex min-h-[calc(100svh-160px)] items-center px-4 py-4 md:min-h-[calc(100vh-60px)] md:py-5 lg:min-h-screen lg:px-10">
       <div className="mx-auto grid w-full max-w-5xl animate-rise overflow-hidden rounded-[28px] border border-line bg-paper shadow-card md:grid-cols-[1fr_1.05fr]">
-        <section className="relative flex flex-col items-center justify-center gap-3 overflow-hidden bg-[linear-gradient(150deg,var(--brand),var(--lilac))] p-6 text-center md:gap-5 text-white md:p-10">
+        <section className="relative flex items-center justify-center overflow-hidden bg-[linear-gradient(150deg,var(--brand),var(--lilac))] p-5 md:p-8">
           <span aria-hidden="true" className="absolute -top-16 -right-16 size-56 rounded-full bg-white/10" />
           <span aria-hidden="true" className="absolute -bottom-20 -left-10 size-48 rounded-full bg-white/5" />
+          <h1 className="sr-only">{HEADING[who]}</h1>
           <Emblem />
-          <div className="relative">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.1em] opacity-80">{about.eyebrow}</p>
-            <h1 className="mt-1 text-[26px] leading-tight md:text-[30px]">{about.heading}</h1>
-            <p className="mx-auto mt-2 max-w-[30ch] text-[14px] opacity-85">{about.line}</p>
-          </div>
-          <ul className="relative flex flex-wrap justify-center gap-2">
-            {about.chips.map((c) => <li key={c} className="rounded-full bg-white/15 px-3 py-1 text-[12.5px] font-semibold ring-1 ring-white/20">{c}</li>)}
-          </ul>
         </section>
 
-        <form className="p-7 md:p-10" onSubmit={(e) => { e.preventDefault(); onKey(v.trim()); setV(""); }}>
-          <span className="badge mb-4 size-11 bg-saffron-soft text-ink"><Icon name="key" className="size-5" /></span>
-          <h2 className="mb-5 text-xl">{title}</h2>
+        <form className="p-6 md:p-8" onSubmit={(e) => { e.preventDefault(); onKey(v.trim()); setV(""); }}>
+          <h2 className="mb-4 flex items-center gap-2.5 text-xl"><span className="badge size-9 bg-saffron-soft text-ink"><Icon name="key" className="size-[18px]" /></span>{title}</h2>
           <label htmlFor="deskkey" className="label">{label}</label>
-          <input id="deskkey" type="password" autoComplete="off" value={v} onChange={(e) => setV(e.target.value)} className="field-input" />
-          <p className="help mb-4">Printed by seed/reset. Kept only for this tab.</p>
-          {error && <p role="alert" className="msg-error">{error}</p>}
+          {/* new-password: stop the browser saving or filling an old key (a reset makes new ones) */}
+          <input id="deskkey" name={`ashara-${who}-key`} type="password" autoComplete="new-password" data-lpignore="true"
+            value={v} onChange={(e) => setV(e.target.value)} className="field-input" />
+          <p className="help mb-3">Printed by seed/reset. Kept only for this tab.</p>
+          {error && <p role="alert" className="msg-error !mt-0 !mb-3">{error}</p>}
           <button type="submit" className="btn-primary">{button}</button>
 
-          {choices.length > 0 && (
-            <div id="demo-keys" className="mt-6">
+          {choices.length > 0 ? (
+            <div id="demo-keys" className="mt-5">
               <p className="mb-2 flex items-center gap-2 text-[12.5px] font-semibold text-ink-2">
                 <span className="h-px flex-1 bg-line" />Or use a demo key (testing only)<span className="h-px flex-1 bg-line" />
               </p>
               <div className="grid gap-2">
                 {choices.map((c) => (
                   <button key={c.key} type="button" onClick={() => onKey(c.key)}
-                    className="group flex w-full cursor-pointer items-center gap-3 rounded-tight border border-line bg-wash px-3.5 py-2.5 text-left transition-colors hover:border-brand hover:bg-brand-soft">
+                    className="group flex w-full cursor-pointer items-center gap-3 rounded-tight border border-line bg-wash px-3.5 py-2 text-left transition-colors hover:border-brand hover:bg-brand-soft">
                     <span className="grid size-8 flex-none place-items-center rounded-full bg-paper text-brand ring-1 ring-line"><Icon name={who === "reviewer" ? "grid" : c.name.includes("Bank") ? "bank" : "phone"} className="size-4" /></span>
                     <span className="min-w-0 flex-1"><b className="block text-[14px]">{c.name}</b><small className="text-xs text-ink-2">{c.accounts}</small></span>
                     <code className="hidden whitespace-nowrap text-xs text-ink-3 sm:inline">{c.key}</code>
@@ -78,8 +66,7 @@ export function DeskLogin({ title, label, button, error, onKey, hint, who }:
                 ))}
               </div>
             </div>
-          )}
-          {hint && <div className="mt-5">{hint}</div>}
+          ) : hint && <div className="mt-4">{hint}</div>}
         </form>
       </div>
     </div>
