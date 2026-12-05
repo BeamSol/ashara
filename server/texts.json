@@ -1161,5 +1161,12 @@
   "om": "Garagalfameera",
   "ti": "ተቐዲሑ",
   "_review": true
+ },
+ "land_promise_sub": {
+  "en": "These are not just promises: Ashara is built so it cannot do them.",
+  "am": "እነዚህ ቃል ብቻ አይደሉም፤ አሻራ እነዚህን ማድረግ እንዳይችል ተደርጎ ነው የተሠራው።",
+  "om": "Kunneen waadaa qofa miti: Asharaan akka isaan hin goone ijaarame.",
+  "ti": "እዚኦም መብጽዓ ጥራይ ኣይኮኑን፤ ኣሻራ ክገብሮም ከይክእል ተገይሩ እዩ ተሰሪሑ።",
+  "_review": true
  }
 }

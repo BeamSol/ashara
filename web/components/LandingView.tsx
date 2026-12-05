@@ -80,15 +80,23 @@ export default function LandingView() {
         </section>
 
         <section className="mx-auto max-w-6xl px-5 md:px-6">
-          <div className="grid gap-6 overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,var(--brand),var(--lilac))] p-6 text-white md:grid-cols-[1fr_1.4fr] md:p-10">
-            <div>
-              <span className="mb-3 grid size-11 place-items-center rounded-xl bg-white/15"><Icon name="shield" className="size-6" /></span>
-              <h2 className="text-[22px] md:text-[26px]">{t("land_promise_title")}</h2>
+          <div className="relative grid items-center gap-6 overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,var(--brand),var(--lilac))] p-6 text-white md:grid-cols-[1fr_1.4fr] md:p-10">
+            <span aria-hidden="true" className="absolute -top-20 -left-16 size-64 rounded-full bg-white/10" />
+            <span aria-hidden="true" className="absolute -bottom-24 left-1/3 size-56 rounded-full bg-white/5" />
+            <div className="relative">
+              <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/20"><Icon name="shield" className="size-6" /></span>
+              <h2 className="text-[24px] leading-tight md:text-[30px]">{t("land_promise_title")}</h2>
+              <p className="mt-2 max-w-[34ch] text-[14.5px] text-white/85">{t("land_promise_sub")}</p>
             </div>
-            <ul className="grid gap-2.5 sm:grid-cols-2">
-              {["promise_name", "promise_photo", "promise_publish", "promise_pay"].map((k) => (
-                <li key={k} className="flex items-start gap-2.5 rounded-2xl bg-white/12 p-3.5 text-[14px] font-semibold ring-1 ring-white/15">
-                  <span className="mt-0.5 grid size-5 flex-none place-items-center rounded-full bg-white text-brand"><Icon name="check" className="size-3" stroke={3} /></span>{t(k)}
+            <ul className="relative grid gap-3 sm:grid-cols-2">
+              {([["promise_name", "phone"], ["promise_photo", "image"], ["promise_publish", "globe"], ["promise_pay", "bank"]] as [string, IconName][]).map(([k, icon]) => (
+                <li key={k} className="flex items-center gap-3 rounded-2xl bg-white/12 p-4 text-[14.5px] font-semibold leading-snug ring-1 ring-white/15 backdrop-blur-sm">
+                  {/* the thing, struck through: Ashara never does it */}
+                  <span aria-hidden="true" className="relative grid size-10 flex-none place-items-center rounded-full bg-white text-brand">
+                    <Icon name={icon} className="size-5" />
+                    <span className="absolute h-[2.5px] w-7 rotate-[-45deg] rounded-full bg-madder ring-2 ring-white" />
+                  </span>
+                  <span><span className="sr-only">{t("land_promise_title")}: </span>{t(k)}</span>
                 </li>
               ))}
             </ul>
