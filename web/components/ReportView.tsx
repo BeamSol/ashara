@@ -122,7 +122,7 @@ export default function ReportView() {
     const found = extract(text);
     setRows(found.accounts.length ? found.accounts.map((a) => ({ account: fmtAccount(a.value), provider: a.provider ?? "" }))
                                   : [{ account: "", provider: found.provider ?? "" }]);
-    setSendErr(found.accounts.length ? null : { key: "err_no_account", kind: "error" });
+    setSendErr(found.accounts.length ? null : { key: !text.trim() && file ? "err_no_text_shot" : "err_no_account", kind: "error" });
     setPrice(found.prices.length ? String(found.prices[0]) : "");
     setTimeout(() => foundRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   }

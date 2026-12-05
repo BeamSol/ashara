@@ -1140,5 +1140,12 @@
   "om": "Amma Telegraam mirkaneessuun hin danda'amne. Ammallee gabaasa erguu dandeessa.",
   "ti": "ሕጂ ቴሌግራም ከረጋግጽ ኣይከኣለን። ሕጂ'ውን ጸብጻብ ክትሰድድ ትኽእል ኢኻ።",
   "_review": true
+ },
+ "err_no_text_shot": {
+  "en": "Ashara does not read text inside a screenshot. In Telegram, press and hold the message, tap Copy, and paste it in box 1. Or type the number below.",
+  "am": "አሻራ በስክሪንሾት ውስጥ ያለ ጽሑፍ አያነብም። በቴሌግራም መልዕክቱን ተጭነህ ያዝ፣ Copy ንካ፣ እና በሳጥን 1 ለጥፍ። ወይም ቁጥሩን ከታች ጻፍ።",
+  "om": "Asharaan barreeffama screenshot keessa jiru hin dubbisu. Telegraam irratti ergaa qabadhu, Copy tuqi, saanduqa 1 keessa maxxansi. Ykn lakkoofsa armaan gadii barreessi.",
+  "ti": "አሻራ ኣብ ውሽጢ ስክሪንሾት ዘሎ ጽሑፍ ኣይንብብን። ኣብ ቴሌግራም ነቲ መልእኽቲ ጸቒጥካ ሓዞ፡ Copy ጠውቕ፡ ኣብ ሳጹን 1 ለጥፎ። ወይ ነቲ ቁጽሪ ኣብ ታሕቲ ጽሓፎ።",
+  "_review": true
  }
 }
