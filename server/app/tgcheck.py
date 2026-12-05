@@ -17,7 +17,8 @@ DEMO_PREFIX = "ashara_demo_"
 _NAME = re.compile(r"^[a-z][a-z0-9_]{3,31}$")
 _LINK = re.compile(r"^(?:https?://)?(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)/(?:s/)?([^/?#]+)", re.I)
 _CACHE: dict = {}
-_TTL = 3600
+_TTL = 3600        # a found username is remembered for an hour
+_TTL_MISSING = 60  # "not found" only for a minute: a new or just-renamed channel shows up quickly
 
 
 def normalise_username(raw: str) -> Optional[str]:
@@ -49,7 +50,7 @@ def check_username(username: str) -> dict:
     if name.startswith(DEMO_PREFIX):
         return {"username": username, "exists": True, "kind": "channel", "demo": True}
     hit = _CACHE.get(name)
-    if hit and time.time() - hit[0] < _TTL:
+    if hit and time.time() - hit[0] < (_TTL if hit[1]["exists"] else _TTL_MISSING):
         return hit[1]
     try:
         r = requests.get(f"https://t.me/{name}", timeout=6, allow_redirects=False,
