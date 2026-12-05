@@ -76,7 +76,7 @@ on phones a floating four-tab bar (Home, Report, Check, Protect).
 rotates every 3.2 s through four scenes (Shield, receipt, USSD in Amharic, bank warning),
 pausing on hover and for reduced motion. Each card carries a small woven tibeb strip
 (`.tibeb`): the only place the tibeb appears (team request, 2026-12-05). Each scene can sit
-over a real photo `/img/scene-N.jpg` (Wikimedia Commons, Habesha women cropped so no face shows, credited; README, "Landing photos");
+over an image `/img/scene-N.jpg` (1–2 supplied by the team, 3–4 Wikimedia Commons, credited; README, "Landing photos");
 missing photos fall back to the scene alone; "How Ashara works" in three cards; "What Ashara never does" on a
 raspberry-to-lilac panel; a card linking to the status check.
 

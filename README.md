@@ -169,16 +169,18 @@ Last verified in this session through the real pages in headless Chrome and with
 
 ## Landing photos
 
-The landing preview shows a real photo behind each of its four scenes, served from `/img`
-by the same service (no CDN). They are from Wikimedia Commons, cropped to 1200 x 800 and
+The landing preview shows an image behind each of its four scenes. Scenes 1 and 2 are
+images the team supplied; the team holds their source and the right to use them. If either
+shows a real person, keep that person's written agreement. Scenes 3 and 4 are photos from
+Wikimedia Commons. All four are served from `/img` by the same service (no CDN), cropped to 1200 x 800 and
 re-saved without metadata. They show Habesha women (habesha kemis, netela, a Timkat
 choir) cropped so that no face shows: a stranger's face must never
 appear beside "a private photo", because those people never agreed to that.
 
 | File | Scene | Photo | Author | Licence |
 |---|---|---|---|---|
-| `scene-1.jpg` | Shield | [Ethiopian Coffee Ceremony 005](https://commons.wikimedia.org/wiki/File:Ethiopian_Coffee_Ceremony_005.jpg) | Steve Evans | CC BY 2.0 |
-| `scene-2.jpg` | Receipt | [Bunna6 - Coffee ceremony](https://commons.wikimedia.org/wiki/File:Bunna6_-_Coffee_ceremony.jpg) | Jean Rebiffé | CC BY-SA 4.0 |
+| `scene-1.jpg` | Shield | A woman surrounded by phones held up to film her | Ashara team (supplied 2026-12-05) | Team's own |
+| `scene-2.jpg` | Receipt | A woman in a habesha kemis reporting a blackmail message | Ashara team (supplied 2026-12-05) | Team's own |
 | `scene-3.jpg` | USSD | [Youth Singing Hymns for Timket](https://commons.wikimedia.org/wiki/File:Youth_Singing_Hymns_for_Timket.jpg) | Khajitdadddy | CC BY-SA 4.0 |
 | `scene-4.jpg` | Bank | [Coffee ceremony, Lalibela](https://commons.wikimedia.org/wiki/File:Coffee_ceremony,_Lalibela.jpg) | Niels Van Iperen | CC BY-SA 4.0 |
 
