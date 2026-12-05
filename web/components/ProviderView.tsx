@@ -70,11 +70,15 @@ export default function ProviderView() {
     <DeskShell active="/provider">
       {!pk ? (
         <DeskLogin title="Partner sign-in" label="Partner API key" button="Open alerts" error={loginErr}
+          hint={<p className="mb-4 rounded-tight bg-wash px-3.5 py-2.5 text-[13px] text-ink-2 ring-1 ring-line">
+            Each case goes to the provider of its account. Phone and mobile money numbers (0900 …) go to
+            <b> Demo mobile money</b>; bank accounts (1000 …) go to <b>Sample Bank</b>. Use that partner's key.</p>}
           onKey={(k) => { sessionStorage.setItem("ashara_partner_key", k); setLoginErr(null); setPk(k); }} />
       ) : (
         <main className="px-4 pt-6 pb-10 md:px-8">
           <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <h1 className="mr-2 text-[22px]">{partner ? `Alerts for ${partner}` : "Alerts"}</h1>
+            <button type="button" id="switch-partner" className="btn btn-small ml-auto" onClick={() => { sessionStorage.removeItem("ashara_partner_key"); setPk(null); setOpen(null); }}>Switch provider</button>
             {hook && <span className={`status-label ${hook.includes("verified") ? "status-done" : hook.includes("FAILED") ? "status-danger" : ""}`}>{hook}</span>}
           </div>
           {err && <p role="alert" className="msg-error">{err}</p>}

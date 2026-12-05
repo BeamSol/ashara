@@ -70,8 +70,8 @@ def main() -> None:
     print(f"reset {config.DB_PATH}")
     print(f"secrets in {config.SECRETS_PATH} (git ignores it)")
     print(f"  reviewer key       {s['reviewer_key']}   (for /review)")
-    print(f"  provider API key   {s['partners']['mobile']['api_key']}   (for /provider)")
-    print(f"  bank API key       {s['partners']['bank']['api_key']}   (bank backend only)")
+    print(f"  provider API key   {s['partners']['mobile']['api_key']}   (/provider as Demo mobile money: 0900 ... numbers)")
+    print(f"  bank API key       {s['partners']['bank']['api_key']}   (/provider as Sample Bank: 1000 ... accounts)")
     print(f"  guard key          {s['guard_key']}   (bot reads it from this file)")
 
 

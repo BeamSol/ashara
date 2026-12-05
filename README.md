@@ -37,8 +37,10 @@ uvicorn running and use `cd web && npm run dev`, then open port 3000 (it passes 
 through to port 8000).
 
 `seed.reset` prints four keys and writes them to `server/instance/secrets.json`, which git
-ignores. You need the **reviewer key** for `/review` and the **provider API key** for
-`/provider`. Run the reset again at any time to wipe the data and make new keys.
+ignores. You need the **reviewer key** for `/review`. On `/provider`, a case
+appears only for the provider of its account: sign in with the **provider API key** (Demo mobile
+money) for `0900 ...` numbers, or the **bank API key** (Sample Bank) for `1000 ...` bank accounts.
+"Switch provider" goes back to the sign-in. Run the reset again at any time to wipe the data and make new keys.
 
 Guard (the Telegram bot) runs in a second terminal, also in `server/`:
 
