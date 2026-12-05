@@ -32,11 +32,46 @@ function Message({ m }: { m: Msg }) {
   return <p role="alert" className={m.kind === "error" ? "msg-error" : "msg-ok"}>{m.key ? t(m.key) : m.text}</p>;
 }
 
+type ChState = "idle" | "checking" | "found" | "not_found" | "bad" | "unchecked";
+type Ch = { state: ChState; kind?: string; username?: string };
+
+/** '@Name', 't.me/Name' or a full t.me link -> '@name' (same rule as the server's tgcheck.py). */
+function normaliseUsername(raw: string): string | null {
+  let s = raw.trim();
+  const m = s.match(/^(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)\/(?:s\/)?([^/?#]+)/i);
+  if (m) s = m[1];
+  s = s.replace(/^@/, "").toLowerCase();
+  return /^[a-z][a-z0-9_]{3,31}$/.test(s) ? "@" + s : null;
+}
+
+/** Ask our server whether the username exists on Telegram (the server reads t.me, not this phone). */
+async function checkChannel(raw: string): Promise<Ch> {
+  const u = normaliseUsername(raw);
+  if (!u) return { state: "bad" };
+  try {
+    const r = await (await fetch("/api/channel/check?u=" + encodeURIComponent(u))).json();
+    if (r.exists === true) return { state: "found", kind: r.kind, username: u };
+    if (r.exists === false) return { state: "not_found", username: u };
+  } catch {}
+  return { state: "unchecked", username: u };
+}
+
+const CH_MSG: Record<string, string> = { checking: "ch_checking", not_found: "ch_not_found", bad: "ch_bad_format", unchecked: "ch_unchecked" };
+
 export default function ReportView() {
   const { t } = useT();
   const [text, setText] = useState("");
   const [kind, setKind] = useState<"sale" | "blackmail" | null>(null);
   const [channel, setChannel] = useState("");
+  const [ch, setCh] = useState<Ch>({ state: "idle" });
+  const chFor = useRef("");
+  async function verifyChannel(v: string): Promise<Ch> {
+    if (!v.trim()) { setCh({ state: "idle" }); return { state: "idle" }; }
+    chFor.current = v; setCh({ state: "checking" });
+    const r = await checkChannel(v);
+    if (chFor.current === v) setCh(r); // ignore an answer for text that has since changed
+    return r;
+  }
   const [rows, setRows] = useState<Row[] | null>(null);
   const [price, setPrice] = useState("");
   const [formErr, setFormErr] = useState<Msg>(null);
@@ -97,11 +132,21 @@ export default function ReportView() {
     if (!kind) { setSendErr({ key: "err_no_kind", kind: "error" }); return; }
     const accounts = (rows ?? []).map((r) => normaliseAccount(r.account)).filter(Boolean).map((a) => a!.value);
     if (!accounts.length) { setSendErr({ key: "err_no_account", kind: "error" }); return; }
+    let chan = "";
+    if (channel.trim()) {
+      const c = await verifyChannel(channel);
+      if (c.state === "bad" || c.state === "not_found") {
+        setSendErr({ key: CH_MSG[c.state], kind: "error" });
+        document.getElementById("channel")?.focus();
+        return;
+      }
+      chan = c.username ?? "";
+    }
     const p = parseInt(price.replace(/[^\d]/g, ""), 10);
     setSending(true);
     try {
       const out = await postJSON<{ receipt_code: string }>("/api/report", {
-        source: "web", kind, channel: channel.trim(), text: text.trim(), accounts,
+        source: "web", kind, channel: chan, text: text.trim(), accounts,
         prices: isNaN(p) ? [] : [p], image_sha256: sha, crop: cropOn && crop ? crop : null,
         reporter_key: key("ashara_reporter_key"),
       });
@@ -273,8 +318,15 @@ export default function ReportView() {
       <Step n={3}>
         <div className="mb-4.5">
           <label htmlFor="channel" className="label">{t("label_channel")}</label>
-          <input id="channel" type="text" value={channel} onChange={(e) => setChannel(e.target.value)} autoComplete="off" className="field-input" />
-          <p className="help">{t("help_channel")}</p>
+          <input id="channel" type="text" inputMode="url" autoCapitalize="none" spellCheck={false} placeholder="@channel_name" value={channel}
+            onChange={(e) => { setChannel(e.target.value); chFor.current = ""; setCh({ state: "idle" }); }}
+            onBlur={() => verifyChannel(channel)} autoComplete="off" aria-describedby="channel-check"
+            className={`field-input ${ch.state === "not_found" || ch.state === "bad" ? "!border-madder" : ch.state === "found" ? "!border-leaf" : ""}`} />
+          <p id="channel-check" role="status" data-state={ch.state}
+            className={`mt-1.5 flex items-start gap-1.5 text-[13px] ${ch.state === "found" ? "font-semibold text-leaf" : ch.state === "not_found" || ch.state === "bad" ? "font-semibold text-madder" : "text-ink-2"}`}>
+            {ch.state === "found" && <Icon name="check" className="mt-0.5 size-4 flex-none" stroke={2.6} />}
+            {ch.state === "idle" ? t("help_channel") : ch.state === "found" ? <span>{t("ch_found_" + ch.kind)} <span className="tabular-nums">{ch.username}</span></span> : t(CH_MSG[ch.state])}
+          </p>
         </div>
         <span className="label">{t("label_screenshot")}</span>
         <label className="drop">

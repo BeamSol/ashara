@@ -92,17 +92,17 @@
   "_review": true
  },
  "label_channel": {
-  "am": "የቻናሉ ወይም የግሩፑ ስም",
-  "om": "Maqaa chaanalii ykn garee",
-  "ti": "ስም ቻነል ወይ ጉጅለ",
-  "en": "Channel or group name",
+  "en": "Channel or group username",
+  "am": "የቻናሉ ወይም የግሩፑ የተጠቃሚ ስም (username)",
+  "om": "Maqaa fayyadamaa (username) chaanaalaa ykn garee",
+  "ti": "ናይ ቻነል ወይ ጉጅለ ስም ተጠቃሚ (username)",
   "_review": true
  },
  "help_channel": {
-  "am": "አማራጭ ነው። በቴሌግራም ላይ እንደሚታየው።",
-  "om": "Dirqama miti. Akkuma Telegram irratti mul'atu.",
-  "ti": "ኣማራጺ እዩ። ከምቲ ኣብ ቴሌግራም ዝረአ።",
-  "en": "Optional. The name as it appears on Telegram.",
+  "en": "Optional. It starts with @, like @name, or paste the t.me link. We check that it exists on Telegram.",
+  "am": "አማራጭ ነው። በ@ ይጀምራል፣ ለምሳሌ @name፣ ወይም የt.me ሊንኩን ለጥፍ። በቴሌግራም ላይ መኖሩን እናረጋግጣለን።",
+  "om": "Dirqama miti. @ n jalqaba, fakkeenyaaf @name, ykn liinkii t.me maxxansi. Telegraam irra jiraachuu isaa ni mirkaneessina.",
+  "ti": "ኣማራጺ እዩ። ብ@ ይጅምር፡ ንኣብነት @name፡ ወይ ናይ t.me ሊንክ ለጥፍ። ኣብ ቴሌግራም ከም ዘሎ ነረጋግጽ።",
   "_review": true
  },
  "btn_check": {
@@ -1083,6 +1083,62 @@
   "am": "እርግጠኛ መሆን ትፈልጋለህ? ኢንተርኔትህን አጥፋና ፎቶውን ምረጥ። አሻራው አሁንም ይሰራል። ተመልሰህ መስመር ላይ ስትሆን ኮዱ ብቻ ይላካል።",
   "om": "Mirkaneeffachuu barbaaddaa? Interneetii kee cufiitii suuraa filadhu. Ashaaraan ammallee ni uumama. Yeroo deebitee toora irra jirtu koodiin qofa ni ergama.",
   "ti": "ርግጸኛ ክትከውን ትደሊ ዲኻ? ኢንተርነትካ ኣጥፍእ፡ ድሕሪኡ ስእሊ ምረጽ። እቲ ኣሻራ ሕጂ'ውን ይስራሕ። ናብ መስመር ምስ ተመለስካ ኮድ ጥራይ እዩ ዝለኣኽ።",
+  "_review": true
+ },
+ "ch_checking": {
+  "en": "Checking on Telegram…",
+  "am": "በቴሌግራም ላይ በማረጋገጥ ላይ…",
+  "om": "Telegraam irratti mirkaneessaa jira…",
+  "ti": "ኣብ ቴሌግራም የረጋግጽ ኣሎ…",
+  "_review": true
+ },
+ "ch_found_channel": {
+  "en": "Found: a Telegram channel.",
+  "am": "ተገኝቷል፦ የቴሌግራም ቻናል።",
+  "om": "Argameera: chaanaala Telegraam.",
+  "ti": "ተረኺቡ፦ ቻነል ቴሌግራም።",
+  "_review": true
+ },
+ "ch_found_group": {
+  "en": "Found: a Telegram group.",
+  "am": "ተገኝቷል፦ የቴሌግራም ግሩፕ።",
+  "om": "Argameera: garee Telegraam.",
+  "ti": "ተረኺቡ፦ ጉጅለ ቴሌግራም።",
+  "_review": true
+ },
+ "ch_found_person": {
+  "en": "Found: a personal Telegram account.",
+  "am": "ተገኝቷል፦ የግል የቴሌግራም አካውንት።",
+  "om": "Argameera: akkaawuntii dhuunfaa Telegraam.",
+  "ti": "ተረኺቡ፦ ውልቃዊ ኣካውንት ቴሌግራም።",
+  "_review": true
+ },
+ "ch_found_bot": {
+  "en": "Found: a Telegram bot.",
+  "am": "ተገኝቷል፦ የቴሌግራም ቦት።",
+  "om": "Argameera: boota Telegraam.",
+  "ti": "ተረኺቡ፦ ቦት ቴሌግራም።",
+  "_review": true
+ },
+ "ch_not_found": {
+  "en": "No Telegram account has this username. Check the spelling, or leave it empty.",
+  "am": "ይህ የተጠቃሚ ስም ያለው የቴሌግራም አካውንት የለም። ፊደሉን አረጋግጥ ወይም ባዶ ተወው።",
+  "om": "Akkaawuntiin Telegraam maqaa kana qabu hin jiru. Qubee isaa mirkaneessi, ykn duwwaa dhiisi.",
+  "ti": "ነዚ ስም ተጠቃሚ ዝሓዘ ኣካውንት ቴሌግራም የለን። ፊደላቱ ኣረጋግጽ ወይ ባዶ ግደፎ።",
+  "_review": true
+ },
+ "ch_bad_format": {
+  "en": "That is not a Telegram username. It starts with @ and has 5 to 32 letters, numbers or _.",
+  "am": "ይህ የቴሌግራም የተጠቃሚ ስም አይደለም። በ@ ይጀምራል፤ ከ5 እስከ 32 ፊደሎች፣ ቁጥሮች ወይም _ አሉት።",
+  "om": "Kun maqaa fayyadamaa Telegraam miti. @ n jalqaba, qubee, lakkoofsa ykn _ 5 hanga 32 qaba.",
+  "ti": "እዚ ስም ተጠቃሚ ቴሌግራም ኣይኮነን። ብ@ ይጅምር፡ ካብ 5 ክሳብ 32 ፊደላት፡ ቁጽርታት ወይ _ ኣለዎ።",
+  "_review": true
+ },
+ "ch_unchecked": {
+  "en": "Could not check Telegram right now. You can still send the report.",
+  "am": "አሁን ቴሌግራምን ማረጋገጥ አልተቻለም። አሁንም ሪፖርቱን መላክ ትችላለህ።",
+  "om": "Amma Telegraam mirkaneessuun hin danda'amne. Ammallee gabaasa erguu dandeessa.",
+  "ti": "ሕጂ ቴሌግራም ከረጋግጽ ኣይከኣለን። ሕጂ'ውን ጸብጻብ ክትሰድድ ትኽእል ኢኻ።",
   "_review": true
  }
 }

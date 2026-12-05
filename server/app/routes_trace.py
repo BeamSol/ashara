@@ -11,6 +11,7 @@ from pydantic import BaseModel
 from . import config, db
 from .extract import extract, normalise_account
 from .security import is_guard, require_reviewer
+from .tgcheck import check_username, normalise_username
 
 router = APIRouter()
 
@@ -187,13 +188,21 @@ def post_report(body: ReportIn, x_guard_key: str = Header(default="")):
     if body.image_sha256 and not re.fullmatch(r"[0-9a-f]{64}", body.image_sha256):
         raise HTTPException(400, "image_sha256 must be 64 hex characters.")
     crop = decode_crop(body.crop)
+    channel = body.channel
+    if body.source == "web" and channel.strip():
+        # The report page asks for a Telegram username and checks it first; check again here.
+        channel = normalise_username(channel)
+        if not channel:
+            raise HTTPException(422, "Enter the channel's Telegram username, like @name.")
+        if check_username(channel)["exists"] is False:
+            raise HTTPException(422, "No Telegram account has this username.")
     with db.get_db() as conn:
         out = create_report(conn, source=body.source, kind=body.kind,
                             # Guard reports carry the group id; one group counts as one reporter,
                             # hashed the same way as in /api/shield/attempt.
                             reporter_key_hash=db.sha256_hex(
                                 ("guard-chat:" if body.source == "shield" else "reporter:") + body.reporter_key),
-                            channel=body.channel, text=body.text, accounts=body.accounts,
+                            channel=channel, text=body.text, accounts=body.accounts,
                             image_sha256=body.image_sha256, crop=crop)
     return {"receipt_code": out["receipt_code"]}
 
@@ -215,6 +224,16 @@ def status_for_code(conn, code: str) -> Optional[str]:
     if not open_ones:
         return "closed"
     return max(open_ones, key=STATUS_ORDER.index)
+
+
+@router.get("/api/channel/check")
+def channel_check(u: str = ""):
+    """Is this a Telegram username that exists? {username, exists: true|false|null, kind}.
+    exists null: Telegram could not be reached; the page lets the report go anyway."""
+    name = normalise_username(u)
+    if not name:
+        return {"username": None, "exists": False, "kind": None, "bad_format": True}
+    return check_username(name)
 
 
 @router.get("/api/status/{code}")

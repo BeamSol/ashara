@@ -108,6 +108,9 @@ docs/                  # implementation plan PDF, README assets
 Reporter and reviewer:
 - `POST /api/report` {source, kind, channel, text, accounts[], prices[], image_sha256, crop?, reporter_key} -> {receipt_code}
 - `GET /api/status/{code}` -> received | under review | sent to provider | confirmed | closed
+- `GET /api/channel/check?u=` -> {username, exists: true|false|null, kind}: the server reads t.me/<name>;
+  web reports store the channel as `@username` and are refused if Telegram says it does not exist
+  (null = could not check, allowed). Demo channels are `@ashara_demo_*`, never looked up.
 - `GET /api/graph` -> {nodes[], edges[]}
 - `GET /api/queue` -> accounts with reports, reporters, channels, level, status
 - `POST /api/case/{id}/approve` and `/reject`

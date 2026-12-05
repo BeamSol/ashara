@@ -3,8 +3,8 @@ Run: python -m seed.reset
 
 Seed state (all numbers from seed/FAKE_RANGE.md):
   +251900000001:  the demo account: no reports yet (Guard adds the first one)
-  +251900000002:  2 reporters on Demo channel A            -> low, open
-  10000000000001: 4 reporters on Demo channel B and C      -> medium, ready
+  +251900000002:  2 reporters on @ashara_demo_a            -> low, open
+  10000000000001: 4 reporters on @ashara_demo_b and _c     -> medium, ready
   +251900000003:  1 blackmail report                       -> low, open
   +251900000050:  never reported: the clean account for the bank check
 """
@@ -37,12 +37,12 @@ def make_secrets() -> dict:
 
 SEED_REPORTS = [
     # (reporter, kind, channel, text)
-    ("seed-r1", "sale", "Demo channel A", "Full video 200 birr telebirr 0900 000 002"),
-    ("seed-r2", "sale", "Demo channel A", "VIP 250 birr, telebirr 0900000002"),
-    ("seed-r3", "sale", "Demo channel B", "VIP access 500 ETB. CBE account 1000 0000 0000 01"),
-    ("seed-r4", "sale", "Demo channel B", "Pay 500 birr to CBE 10000000000001 and DM"),
-    ("seed-r5", "sale", "Demo channel C", "Premium 450 br CBE 1000-0000-0000-01"),
-    ("seed-r6", "sale", "Demo channel C", "Join: 500 birr to 1000 0000 0000 01"),
+    ("seed-r1", "sale", "@ashara_demo_a", "Full video 200 birr telebirr 0900 000 002"),
+    ("seed-r2", "sale", "@ashara_demo_a", "VIP 250 birr, telebirr 0900000002"),
+    ("seed-r3", "sale", "@ashara_demo_b", "VIP access 500 ETB. CBE account 1000 0000 0000 01"),
+    ("seed-r4", "sale", "@ashara_demo_b", "Pay 500 birr to CBE 10000000000001 and DM"),
+    ("seed-r5", "sale", "@ashara_demo_c", "Premium 450 br CBE 1000-0000-0000-01"),
+    ("seed-r6", "sale", "@ashara_demo_c", "Join: 500 birr to 1000 0000 0000 01"),
     ("seed-r7", "blackmail", "", "Send 2000 birr to 0900 000 003 tonight or I post everything"),
 ]
 
