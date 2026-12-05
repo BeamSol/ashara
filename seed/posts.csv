@@ -1,0 +1,19 @@
+id,lang,text,expected_accounts,expected_price
+1,en,New videos every night. Pay 300 birr to telebirr 0900 000 001 and send the screenshot,+251900000001,300
+2,en,VIP access 500 ETB. CBE account 1000 0000 0000 01. DM after payment,10000000000001,500
+3,am,ሙሉ ቪዲዮ ለማየት 200 ብር በቴሌብር 0900000002 ላኩ,+251900000002,200
+4,am-latn,full video lemayet 250 birr telebirr 0900-000-003 lay laku,+251900000003,250
+5,en,"Pay to see more: +251 900 000 001, 150 br",+251900000001,150
+6,am,"ክፍያ 1,000 ብር ወደ ንግድ ባንክ 1000 0000 0000 02 አስገቡ",10000000000002,1000
+7,en,If you don't send 2000 birr to 0900.000.004 by tonight I will post your photos,+251900000004,2000
+8,am-latn,ahun 5000 br kalakechish photowochishin ilakalehu. telebirr 0900000005,+251900000005,5000
+9,en,Join premium group. 100 birr only. M-Pesa 0900 000 006,+251900000006,100
+10,am,የግል ፎቶዎች ቻናል። መግቢያ 50 ብር። ቴሌብር +251900000007,+251900000007,50
+11,en,Payment 400ETB to Awash account 10000000000003 then send receipt,10000000000003,400
+12,am-latn,lemegbat 120 birr bilachu 251900000008 laku,+251900000008,120
+13,en,"Hot new pics tonight, stay tuned",,
+14,am,3000 ብር ካልከፈልሽ ፎቶሽን እለቃለሁ። 0900 000 009,+251900000009,3000
+15,en,Pay 600 birr to 0900 000 010 or bank 1000 0000 0000 04,+251900000010;10000000000004,600
+16,en,Price 75 br. Use 0900000011 (telebirr),+251900000011,75
+17,am-latn,be 9 00 000 012 telebirr 350 birr laku,+251900000012,350
+18,am,ለቪአይፒ ግሩፕ 700 ብር ወደ 0900 000 013 ይላኩ,+251900000013,700

@@ -1,11 +1,731 @@
 {
-  "_note": "Keys: {am, om, ti, en}. Missing translation falls back to am. Draft translations must carry \"_review\": true until a native speaker checks them.",
-  "report_received": { "am": "", "om": "", "ti": "", "en": "Report received. Your code is {code}. Do not contact or pay the seller.", "_review": true },
-  "blackmail_first_aid": { "am": "", "om": "", "ti": "", "en": "Do not pay. Do not delete the messages. Call 7711 (free) or police 991.", "_review": true },
-  "shield_done": { "am": "", "om": "", "ti": "", "en": "Your photo stayed on this phone. Only a short code was sent.", "_review": true },
-  "group_notice": { "am": "", "om": "", "ti": "", "en": "A protected image was removed by Gasha.", "_review": true },
-  "owner_alert": { "am": "", "om": "", "ti": "", "en": "1 attempt to post your photo was blocked.", "_review": true },
-  "nothing_found": { "am": "", "om": "", "ti": "", "en": "No warning signs found in what you shared. This is not a guarantee.", "_review": true },
-  "vault_pin_warning": { "am": "", "om": "", "ti": "", "en": "If you forget this PIN, the screenshot cannot be recovered.", "_review": true },
-  "bank_warning": { "am": "", "om": "", "ti": "", "en": "This account has been reported for blackmail or selling private images. Do you still want to continue?", "_review": true }
+ "_note": "Keys: {am, om, ti, en}. Missing translation falls back to am. am/om/ti drafted by Claude: every key is marked _review until a native speaker checks it.",
+ "lang_name": {
+  "am": "አማርኛ",
+  "om": "Afaan Oromoo",
+  "ti": "ትግርኛ",
+  "en": "English",
+  "_review": true
+ },
+ "quick_exit": {
+  "am": "ገጹን ዝጋ",
+  "om": "Fuula kana cufi",
+  "ti": "ነዚ ገጽ ዕጾ",
+  "en": "Leave this page",
+  "_review": true
+ },
+ "language": {
+  "am": "ቋንቋ",
+  "om": "Afaan",
+  "ti": "ቋንቋ",
+  "en": "Language",
+  "_review": true
+ },
+ "nav_report": {
+  "am": "አካውንት ሪፖርት አድርግ",
+  "om": "Herrega gabaasi",
+  "ti": "ሕሳብ ሓብር",
+  "en": "Report an account",
+  "_review": true
+ },
+ "nav_status": {
+  "am": "ሪፖርት ተከታተል",
+  "om": "Gabaasa ilaali",
+  "ti": "ሪፖርት ተኸታተል",
+  "en": "Check a report",
+  "_review": true
+ },
+ "nav_shield": {
+  "am": "ፎቶ ጠብቅ",
+  "om": "Suuraa eegi",
+  "ti": "ስእሊ ሓሉ",
+  "en": "Protect a photo",
+  "_review": true
+ },
+ "nav_vault": {
+  "am": "የተቀመጡ ስክሪንሾቶች",
+  "om": "Suuraalee kuufaman",
+  "ti": "ዝተዓቀቡ ስክሪንሾት",
+  "en": "Saved screenshots",
+  "_review": true
+ },
+ "report_title": {
+  "am": "የክፍያ አካውንት ሪፖርት አድርግ",
+  "om": "Herrega kaffaltii gabaasi",
+  "ti": "ናይ ክፍሊት ሕሳብ ሓብር",
+  "en": "Report a payment account",
+  "_review": true
+ },
+ "report_intro": {
+  "am": "ገንዘብ የሚጠይቀውን መልእክት ወይም ፖስት ለጥፍ። ጋሻ የአካውንት ቁጥሩን እና ዋጋውን ያነባል።",
+  "om": "Ergaa ykn maxxansa maallaqa gaafatu asitti maxxansi. Gaashaan lakkoofsa herregaa fi gatii isa irraa dubbisa.",
+  "ti": "ገንዘብ ዝሓትት መልእኽቲ ወይ ፖስት ለጥፍ። ጋሻ ቁጽሪ ሕሳብን ዋጋን ካብኡ የንብብ።",
+  "en": "Paste the message or post that asks for money. Gasha reads the account number and price from it.",
+  "_review": true
+ },
+ "label_text": {
+  "am": "መልእክት ወይም ፖስት",
+  "om": "Ergaa ykn maxxansa",
+  "ti": "መልእኽቲ ወይ ፖስት",
+  "en": "Message or post",
+  "_review": true
+ },
+ "label_kind": {
+  "am": "ምንድን ነው",
+  "om": "Maali",
+  "ti": "እንታይ እዩ",
+  "en": "What is it",
+  "_review": true
+ },
+ "kind_sale": {
+  "am": "የግል ምስሎችን መሸጥ",
+  "om": "Suuraalee dhuunfaa gurguruu",
+  "ti": "ውልቃዊ ስእልታት ምሻጥ",
+  "en": "Selling private images",
+  "_review": true
+ },
+ "kind_blackmail": {
+  "am": "አንድ ሰው ገንዘብ እየጠየቀኝ ነው",
+  "om": "Namni tokko maallaqa na gaafachaa jira",
+  "ti": "ሓደ ሰብ ገንዘብ ይሓተኒ ኣሎ",
+  "en": "Someone is asking me for money",
+  "_review": true
+ },
+ "label_channel": {
+  "am": "የቻናሉ ወይም የግሩፑ ስም",
+  "om": "Maqaa chaanalii ykn garee",
+  "ti": "ስም ቻነል ወይ ጉጅለ",
+  "en": "Channel or group name",
+  "_review": true
+ },
+ "help_channel": {
+  "am": "አማራጭ ነው። በቴሌግራም ላይ እንደሚታየው።",
+  "om": "Dirqama miti. Akkuma Telegram irratti mul'atu.",
+  "ti": "ኣማራጺ እዩ። ከምቲ ኣብ ቴሌግራም ዝረአ።",
+  "en": "Optional. The name as it appears on Telegram.",
+  "_review": true
+ },
+ "btn_check": {
+  "am": "ዝርዝሩን አረጋግጥ",
+  "om": "Odeeffannoo mirkaneessi",
+  "ti": "ዝርዝር ኣረጋግጽ",
+  "en": "Check details",
+  "_review": true
+ },
+ "found_title": {
+  "am": "ጋሻ ያገኘው",
+  "om": "Wanta Gaashaan argate",
+  "ti": "ጋሻ ዝረኸቦ",
+  "en": "What Gasha found",
+  "_review": true
+ },
+ "found_help": {
+  "am": "ከመላክህ በፊት የተሳሳተውን አስተካክል።",
+  "om": "Osoo hin ergin dura dogoggora sirreessi.",
+  "ti": "ቅድሚ ምልኣኽካ ዝተጋገየ ኣስተኻኽል።",
+  "en": "Correct anything that is wrong before you send.",
+  "_review": true
+ },
+ "label_account": {
+  "am": "አካውንት ወይም ስልክ ቁጥር",
+  "om": "Herrega ykn lakkoofsa bilbilaa",
+  "ti": "ሕሳብ ወይ ቁጽሪ ተሌፎን",
+  "en": "Account or phone number",
+  "_review": true
+ },
+ "label_provider": {
+  "am": "አገልግሎት ሰጪ",
+  "om": "Dhiyeessaa",
+  "ti": "ኣገልግሎት ሃቢ",
+  "en": "Provider",
+  "_review": true
+ },
+ "label_price": {
+  "am": "ዋጋ በብር",
+  "om": "Gatii qarshiin",
+  "ti": "ዋጋ ብብር",
+  "en": "Price in birr",
+  "_review": true
+ },
+ "btn_add_account": {
+  "am": "ሌላ ቁጥር ጨምር",
+  "om": "Lakkoofsa biraa dabaluu",
+  "ti": "ካልእ ቁጽሪ ወስኽ",
+  "en": "Add another number",
+  "_review": true
+ },
+ "err_no_text": {
+  "am": "መጀመሪያ መልእክቱን ለጥፍ።",
+  "om": "Dursa ergaa maxxansi.",
+  "ti": "ፈለማ መልእኽቲ ለጥፍ።",
+  "en": "Paste the message first.",
+  "_review": true
+ },
+ "err_no_account": {
+  "am": "የአካውንት ቁጥር አልተገኘም። እንድትከፍል የተጠየቅከውን ቁጥር ጻፍ።",
+  "om": "Lakkoofsi herregaa hin argamne. Lakkoofsa akka kaffaltu gaafatamte barreessi.",
+  "ti": "ቁጽሪ ሕሳብ ኣይተረኸበን። ክትከፍሊ ዝተሓተትኪዮ ቁጽሪ ጽሓፍ።",
+  "en": "No account number found. Type the number you were asked to pay.",
+  "_review": true
+ },
+ "err_no_kind": {
+  "am": "ምን እንደሆነ ምረጥ።",
+  "om": "Maal akka ta'e filadhu.",
+  "ti": "እንታይ ምዃኑ ምረጽ።",
+  "en": "Choose what it is.",
+  "_review": true
+ },
+ "btn_send": {
+  "am": "ሪፖርት ላክ",
+  "om": "Gabaasa ergi",
+  "ti": "ሪፖርት ስደድ",
+  "en": "Send report",
+  "_review": true
+ },
+ "sending": {
+  "am": "በመላክ ላይ።",
+  "om": "Ergaa jira.",
+  "ti": "ይለኣኽ ኣሎ።",
+  "en": "Sending.",
+  "_review": true
+ },
+ "err_network": {
+  "am": "ሪፖርቱ አልተላከም። ግንኙነትህን አረጋግጠህ እንደገና ሞክር።",
+  "om": "Gabaasni hin ergamne. Walqunnamtii kee mirkaneessiitii irra deebi'ii yaali.",
+  "ti": "ሪፖርት ኣይተላእከን። ርክብካ ኣረጋጊጽካ እንደገና ፈትን።",
+  "en": "The report was not sent. Check your connection and try again.",
+  "_review": true
+ },
+ "receipt_title": {
+  "am": "ደረሰኝህ",
+  "om": "Ragaa kee",
+  "ti": "ቅብሊትካ",
+  "en": "Your receipt",
+  "_review": true
+ },
+ "report_received": {
+  "am": "ሪፖርቱ ደርሷል። ኮድህ {code} ነው። ሻጩን አታግኝ፤ አትክፈልም።",
+  "om": "Gabaasni gaheera. Koodiin kee {code} dha. Gurgurtaa hin quunnamin, hin kaffalin.",
+  "ti": "ሪፖርት በጺሑ። ኮድካ {code} እዩ። ነቲ ሸያጢ ኣይትራኸቦ፡ ኣይትኽፈሎ።",
+  "en": "Report received. Your code is {code}. Do not contact or pay the seller.",
+  "_review": true
+ },
+ "receipt_keep": {
+  "am": "ይህን ኮድ ጻፈው። በኋላ ሪፖርቱን ለመከታተል ትጠቀምበታለህ።",
+  "om": "Koodii kana barreeffadhu. Booda gabaasa ilaaluuf itti fayyadami.",
+  "ti": "ነዚ ኮድ ጽሓፎ። ደሓር ሪፖርት ንምክትታል ተጠቐመሉ።",
+  "en": "Write this code down. Use it to check the report later.",
+  "_review": true
+ },
+ "blackmail_first_aid": {
+  "am": "አትክፈል። መልእክቶቹን አታጥፋ። ወደ 7711 (በነጻ) ወይም ፖሊስ 991 ደውል።",
+  "om": "Hin kaffalin. Ergaawwan hin haqin. 7711 (bilisaan) ykn poolisii 991 bilbili.",
+  "ti": "ኣይትኽፈል። መልእኽትታት ኣይትደምስስ። ናብ 7711 (ብነጻ) ወይ ፖሊስ 991 ደውል።",
+  "en": "Do not pay. Do not delete the messages. Call 7711 (free) or police 991.",
+  "_review": true
+ },
+ "btn_new_report": {
+  "am": "ሌላ ሪፖርት ላክ",
+  "om": "Gabaasa biraa ergi",
+  "ti": "ካልእ ሪፖርት ስደድ",
+  "en": "Send another report",
+  "_review": true
+ },
+ "label_screenshot": {
+  "am": "ስክሪንሾት (አማራጭ)",
+  "om": "Suuraa iskiriinii (dirqama miti)",
+  "ti": "ስክሪንሾት (ኣማራጺ)",
+  "en": "Screenshot (optional)",
+  "_review": true
+ },
+ "help_screenshot": {
+  "am": "ስክሪንሾቱ በዚህ ስልክ ላይ ይቀራል። የሚላከው አሻራው ብቻ ነው።",
+  "om": "Suuraan iskiriinii bilbila kana irratti hafa. Mallattoo isaa qofatu ergama.",
+  "ti": "ስክሪንሾት ኣብዚ ተሌፎን ይተርፍ። ዝለኣኽ ኣሻራኡ ጥራይ እዩ።",
+  "en": "The screenshot stays on this phone. Only its fingerprint is sent.",
+  "_review": true
+ },
+ "btn_choose_screenshot": {
+  "am": "ስክሪንሾት ምረጥ",
+  "om": "Suuraa iskiriinii filadhu",
+  "ti": "ስክሪንሾት ምረጽ",
+  "en": "Choose a screenshot",
+  "_review": true
+ },
+ "crop_switch": {
+  "am": "የስክሪንሾቱን ትንሽ ክፍል አያይዝ",
+  "om": "Kutaa xiqqaa suuraa iskiriinii qabsiisi",
+  "ti": "ንእሽቶ ክፋል ስክሪንሾት ኣተሓሕዝ",
+  "en": "Attach a small part of the screenshot",
+  "_review": true
+ },
+ "crop_help": {
+  "am": "የክፍያ መስመሩን ብቻ ምረጥ። የሚላከው ያ ክፍል ብቻ ነው።",
+  "om": "Sarara kaffaltii qofa filadhu. Kutaa sana qofatu ergama.",
+  "ti": "ናይ ክፍሊት መስመር ጥራይ ምረጽ። ዝለኣኽ እቲ ክፋል ጥራይ እዩ።",
+  "en": "Drag over the payment line only. Only that part is sent.",
+  "_review": true
+ },
+ "btn_clear_crop": {
+  "am": "ምርጫውን አጥፋ",
+  "om": "Filannoo haqi",
+  "ti": "ምርጫ ደምስስ",
+  "en": "Clear the selection",
+  "_review": true
+ },
+ "btn_keep_safe": {
+  "am": "ይህን ስክሪንሾት በጥንቃቄ አስቀምጥ",
+  "om": "Suuraa iskiriinii kana nagaan kuusi",
+  "ti": "ነዚ ስክሪንሾት ብድሕንነት ኣቐምጦ",
+  "en": "Keep this screenshot safe",
+  "_review": true
+ },
+ "vault_pin_label": {
+  "am": "ፒን",
+  "om": "PIN",
+  "ti": "ፒን",
+  "en": "PIN",
+  "_review": true
+ },
+ "vault_pin_help": {
+  "am": "ከ4 እስከ 12 አሃዝ።",
+  "om": "Dijiitii 4 hanga 12.",
+  "ti": "ካብ 4 ክሳብ 12 ኣሃዝ።",
+  "en": "4 to 12 digits.",
+  "_review": true
+ },
+ "vault_pin_warning": {
+  "am": "ይህን ፒን ከረሳህ ስክሪንሾቱን መመለስ አይቻልም።",
+  "om": "PIN kana yoo irraanfatte, suuraan iskiriinii deebi'ee hin argamu.",
+  "ti": "ነዚ ፒን እንተረሲዕካ ስክሪንሾት ክምለስ ኣይክእልን።",
+  "en": "If you forget this PIN, the screenshot cannot be recovered.",
+  "_review": true
+ },
+ "err_pin": {
+  "am": "ከ4 እስከ 12 አሃዝ ያለው ፒን ጻፍ።",
+  "om": "PIN dijiitii 4 hanga 12 barreessi.",
+  "ti": "ካብ 4 ክሳብ 12 ኣሃዝ ዘለዎ ፒን ጽሓፍ።",
+  "en": "Type a PIN of 4 to 12 digits.",
+  "_review": true
+ },
+ "btn_lock": {
+  "am": "ቆልፍና አስቀምጥ",
+  "om": "Cufii kuusi",
+  "ti": "ቆልፍካ ኣቐምጥ",
+  "en": "Lock and save",
+  "_review": true
+ },
+ "vault_saved": {
+  "am": "በዚህ ስልክ ላይ በፒንህ ተቆልፎ ተቀምጧል።",
+  "om": "Bilbila kana irratti PIN keetiin cufamee kuufameera.",
+  "ti": "ኣብዚ ተሌፎን ብፒንካ ተቖሊፉ ተዓቂቡ።",
+  "en": "Saved on this phone, locked with your PIN.",
+  "_review": true
+ },
+ "vault_title": {
+  "am": "የተቀመጡ ስክሪንሾቶች",
+  "om": "Suuraalee kuufaman",
+  "ti": "ዝተዓቀቡ ስክሪንሾት",
+  "en": "Saved screenshots",
+  "_review": true
+ },
+ "vault_help": {
+  "am": "እነዚህ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። ጋሻ ሊያያቸው አይችልም።",
+  "om": "Kunneen bilbila kana qofa irratti kuufamu. Gaashaan isaan arguu hin danda'u.",
+  "ti": "እዚኦም ኣብዚ ተሌፎን ጥራይ እዮም ዝዕቀቡ። ጋሻ ክርእዮም ኣይክእልን።",
+  "en": "These are kept only on this phone. Gasha cannot see them.",
+  "_review": true
+ },
+ "vault_empty": {
+  "am": "በዚህ ስልክ ላይ የተቀመጠ ነገር የለም።",
+  "om": "Bilbila kana irratti wanti kuufame hin jiru.",
+  "ti": "ኣብዚ ተሌፎን ዝተዓቀበ የለን።",
+  "en": "Nothing saved on this phone.",
+  "_review": true
+ },
+ "btn_open": {
+  "am": "ክፈት",
+  "om": "Bani",
+  "ti": "ክፈት",
+  "en": "Open",
+  "_review": true
+ },
+ "vault_wrong_pin": {
+  "am": "ይህ ፒን ይህን አይከፍትም።",
+  "om": "PIN kun kana hin banu.",
+  "ti": "እዚ ፒን ነዚ ኣይኸፍቶን።",
+  "en": "That PIN does not open this item.",
+  "_review": true
+ },
+ "btn_delete_all": {
+  "am": "ሁሉንም አጥፋ",
+  "om": "Hunda haqi",
+  "ti": "ኩሉ ደምስስ",
+  "en": "Delete everything",
+  "_review": true
+ },
+ "vault_delete_confirm": {
+  "am": "የተቀመጡትን ስክሪንሾቶች በሙሉ ከዚህ ስልክ ይጥፉ? መመለስ አይቻልም።",
+  "om": "Suuraalee kuufaman hunda bilbila kana irraa haquu? Kun deebi'uu hin danda'u.",
+  "ti": "ኩሎም ዝተዓቀቡ ስክሪንሾት ካብዚ ተሌፎን ይደምሰሱ? ክምለስ ኣይክእልን።",
+  "en": "Delete every saved screenshot from this phone? This cannot be undone.",
+  "_review": true
+ },
+ "vault_deleted": {
+  "am": "ሁሉም ከዚህ ስልክ ጠፍቷል።",
+  "om": "Hundi bilbila kana irraa haqameera.",
+  "ti": "ኩሉ ካብዚ ተሌፎን ተደምሲሱ።",
+  "en": "Everything was deleted from this phone.",
+  "_review": true
+ },
+ "btn_close": {
+  "am": "ዝጋ",
+  "om": "Cufi",
+  "ti": "ዕጾ",
+  "en": "Close",
+  "_review": true
+ },
+ "nothing_found": {
+  "am": "ባጋራኸው ውስጥ የማስጠንቀቂያ ምልክት አልተገኘም። ይህ ዋስትና አይደለም።",
+  "om": "Wanta qoodde keessatti mallattoon akeekkachiisaa hin argamne. Kun wabii miti.",
+  "ti": "ኣብቲ ዘካፈልካዮ ናይ መጠንቀቕታ ምልክት ኣይተረኸበን። እዚ ውሕስነት ኣይኮነን።",
+  "en": "No warning signs found in what you shared. This is not a guarantee.",
+  "_review": true
+ },
+ "status_title": {
+  "am": "ሪፖርት ተከታተል",
+  "om": "Gabaasa ilaali",
+  "ti": "ሪፖርት ተኸታተል",
+  "en": "Check a report",
+  "_review": true
+ },
+ "label_code": {
+  "am": "የደረሰኝ ኮድ",
+  "om": "Koodii ragaa",
+  "ti": "ኮድ ቅብሊት",
+  "en": "Receipt code",
+  "_review": true
+ },
+ "btn_check_status": {
+  "am": "ሪፖርቱን አረጋግጥ",
+  "om": "Gabaasa mirkaneessi",
+  "ti": "ሪፖርት ኣረጋግጽ",
+  "en": "Check report",
+  "_review": true
+ },
+ "status_received": {
+  "am": "ደርሷል። ተጨማሪ ሪፖርቶችን ወይም ግምገማ እየጠበቀ ነው።",
+  "om": "Gaheera. Gabaasa dabalataa ykn qorannoo eegaa jira.",
+  "ti": "በጺሑ። ተወሳኺ ሪፖርት ወይ ገምጋም ይጽበ ኣሎ።",
+  "en": "Received. It is waiting for more reports or for review.",
+  "_review": true
+ },
+ "status_under_review": {
+  "am": "በሰው እየተገመገመ ነው።",
+  "om": "Namaan qoratamaa jira.",
+  "ti": "ብሰብ ይግምገም ኣሎ።",
+  "en": "Under review by a person.",
+  "_review": true
+ },
+ "status_sent": {
+  "am": "ለክፍያ አገልግሎት ሰጪው ተልኳል።",
+  "om": "Dhiyeessaa kaffaltiitti ergameera.",
+  "ti": "ናብ ኣገልግሎት ሃቢ ክፍሊት ተላኢኹ።",
+  "en": "Sent to the payment provider.",
+  "_review": true
+ },
+ "status_confirmed": {
+  "am": "አገልግሎት ሰጪው ይህን አካውንት አረጋግጧል። ባንኮች አሁን ሰዎች ከመክፈላቸው በፊት ማስጠንቀቅ ይችላሉ።",
+  "om": "Dhiyeessaan herrega kana mirkaneesseera. Baankonni amma osoo namoonni hin kaffalin dura akeekkachiisuu danda'u.",
+  "ti": "ኣገልግሎት ሃቢ ነዚ ሕሳብ ኣረጋጊጹ። ባንክታት ሕጂ ሰባት ቅድሚ ምኽፋሎም ከጠንቅቑ ይኽእሉ።",
+  "en": "The provider confirmed this account. Banks can now warn people before they pay it.",
+  "_review": true
+ },
+ "status_closed": {
+  "am": "ተዘግቷል። ተጨማሪ እርምጃ አልታቀደም።",
+  "om": "Cufameera. Tarkaanfiin dabalataa hin karoorfamne.",
+  "ti": "ተዓጽዩ። ተወሳኺ ስጉምቲ ኣይተሓሰበን።",
+  "en": "Closed. No further action is planned.",
+  "_review": true
+ },
+ "err_code_unknown": {
+  "am": "ይህ ኮድ ያለው ሪፖርት የለም። ኮዱን አረጋግጠህ እንደገና ሞክር።",
+  "om": "Gabaasni koodii kana qabu hin jiru. Koodii mirkaneessiitii irra deebi'ii yaali.",
+  "ti": "እዚ ኮድ ዘለዎ ሪፖርት የለን። ኮድ ኣረጋጊጽካ እንደገና ፈትን።",
+  "en": "No report has this code. Check the code and try again.",
+  "_review": true
+ },
+ "err_no_code": {
+  "am": "የደረሰኝ ኮዱን ጻፍ።",
+  "om": "Koodii ragaa barreessi.",
+  "ti": "ኮድ ቅብሊት ጽሓፍ።",
+  "en": "Type the receipt code.",
+  "_review": true
+ },
+ "shield_title": {
+  "am": "ፎቶ ጠብቅ",
+  "om": "Suuraa eegi",
+  "ti": "ስእሊ ሓሉ",
+  "en": "Protect a photo",
+  "_review": true
+ },
+ "shield_intro": {
+  "am": "ጋሻ ከፎቶው በዚህ ስልክ ላይ አጭር ኮድ ይሠራል። ጋሻን የሚጠቀሙ ግሩፖች ከኮዱ ጋር የሚመሳሰሉ ቅጂዎችን ያስወግዳሉ።",
+  "om": "Gaashaan bilbila kana irratti suuraa irraa koodii gabaabaa uuma. Gareewwan Gaashaa fayyadaman garagalcha koodii wajjin walsimu ni haqu.",
+  "ti": "ጋሻ ኣብዚ ተሌፎን ካብቲ ስእሊ ሓጺር ኮድ ይሰርሕ። ጋሻ ዝጥቀሙ ጉጅለታት ምስቲ ኮድ ዝሰማማዕ ቅዳሕ የወግዱ።",
+  "en": "Gasha makes a short code from the photo on this phone. Groups that use Gasha remove copies that match the code.",
+  "_review": true
+ },
+ "btn_choose_photo": {
+  "am": "ፎቶ ምረጥ",
+  "om": "Suuraa filadhu",
+  "ti": "ስእሊ ምረጽ",
+  "en": "Choose a photo",
+  "_review": true
+ },
+ "shield_working": {
+  "am": "ኮዱ እየተሠራ ነው።",
+  "om": "Koodiin uumamaa jira.",
+  "ti": "ኮድ ይስራሕ ኣሎ።",
+  "en": "Making the code.",
+  "_review": true
+ },
+ "photo_sent": {
+  "am": "የተላከ ፎቶ",
+  "om": "Suuraa ergame",
+  "ti": "ዝተላእከ ስእሊ",
+  "en": "Photo sent",
+  "_review": true
+ },
+ "code_sent": {
+  "am": "የተላከ ኮድ",
+  "om": "Koodii ergame",
+  "ti": "ዝተላእከ ኮድ",
+  "en": "Code sent",
+  "_review": true
+ },
+ "n_bytes": {
+  "am": "{n} ባይት",
+  "om": "baayitii {n}",
+  "ti": "{n} ባይት",
+  "en": "{n} bytes",
+  "_review": true
+ },
+ "shield_done": {
+  "am": "ፎቶህ በዚህ ስልክ ላይ ቀርቷል። የተላከው አጭር ኮድ ብቻ ነው።",
+  "om": "Suuraan kee bilbila kana irratti hafe. Koodii gabaabaa qofatu ergame.",
+  "ti": "ስእልኺ ኣብዚ ተሌፎን ተሪፉ። ዝተላእከ ሓጺር ኮድ ጥራይ እዩ።",
+  "en": "Your photo stayed on this phone. Only a short code was sent.",
+  "_review": true
+ },
+ "btn_send_code": {
+  "am": "ኮዱን ላክ",
+  "om": "Koodii ergi",
+  "ti": "ኮድ ስደድ",
+  "en": "Send the code",
+  "_review": true
+ },
+ "err_offline": {
+  "am": "ኮዱ ዝግጁ ነው ግን አልተላከም። ከኢንተርኔት ጋር ተገናኝተህ ኮዱን ላክ የሚለውን ተጫን።",
+  "om": "Koodiin qophaa'eera garuu hin ergamne. Interneetii wajjin walqunnamii Koodii ergi tuqi.",
+  "ti": "ኮድ ድሉው እዩ ግን ኣይተላእከን። ምስ ኢንተርነት ተራኺብካ ኮድ ስደድ ጠውቕ።",
+  "en": "The code is ready but was not sent. Connect to the internet and press Send the code.",
+  "_review": true
+ },
+ "err_limit": {
+  "am": "ይህ ስልክ ዛሬ 5 ነገሮችን ጠብቋል። ነገ እንደገና ሞክር።",
+  "om": "Bilbilli kun har'a wantoota 5 eegeera. Boru irra deebi'ii yaali.",
+  "ti": "እዚ ተሌፎን ሎሚ 5 ነገራት ሓልዩ። ጽባሕ እንደገና ፈትን።",
+  "en": "This phone has protected 5 items today. Try again tomorrow.",
+  "_review": true
+ },
+ "err_photo": {
+  "am": "ይህ ፋይል እንደ ፎቶ ሊነበብ አልቻለም። ሌላ ፎቶ ምረጥ።",
+  "om": "Faayiliin kun akka suuraatti hin dubbifamne. Suuraa biraa filadhu.",
+  "ti": "እዚ ፋይል ከም ስእሊ ክንበብ ኣይከኣለን። ካልእ ስእሊ ምረጽ።",
+  "en": "This file could not be read as a photo. Choose another photo.",
+  "_review": true
+ },
+ "what_sent": {
+  "am": "የተላከው",
+  "om": "Wanta ergame",
+  "ti": "ዝተላእከ",
+  "en": "What was sent",
+  "_review": true
+ },
+ "shield_number_title": {
+  "am": "ስልክ ቁጥሬን ጠብቅ",
+  "om": "Lakkoofsa bilbila koo eegi",
+  "ti": "ቁጽሪ ተሌፎነይ ሓሉ",
+  "en": "Protect my phone number",
+  "_review": true
+ },
+ "shield_number_help": {
+  "am": "ጋሻን የሚጠቀሙ ግሩፖች ይህን ቁጥር የያዙ መልእክቶችን ያስወግዳሉ። የሚላከው ከቁጥሩ የተሠራ ኮድ ብቻ ነው።",
+  "om": "Gareewwan Gaashaa fayyadaman ergaa lakkoofsa kana qabu ni haqu. Koodii lakkoofsa irraa uumame qofatu ergama.",
+  "ti": "ጋሻ ዝጥቀሙ ጉጅለታት ነዚ ቁጽሪ ዝሓዘ መልእኽቲ የወግዱ። ዝለኣኽ ካብቲ ቁጽሪ ዝተሰርሐ ኮድ ጥራይ እዩ።",
+  "en": "Groups that use Gasha remove messages that contain this number. Only a code made from the number is sent.",
+  "_review": true
+ },
+ "label_phone": {
+  "am": "ስልክ ቁጥር",
+  "om": "Lakkoofsa bilbilaa",
+  "ti": "ቁጽሪ ተሌፎን",
+  "en": "Phone number",
+  "_review": true
+ },
+ "btn_add_number": {
+  "am": "ይህን ቁጥር ጠብቅ",
+  "om": "Lakkoofsa kana eegi",
+  "ti": "ነዚ ቁጽሪ ሓሉ",
+  "en": "Protect this number",
+  "_review": true
+ },
+ "number_saved": {
+  "am": "ቁጥሩ ተጠብቋል። የተላከው ኮድ ብቻ ነው።",
+  "om": "Lakkoofsi eegameera. Koodii qofatu ergame.",
+  "ti": "ቁጽሪ ተሓልዩ። ዝተላእከ ኮድ ጥራይ እዩ።",
+  "en": "Number protected. Only a code was sent.",
+  "_review": true
+ },
+ "err_bad_number": {
+  "am": "የኢትዮጵያ ሞባይል ቁጥር ጻፍ፤ ለምሳሌ 0900 000 001።",
+  "om": "Lakkoofsa moobaayilii Itoophiyaa barreessi, fakkeenyaaf 0900 000 001.",
+  "ti": "ቁጽሪ ሞባይል ኢትዮጵያ ጽሓፍ፡ ንኣብነት 0900 000 001።",
+  "en": "Type an Ethiopian mobile number, for example 0900 000 001.",
+  "_review": true
+ },
+ "protected_items": {
+  "am": "ከዚህ ስልክ የተጠበቁ",
+  "om": "Bilbila kana irraa kan eegaman",
+  "ti": "ካብዚ ተሌፎን ዝተሓለዉ",
+  "en": "Protected from this phone",
+  "_review": true
+ },
+ "item_photo": {
+  "am": "ፎቶ",
+  "om": "Suuraa",
+  "ti": "ስእሊ",
+  "en": "Photo",
+  "_review": true
+ },
+ "item_phone": {
+  "am": "ስልክ ቁጥር",
+  "om": "Lakkoofsa bilbilaa",
+  "ti": "ቁጽሪ ተሌፎን",
+  "en": "Phone number",
+  "_review": true
+ },
+ "btn_withdraw": {
+  "am": "መጠበቅ አቁም",
+  "om": "Eeguu dhaabi",
+  "ti": "ምሕላው ኣቋርጽ",
+  "en": "Stop protecting",
+  "_review": true
+ },
+ "nothing_protected": {
+  "am": "ከዚህ ስልክ እስካሁን የተጠበቀ የለም።",
+  "om": "Hanga ammaatti bilbila kana irraa wanti eegame hin jiru.",
+  "ti": "ክሳብ ሕጂ ካብዚ ተሌፎን ዝተሓለወ የለን።",
+  "en": "Nothing protected from this phone yet.",
+  "_review": true
+ },
+ "alerts_title": {
+  "am": "የታገዱ ሙከራዎች",
+  "om": "Yaaliiwwan dhorkaman",
+  "ti": "ዝተዓገቱ ፈተነታት",
+  "en": "Blocked attempts",
+  "_review": true
+ },
+ "alerts_empty": {
+  "am": "የታገደ ሙከራ የለም።",
+  "om": "Yaaliin dhorkame hin jiru.",
+  "ti": "ዝተዓገተ ፈተነ የለን።",
+  "en": "No blocked attempts.",
+  "_review": true
+ },
+ "owner_alert": {
+  "am": "ፎቶህን ለመለጠፍ የተደረገ 1 ሙከራ ታግዷል።",
+  "om": "Yaaliin suuraa kee maxxansuu 1 dhorkameera.",
+  "ti": "ስእልኺ ንምልጣፍ ዝተገብረ 1 ፈተነ ተዓጊቱ።",
+  "en": "1 attempt to post your photo was blocked.",
+  "_review": true
+ },
+ "owner_alert_n": {
+  "am": "ፎቶህን ለመለጠፍ የተደረጉ {n} ሙከራዎች ታግደዋል።",
+  "om": "Yaaliiwwan suuraa kee maxxansuu {n} dhorkamaniiru.",
+  "ti": "ስእልኺ ንምልጣፍ ዝተገብሩ {n} ፈተነታት ተዓጊቶም።",
+  "en": "{n} attempts to post your photo were blocked.",
+  "_review": true
+ },
+ "col_time": {
+  "am": "ሰዓት",
+  "om": "Yeroo",
+  "ti": "ሰዓት",
+  "en": "Time",
+  "_review": true
+ },
+ "col_group": {
+  "am": "ግሩፕ",
+  "om": "Garee",
+  "ti": "ጉጅለ",
+  "en": "Group",
+  "_review": true
+ },
+ "group_notice": {
+  "am": "የተጠበቀ ምስል በጋሻ ተወግዷል።",
+  "om": "Suuraan eegame Gaashaan haqameera.",
+  "ti": "ዝተሓለወ ስእሊ ብጋሻ ተኣልዩ።",
+  "en": "A protected image was removed by Gasha.",
+  "_review": true
+ },
+ "ussd_menu": {
+  "am": "ጋሻ\n1 አካውንት ሪፖርት አድርግ\n2 ሪፖርት ተከታተል\n3 የማስፈራሪያ እርዳታ\n9 ቋንቋ",
+  "om": "Gaashaa\n1 Herrega gabaasi\n2 Gabaasa ilaali\n3 Gargaarsa doorsisaa\n9 Afaan",
+  "ti": "ጋሻ\n1 ሕሳብ ሓብር\n2 ሪፖርት ተኸታተል\n3 ሓገዝ ምፍርራሕ\n9 ቋንቋ",
+  "en": "Gasha\n1 Report an account\n2 Check a report\n3 Help with blackmail\n9 Language",
+  "_review": true
+ },
+ "ussd_kind": {
+  "am": "ምንድን ነው\n1 የግል ምስሎችን መሸጥ\n2 ገንዘብ እየጠየቁኝ ነው",
+  "om": "Maali\n1 Suuraalee dhuunfaa gurguruu\n2 Maallaqa na gaafatu",
+  "ti": "እንታይ እዩ\n1 ውልቃዊ ስእልታት ምሻጥ\n2 ገንዘብ ይሓቱኒ ኣለዉ",
+  "en": "What is it\n1 Selling private images\n2 Someone asks me for money",
+  "_review": true
+ },
+ "ussd_account": {
+  "am": "እንድትከፍል የተጠየቅከውን አካውንት ወይም ስልክ ቁጥር ጻፍ",
+  "om": "Herrega ykn lakkoofsa bilbilaa akka kaffaltu gaafatamte barreessi",
+  "ti": "ክትከፍል ዝተሓተትካዮ ሕሳብ ወይ ቁጽሪ ተሌፎን ጽሓፍ",
+  "en": "Type the account or phone number you were asked to pay",
+  "_review": true
+ },
+ "ussd_channel": {
+  "am": "የቻናሉን ወይም የግሩፑን ስም ጻፍ። ለመዝለል 0",
+  "om": "Maqaa chaanalii ykn garee barreessi. Darbuuf 0",
+  "ti": "ስም ቻነል ወይ ጉጅለ ጽሓፍ። ንምሕላፍ 0",
+  "en": "Type the channel or group name. 0 to skip",
+  "_review": true
+ },
+ "ussd_code": {
+  "am": "የደረሰኝ ኮድህን ጻፍ",
+  "om": "Koodii ragaa kee barreessi",
+  "ti": "ኮድ ቅብሊትካ ጽሓፍ",
+  "en": "Type your receipt code",
+  "_review": true
+ },
+ "ussd_lang": {
+  "am": "1 አማርኛ\n2 Afaan Oromoo\n3 ትግርኛ\n4 English",
+  "om": "1 አማርኛ\n2 Afaan Oromoo\n3 ትግርኛ\n4 English",
+  "ti": "1 አማርኛ\n2 Afaan Oromoo\n3 ትግርኛ\n4 English",
+  "en": "1 አማርኛ\n2 Afaan Oromoo\n3 ትግርኛ\n4 English",
+  "_review": true
+ },
+ "ussd_bad": {
+  "am": "ያ ምርጫ በዝርዝሩ ውስጥ የለም። እንደገና ደውል።",
+  "om": "Filannoon sun tarree keessa hin jiru. Irra deebi'ii bilbili.",
+  "ti": "እቲ ምርጫ ኣብ ዝርዝር የለን። እንደገና ደውል።",
+  "en": "That choice is not on the menu. Dial again.",
+  "_review": true
+ }
 }
