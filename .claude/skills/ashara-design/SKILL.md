@@ -43,8 +43,9 @@ works in both modes.
   (primary button), `shadow-bar` (tab bar).
 
 Brand and lilac carry identity. Saffron, madder and leaf still mean status and
-nothing else. The mock bank keeps its own grey-blue palette and ignores dark mode,
-so the audience reads it as a third party.
+nothing else. The mock bank (/bank) now sits inside the demo desk in Ashara's palette, with
+dark mode (team decision, 2026-12-05): its fictional name "Sample Bank" and a "Demo partner" tag
+mark it as a third party. Never use a real bank's name or look.
 
 ## Brand
 

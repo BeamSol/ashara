@@ -70,7 +70,7 @@ export default function ProviderView() {
     <DeskShell active="/provider">
       {!pk ? (
         <DeskLogin who="partner" title="Partner sign-in" label="Partner API key" button="Open alerts" error={loginErr}
-          hint={<p className="mb-4 rounded-tight bg-wash px-3.5 py-2.5 text-[13px] text-ink-2 ring-1 ring-line">
+          hint={<p className="rounded-tight bg-wash px-3.5 py-2.5 text-[13px] text-ink-2 ring-1 ring-line">
             Each case goes to the provider of its account. Phone and mobile money numbers (0900 …) go to
             <b> Demo mobile money</b>; bank accounts (1000 …) go to <b>Sample Bank</b>. Use that partner's key.</p>}
           onKey={(k) => { sessionStorage.setItem("ashara_partner_key", k); setLoginErr(null); setPk(k); }} />
