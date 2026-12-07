@@ -135,11 +135,28 @@ button open Shield, Report and Check inside Telegram. The pages drop Telegram’
 includes the person’s Telegram identity) on arrival and never send it. “Leave this page” closes the
 Mini App. On free ngrok, Telegram shows ngrok’s “Visit site” notice once per device.
 
-### Deploying the pages on Vercel (optional)
+### Live deployment
 
-`python3 deploy/vercel/make.py https://<backend-address>` builds `deploy/vercel/site/` from
-`web/out` with a `vercel.json` that forwards the service’s paths to the backend and sends the same
-safety headers. Then `cd deploy/vercel/site && npx vercel deploy --prod`.
+| Part | Address | Host |
+|---|---|---|
+| Pages | https://ashara-pi.vercel.app | Vercel, builds `web/` on every push to `main` |
+| Service (API) | https://ashara-api-production.up.railway.app | Railway, runs `server/` on every push to `main` |
+
+Open the pages address. [`web/vercel.json`](web/vercel.json) forwards `/api`, `/partner`,
+`/demo-partner`, `/demo-bank` and `/ussd` to the Railway service and sends the same safety headers
+as the service (the browser refuses any call to another server). If the service address changes,
+change it there and push.
+
+Railway service settings: root directory `/server`; start command
+`[ -f instance/secrets.json ] || python -m seed.reset; uvicorn app.main:app --host 0.0.0.0 --port $PORT --no-access-log`;
+health check `/api/health`; variables `ASHARA_USSD_SALT` (random), `ASHARA_DEMO_KEYS` (`1` shows desk
+keys on `/demo`), `PYTHON_VERSION=3.13`. The disk is not kept: each redeploy starts again from seed
+data (synthetic numbers only) with new demo keys. The Guard bot is not hosted: run it locally with
+`ASHARA_API` set to the service address. [`render.yaml`](render.yaml) holds the same setup for Render.
+
+To put the pages in front of another backend instead (for example a laptop tunnel),
+`python3 deploy/vercel/make.py https://<backend-address>` builds `deploy/vercel/site/`, then
+`cd deploy/vercel/site && npx vercel deploy --prod`.
 
 ## Demo walkthrough
 
