@@ -31,6 +31,11 @@ SECRETS_PATH = _Path(os.environ.get("ASHARA_SECRETS", _Path(__file__).resolve().
 
 def secrets() -> dict:
     try:
-        return _json.loads(SECRETS_PATH.read_text())
+        s = _json.loads(SECRETS_PATH.read_text())
     except FileNotFoundError:
-        return {}
+        s = {}
+    # A fixed guard key from the environment (set on the host) wins over the generated one, so the
+    # bot keeps working when the host restarts and makes new demo keys.
+    if os.environ.get("ASHARA_GUARD_KEY"):
+        s["guard_key"] = os.environ["ASHARA_GUARD_KEY"]
+    return s

@@ -72,7 +72,10 @@ def main() -> None:
     print(f"  reviewer key       {s['reviewer_key']}   (for /review)")
     print(f"  provider API key   {s['partners']['mobile']['api_key']}   (/provider as Demo mobile money: 0900 ... numbers)")
     print(f"  bank API key       {s['partners']['bank']['api_key']}   (/provider as Sample Bank: 1000 ... accounts)")
-    print(f"  guard key          {s['guard_key']}   (bot reads it from this file)")
+    if os.environ.get("ASHARA_GUARD_KEY"):
+        print("  guard key          from ASHARA_GUARD_KEY (not printed)")
+    else:
+        print(f"  guard key          {s['guard_key']}   (bot reads it from this file)")
 
 
 if __name__ == "__main__":
