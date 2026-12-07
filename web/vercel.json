@@ -1,0 +1,22 @@
+{
+  "rewrites": [
+    { "source": "/api/:p*", "destination": "https://ashara-api-production.up.railway.app/api/:p*" },
+    { "source": "/partner/:p*", "destination": "https://ashara-api-production.up.railway.app/partner/:p*" },
+    { "source": "/demo-partner/:p*", "destination": "https://ashara-api-production.up.railway.app/demo-partner/:p*" },
+    { "source": "/demo-bank/:p*", "destination": "https://ashara-api-production.up.railway.app/demo-bank/:p*" },
+    { "source": "/ussd", "destination": "https://ashara-api-production.up.railway.app/ussd" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "connect-src 'self'; form-action 'self'" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    },
+    {
+      "source": "/models/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+    }
+  ]
+}
